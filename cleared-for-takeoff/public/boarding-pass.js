@@ -58,20 +58,31 @@ function drawBoardingPass(cv, p) {
   bpWaves(x, 0, HB, W, H - HB, BP.wave);
   ppFalcon(x, 980, 470, 360, .09);
   ppSkyline(x, 610, 700, .8, .16);
-  // header band
+  // header band: navy, with a faint globe grid behind and a gold rule under it
   const g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, BP.navy); g.addColorStop(1, BP.navy2);
   x.fillStyle = g; x.fillRect(0, 0, W, HB);
-  bpWaves(x, 0, 0, W, HB, 'rgba(255,255,255,.07)', 14);
+  bpWaves(x, 0, 0, W, HB, 'rgba(255,255,255,.05)', 14);
+  x.save(); x.beginPath(); x.rect(0, 0, SX, HB); x.clip();
+  const gx = SX - 250, gy = HB + 150, gr = 330; x.strokeStyle = 'rgba(255,255,255,.09)'; x.lineWidth = 1.2;
+  x.beginPath(); x.arc(gx, gy, gr, 0, 7); x.stroke();
+  for (let k = 1; k <= 5; k++) { x.beginPath(); x.ellipse(gx, gy, gr * k / 6, gr, 0, 0, 7); x.stroke(); } // meridians
+  for (let k = 1; k <= 5; k++) { const yy = gy - gr * k / 6, hw = Math.sqrt(gr * gr - (gy - yy) ** 2); x.beginPath(); x.moveTo(gx - hw, yy); x.lineTo(gx + hw, yy); x.stroke(); } // parallels
+  x.restore();
   x.fillStyle = BP.gold; x.fillRect(0, HB, W, 3);
   // authority logo on a white plate
   const logo = ORG_LOGO;
   x.fillStyle = '#fff'; rrect(x, 34, 30, 336, 90, 14); x.fill();
   if (logo && logo.complete && logo.naturalWidth) { const lh = 70, lw = lh * logo.naturalWidth / logo.naturalHeight; x.drawImage(logo, 34 + (336 - lw) / 2, 40, lw, lh); }
-  // title
-  x.fillStyle = '#fff'; x.textAlign = 'right'; x.direction = 'rtl'; x.font = `600 27px ${FA}`; x.fillText('بطاقة صعود الذكاء الاصطناعي الوكيل', SX - 44, 68); x.direction = 'ltr';
-  x.font = `700 33px ${FB}`; spacing(x, '4px'); x.fillText('AGENTIC AI BOARDING PASS', SX - 44, 114); spacing(x, '0px');
-  bpPlane(x, 452, 76, 70, -Math.PI / 9, 'rgba(255,255,255,.9)');
-  x.textAlign = 'left'; x.fillStyle = 'rgba(255,255,255,.7)'; x.font = `700 14px ${FB}`; spacing(x, '2.5px'); x.fillText('GDRFA · ' + String(DATA_EN.meta.event || 'GITEX').toUpperCase(), 500, 82); spacing(x, '0px');
+  // a plane climbing away from the logo on a dashed contrail
+  const c0 = [404, 112], c1 = [600, 112], c2 = [790, 64];
+  x.strokeStyle = 'rgba(255,255,255,.45)'; x.lineWidth = 2; x.setLineDash([2, 9]); x.lineCap = 'round';
+  x.beginPath(); x.moveTo(...c0); x.quadraticCurveTo(...c1, ...c2); x.stroke(); x.setLineDash([]); x.lineCap = 'butt';
+  bpPlane(x, c2[0] + 30, c2[1] - 10, 66, Math.atan2(c2[1] - c1[1], c2[0] - c1[0]), '#fff');
+  // the event, in both languages, set off by a gold rule
+  const ev = String(DATA_EN.meta.event || 'GITEX 2026').toUpperCase(), evAr = ev.replace('GITEX', 'جيتكس');
+  x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.82)'; x.direction = 'rtl'; x.font = `600 23px ${FA}`; x.fillText(`${evAr} · دبي`, SX - 44, 70); const wa = x.measureText(`${evAr} · دبي`).width; x.direction = 'ltr';
+  x.fillStyle = '#fff'; x.font = `700 25px ${FB}`; spacing(x, '4px'); x.fillText(`${ev} · DUBAI`, SX - 44, 111); const we = x.measureText(`${ev} · DUBAI`).width; spacing(x, '0px'); x.textAlign = 'left';
+  x.fillStyle = BP.gold; x.fillRect(SX - 44 - Math.max(wa, we) - 26, 44, 3, 74);
   // stub header
   x.textAlign = 'center'; x.fillStyle = '#fff'; x.direction = 'rtl'; x.font = `600 22px ${FA}`; x.fillText('بطاقة الصعود', SX + (W - SX) / 2, 68); x.direction = 'ltr';
   x.font = `700 24px ${FB}`; spacing(x, '4px'); x.fillText('BOARDING PASS', SX + (W - SX) / 2, 110); spacing(x, '0px'); x.textAlign = 'left';

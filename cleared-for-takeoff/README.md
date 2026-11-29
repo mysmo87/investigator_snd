@@ -147,7 +147,7 @@ When a visitor creates their passport, the form offers **"Save my passport so I 
 The keepsake can be drawn as an **Agentic AI Boarding Pass** instead of a passport. Set `PASS_STYLE=boarding`; the default, `passport`, keeps the passport. To preview it without changing anything, open the kiosk with `?pass=boarding` (for example `/?pass=boarding&lang=ar`).
 
 - **The card** uses the same details as the passport, laid out like an airline boarding pass:
-  - a navy header with the GDRFA logo and the bilingual title;
+  - a navy header with the GDRFA logo, a plane on a dashed contrail and the event (GITEX 2026 · Dubai, in English and Arabic);
   - the route from **DXB · GITEX 2026** to the visitor's learning track (AGT, GOV, CYB, CXP, DAT or EMG);
   - flight details: the pass number as the flight, date, boarding time, gate (the booth zone), seat and class (the level);
   - the organization, and the session attended as an ink stamp;
