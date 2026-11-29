@@ -5,7 +5,8 @@
          saved passport (image, journey, delete option) from the server.
      the rest = the course list itself, so the link still works if the saved passport has expired or was deleted.
    c = course refs per stage (discover-learn-practice-innovate), "." between courses.
-   lg = ar opens the page in Arabic (the kiosk's language when the passport was made); the visitor can switch here too. */
+   lg = ar opens the page in Arabic (the kiosk's language when the passport was made); the visitor can switch here too.
+   ps = b: the kiosk made a boarding pass rather than a passport (PASS_STYLE=boarding), so the page says "boarding pass". */
 (function () {
   const EN = { content: window.CFT_CONTENT, catalog: window.CFT_CATALOG };
   const AR = { content: window.CFT_LOCALIZE.localizeContent(EN.content, window.CFT_CONTENT_AR), catalog: window.CFT_LOCALIZE.localizeCatalog(EN.catalog, window.CFT_CONTENT_AR) };
@@ -39,7 +40,8 @@
   };
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
   let lang = params.get('lg') === 'ar' ? 'ar' : 'en', DATA, CATALOG, byRef;
-  const tr = (s, v) => { let out = lang === 'ar' && TEXT[s] ? TEXT[s] : s; if (v) out = out.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? String(v[k]) : m)); return out; };
+  const boarding = params.get('ps') === 'b' && !!window.PASS_WORDING;
+  const tr = (s, v) => { let out = lang === 'ar' && TEXT[s] ? TEXT[s] : s; if (boarding) out = window.PASS_WORDING.boarding(s, lang, out); if (v) out = out.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? String(v[k]) : m)); return out; };
   const root = document.getElementById('journey');
   const STAGES = { discover: ['Discover', 'Get oriented'], learn: ['Learn', 'Build the foundations'], practice: ['Practice', 'Get hands-on'], innovate: ['Innovate', 'Apply it to your work'] };
   const ORDER = ['discover', 'learn', 'practice', 'innovate'];
@@ -112,7 +114,8 @@
       const card = el('section', 'j-pass'), img = el('img', 'j-pass-img'), actions = el('div', 'j-actions');
       img.alt = tr('Agentic AI Passport for {n}: {t}, {l} level', { n: rec.visitor.name, t: track.title, l: DATA.levels[rec.journey.level] });
       const save = el('a', 'j-btn gold', tr('Save passport image'));
-      save.download = `Agentic-AI-Passport-${rec.visitor.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || rec.ref}.jpg`;
+      if (boarding) img.style.aspectRatio = '1800 / 720';
+      save.download = `Agentic-AI-${boarding ? 'Boarding-Pass' : 'Passport'}-${rec.visitor.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || rec.ref}.jpg`;
       save.setAttribute('aria-disabled', 'true');
       actions.append(save);
       card.append(img, actions);

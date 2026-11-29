@@ -864,3 +864,20 @@ html[dir="rtl"] .lang-btn{margin-right:0;margin-left:1rem}
 html[dir="rtl"] .tk-viewport{direction:ltr} /* the headlines keep crawling the same way; each keeps its own direction */
 html[dir="rtl"] .tk-item:not([dir]){direction:rtl;unicode-bidi:isolate}
 #fkLang{display:none} /* the kiosk header's language switch drives Fekra too */
+/* boarding-pass design (PASS_STYLE=boarding): a wider card, so the pass takes the full width and the QR panel and the
+   actions sit side by side under it (the preview wrapper steps aside so all three share one grid) */
+.passport-canvas.bp{aspect-ratio:1800/720}
+html[data-pass="boarding"] .passport-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:.8rem 1rem}
+html[data-pass="boarding"] .passport-wrap .pp-preview{display:contents}
+html[data-pass="boarding"] .passport-wrap .passport-canvas{grid-column:1 / -1;justify-self:center;width:min(100%,calc(49vh * 2.5))}
+html[data-pass="boarding"] .passport-wrap .pp-qr{align-self:stretch}
+html[data-pass="boarding"] .passport-wrap .pp-qr-code{width:8rem;height:8rem}
+html[data-pass="boarding"] .passport-wrap .pp-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem .6rem;align-content:center;padding:.8rem 1rem}
+html[data-pass="boarding"] .passport-wrap .pp-actions>:not(.btn){grid-column:1 / -1;margin:0}
+html[data-pass="boarding"] .passport-wrap .pp-actions>p:not(.small){display:none}
+html[data-pass="boarding"] .passport-wrap .pp-actions .btn{justify-content:center;text-align:center;white-space:normal;line-height:1.2;min-height:3.1rem;padding:.45rem .65rem;font-size:.86rem;gap:.45rem}
+html[data-pass="boarding"] .passport-wrap .pp-actions .btn .ic{flex:none}
+@media (max-width: 1100px){
+  html[data-pass="boarding"] .passport-wrap{grid-template-columns:minmax(0,1fr)}
+  html[data-pass="boarding"] .passport-wrap .pp-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

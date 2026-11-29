@@ -431,6 +431,7 @@ function createApp({ config, recommender, fekra, store, passports, avatar = null
           idleWarnSeconds: config.kiosk.idleWarnSeconds,
           idleResetSeconds: config.kiosk.idleResetSeconds,
           defaultLang: config.kiosk.defaultLang,
+          passStyle: config.kiosk.passStyle,
           fekra: { ...(fekra ? fekra.status() : { enabled: false }), idleResetSeconds: config.fekra.idleResetSeconds, storage: store ? store.status() : { available: false, persistent: false }, signIn: !!config.fekra.identityHeader, pdfEmail: config.fekra.pdfEmail },
           passport: passportConfig(),
           avatarAi: { enabled: !!(avatar && avatar.status().enabled) },
