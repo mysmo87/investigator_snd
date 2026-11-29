@@ -1705,11 +1705,9 @@ function drawPassport(cv, p) {
   ppFalcon(x, 1362, 372, 350, .2);
   ppSkyline(x, 1000, 800, .69, .3);
   ppBorder(x);
-  // header: authority logo (left), bilingual title and biometric symbol (right), all on the same paper
+  // header: authority logo (left) and biometric symbol (right), on the same paper
   const logo = ORG_LOGO;
   if (logo && logo.complete && logo.naturalWidth) { const lh = 104, lw = lh * logo.naturalWidth / logo.naturalHeight; x.drawImage(logo, 60, 46, lw, lh); }
-  x.fillStyle = PP.ink; x.textAlign = 'right'; x.direction = 'rtl'; x.font = `600 32px ${FA}`; x.fillText('جواز الذكاء الاصطناعي الوكيل', 1452, 92); x.direction = 'ltr';
-  x.font = `700 33px ${FB}`; spacing(x, '4px'); x.fillText('AGENTIC AI PASSPORT', 1452, 138); spacing(x, '0px'); x.textAlign = 'left';
   ppChip(x, 1478, 96, 56, 38);
   ppMicro(x, 'AGENTIC AI PASSPORT · GDRFA · UNITED ARAB EMIRATES · جواز الذكاء الاصطناعي · ', 60, 168, W - 120);
   // labels: English / Arabic, in the order passports print them
