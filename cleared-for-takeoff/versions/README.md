@@ -19,6 +19,7 @@ Every version below is a complete, working copy of the app: code, styles, assets
 | `PASSPORT_SAVE_V1`: FEKRA_V2_AUTONOMOUS plus saved passports (visitor consent, QR code reopens the saved passport on the phone, staff list and CSV) | `b15f671` | | `b15f671` | `versions/PASSPORT_SAVE_V1.png` |
 | `AI_AVATAR_V1`: PASSPORT_SAVE_V1 plus the AI 3D Traveler avatar tab (fal.ai, visitor consent) and the "Proudly Signed for My Agentic Trip with GDRFA" line on the big screen | `ae25932` | | `ae25932` | `versions/AI_AVATAR_V1.png` (AI tab; screenshot taken with fal mocked, so the "avatar" is the test photo) |
 | `ARABIC_V1`: English/Arabic switch for the whole kiosk (right-to-left Arabic, Arabic booth content, assistant, journeys, Fekra and phone page) | `3ff7930` | | `3ff7930` | `versions/ARABIC_V1.png` (home in Arabic) |
+| `BOARDING_PASS_V1`: ARABIC_V1 and later fixes plus the boarding pass as the visitor's keepsake (route DXB to the learning track, flight details, itinerary, tear-off stub with the QR code), with "boarding pass" wording in English and Arabic. `PASS_STYLE=passport` brings back the passport (commit `08bca08`) | `498b012` | | `498b012` | `versions/BOARDING_PASS_V1.png` (the boarding pass step) |
 
 Never move or delete these commits or tags. New work goes on new commits.
 
