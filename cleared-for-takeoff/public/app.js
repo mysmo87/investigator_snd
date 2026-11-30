@@ -26,7 +26,7 @@ const CONFIG = {
   fekra: null, // Fekra innovation assistant availability (set from /api/config; see fekra.js)
   passport: null, // saving passports: { save: off|optional|required|always, storage, retentionDays } (set from /api/config)
   avatarAi: null, // AI 3D Traveler avatar: { enabled } (set from /api/config)
-  passStyle: 'passport' // the keepsake's design: passport | boarding (PASS_STYLE on the server; ?pass=boarding previews it)
+  passStyle: 'boarding' // the keepsake's design: boarding (default) | passport (PASS_STYLE on the server; ?pass=passport previews it)
 };
 
 /* =====================================================================

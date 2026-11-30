@@ -142,9 +142,9 @@ When a visitor creates their passport, the form offers **"Save my passport so I 
 - **Saving mode:** by default (`PASSPORT_SAVE=always`) every passport is saved, with no checkbox; the form shows a notice explaining what is kept and for how long, as approved by GDRFA. `optional` brings back the "Save my passport" checkbox, `required` makes ticking it a condition of creating a passport, and `off` never saves.
 - **Persistence:** saved passports are files on the server. **On Railway, attach a volume and set `DATA_DIR`**, or they are lost on every deploy. The staff page shows a warning while storage is temporary.
 
-### Boarding pass design (optional)
+### Boarding pass design (the default)
 
-The keepsake can be drawn as an **Agentic AI Boarding Pass** instead of a passport. Set `PASS_STYLE=boarding`; the default, `passport`, keeps the passport. To preview it without changing anything, open the kiosk with `?pass=boarding` (for example `/?pass=boarding&lang=ar`).
+The keepsake is drawn as an **Agentic AI Boarding Pass**. Set `PASS_STYLE=passport` to go back to the passport design. To preview the passport without changing anything, open the kiosk with `?pass=passport` (for example `/?pass=passport&lang=ar`); `?pass=boarding` does the reverse.
 
 - **The card** uses the same details as the passport, laid out like an airline boarding pass:
   - a navy header with the GDRFA logo, a plane on a dashed contrail and the event (GITEX 2026 · Dubai, in English and Arabic);
@@ -156,7 +156,7 @@ The keepsake can be drawn as an **Agentic AI Boarding Pass** instead of a passpo
 - **Wording:** in this design the kiosk and the phone page say "boarding pass" / «بطاقة الصعود» wherever they would say "passport" / «جواز». The tables are in `public/shared/pass-wording.js`.
   - The border demo's real passports are left alone.
 - **What stays the same:** saving, the QR link and the staff page work exactly as for the passport.
-  - The phone page learns the design from the link (`ps=b`), so a boarding pass made earlier still opens as one if the setting changes later.
+  - The phone page learns the design from the link (`ps=b`), so a boarding pass still opens as one, and a passport saved before the switch still opens as a passport.
   - The downloaded file is `Agentic-AI-Boarding-Pass-<name>.png`.
 
 ## Interaction counts (staff page)
@@ -262,7 +262,7 @@ Setting **Root Directory** to `cleared-for-takeoff` also works; the app folder h
 | `RATE_LIMIT_PER_MINUTE` | No | `30` | Per client IP. All kiosks behind one venue IP share this limit. |
 | `IDLE_WARN_SECONDS` / `IDLE_RESET_SECONDS` | No | `75` / `90` | Kiosk inactivity warning and auto-reset. |
 | `KIOSK_DEFAULT_LANG` | No | `en` | The kiosk's starting language, `en` or `ar`. Visitors can switch at any time; a reset returns to this. |
-| `PASS_STYLE` | No | `passport` | The visitor's keepsake: `passport`, or `boarding` for the boarding-pass design. `?pass=boarding` previews it without changing the setting. |
+| `PASS_STYLE` | No | `boarding` | The visitor's keepsake: `boarding` for the boarding pass, or `passport`. `?pass=passport` or `?pass=boarding` previews the other design without changing the setting. |
 | `LOG_LEVEL` | No | `info` | `debug`, `info`, `warn` or `error` (JSON lines). |
 | `TRUST_PROXY` | No | `true` on Railway | Use `X-Forwarded-*` headers for client IP and HTTPS. |
 | `FEKRA_ENABLED` | No | `true` | Turns the Fekra assistant on or off (it also needs `ANTHROPIC_API_KEY`). |

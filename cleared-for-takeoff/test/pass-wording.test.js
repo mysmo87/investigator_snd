@@ -50,8 +50,8 @@ test('booth content changes only the keepsake strings; the border demo keeps its
   for (const s of Object.keys(W.CONTENT_AR)) assert.ok(strings(require('../public/data/content-ar.js')).some(([, v]) => v === s), `Arabic content string not found: ${s}`);
 });
 
-test('PASS_STYLE picks the design: passport by default, boarding on request, anything else refused', () => {
-  assert.equal(loadConfig({}).kiosk.passStyle, 'passport');
-  assert.equal(loadConfig({ PASS_STYLE: 'boarding' }).kiosk.passStyle, 'boarding');
+test('PASS_STYLE picks the design: boarding pass by default, passport on request, anything else refused', () => {
+  assert.equal(loadConfig({}).kiosk.passStyle, 'boarding');
+  assert.equal(loadConfig({ PASS_STYLE: 'passport' }).kiosk.passStyle, 'passport');
   assert.throws(() => loadConfig({ PASS_STYLE: 'ticket' }), /PASS_STYLE/);
 });

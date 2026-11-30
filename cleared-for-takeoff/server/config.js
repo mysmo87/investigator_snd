@@ -136,8 +136,8 @@ function loadConfig(env = process.env) {
       idleWarnSeconds: int(env, 'IDLE_WARN_SECONDS', 75, 10, 3600),
       idleResetSeconds: int(env, 'IDLE_RESET_SECONDS', 90, 15, 3600),
       defaultLang: oneOf(env, 'KIOSK_DEFAULT_LANG', 'en', ['en', 'ar']),
-      // the visitor's keepsake: a passport (default) or a boarding pass
-      passStyle: oneOf(env, 'PASS_STYLE', 'passport', ['passport', 'boarding'])
+      // the visitor's keepsake: a boarding pass (default) or a passport
+      passStyle: oneOf(env, 'PASS_STYLE', 'boarding', ['passport', 'boarding'])
     }
   };
   if (!/^[a-z0-9-]+(\/[a-z0-9.-]+)+$/i.test(cfg.avatar.model)) throw new Error('AVATAR_AI_MODEL must be a fal endpoint id such as fal-ai/flux-pro/kontext');
