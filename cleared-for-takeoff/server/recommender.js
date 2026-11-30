@@ -22,8 +22,9 @@ function buildSystemPrompt(content, catalog, contentAr) {
   const compact = {
     learningTracks: content.tracks.map(t => ({ id: t.id, title: t.title, titleArabic: ar('tracks', t.id), audienceLevel: t.level, description: t.desc, stageTopics: t.path })),
     levels: content.experience.map(e => ({ id: e.id, label: e.label, passportLevel: content.levels[e.level], passportLevelArabic: contentAr ? contentAr.levels[e.level] : undefined })),
-    interests: content.interests.map(i => ({ id: i.id, label: i.label })),
-    roles: content.roles.map(r => ({ id: r.id, label: r.label })),
+    interestGroups: (content.interestGroups || []).map(g => ({ id: g.id, label: g.label })),
+    interests: content.interests.map(i => ({ id: i.id, group: i.group, label: i.label, description: i.desc, relatedTags: (content.rules.interestRelated || {})[i.id] || [] })),
+    roles: content.roles.map(r => ({ id: r.id, label: r.label, description: r.desc })),
     courses: catalog.courses.map(c => ({ id: c.id, title: c.title, provider: c.provider, category: c.category, level: c.level, format: c.format, approxHours: c.hours, tracks: c.tracks, interests: c.interests, stages: c.stages, summary: c.summary })),
     boothDemos: content.demos.filter(d => d.id !== 'radar').map(d => ({ id: d.id, title: d.title, titleArabic: ar('demos', d.id), zone: d.zone, tracks: d.tracks, tags: d.tags, overview: d.overview })),
     boothSessions: content.sessions.map(s => ({ id: s.id, title: s.title, titleArabic: ar('sessions', s.id), type: s.type, track: s.track, tags: s.tags, description: s.desc }))
@@ -35,6 +36,8 @@ function buildSystemPrompt(content, catalog, contentAr) {
     'How to choose:',
     '- primaryTrack is the learning track that best fits the visitor\'s interests and role. secondaryTrack is the next-best, different track; treat it as a stretch.',
     '- For each stage, pick one or two courses (courseIds). Match the visitor\'s level: beginners get beginner courses, with at most an intermediate course as a stretch in practice or innovate; intermediate visitors get intermediate courses, with beginner refreshers only in discover and advanced courses only in innovate; advanced visitors get advanced and intermediate courses. Never choose a course two levels away from the visitor. Prefer courses whose stages include the current stage, whose tracks include the primary track and whose interests overlap the visitor\'s. Do not repeat a course across stages, and vary providers when the fit is equally good.',
+    '- Interests: courses, demos and sessions list the interest ids they cover (interests or tags). When an interest has few or no items tagged with it, its relatedTags say which tags also serve it. When the visitor chooses several interests, spread them across the four stages so that as many as possible are served by at least one course, demo or session, and say in why which interest a stage serves.',
+    '- Role: let the role shape the journey, not only the nextStep. For example, law enforcement and security professionals care about public safety, investigations and safeguards; data and AI professionals want hands-on, technical depth; business professionals want everyday productivity and process gains; educators and researchers want material they can teach or study; business leaders want value, risk and governance.',
     '- Choose courses for fit (the visitor\'s level, interests, role, track and stage), never for the provider. Keep the journey vendor-neutral: draw on several providers, use at most two courses from any one provider, and prefer two different providers within a stage when both fit well.',
     '- experienceId: for discover and practice suggest a booth demo; for learn and innovate suggest a booth session. Choose sessions that are live or upcoming according to the visitor message, never completed ones, and do not repeat a demo or session.',
     '- topic is a short headline for the stage (under ten words). why is one sentence telling the visitor why these courses suit them. nextStep is one concrete action they can take within 30 days that fits their role. summary is one or two sentences addressed to the visitor as "you".',
@@ -80,7 +83,7 @@ function buildUserMessage(profile, sessions, content, lang = 'en') {
   const visitor = {
     role: { id: profile.role, label: label(content.roles, profile.role) },
     experience: { id: profile.experience, label: label(content.experience, profile.experience) },
-    interests: profile.interests.map(id => ({ id, label: label(content.interests, id) }))
+    interests: profile.interests.map(id => ({ id, label: label(content.interests, id), group: (content.interests.find(x => x.id === id) || {}).group }))
   };
   if (profile.focusTrack) visitor.startedFromTrack = profile.focusTrack;
   const sessionStatus = {};

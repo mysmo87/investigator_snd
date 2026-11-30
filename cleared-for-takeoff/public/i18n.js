@@ -573,7 +573,16 @@
     "Welcome to the Agentic AI Future": "مرحباً بك في مستقبل الذكاء الاصطناعي الوكيل",
     "Proudly Signed for My Agentic Trip with GDRFA": "بكل فخر، سجّلت رحلتي الوكيلة مع إقامة دبي",
     "Switch to Arabic": "التبديل إلى العربية",
-    "Switch to English": "التبديل إلى الإنجليزية"
+    "Switch to English": "التبديل إلى الإنجليزية",
+    "Every AI journey is different.": "لكل رحلة في الذكاء الاصطناعي طابعها الخاص.",
+    "Tell us about yourself so we can personalize your AI learning journey.": "أخبرنا عن نفسك لنصمّم لك رحلة تعلّم شخصية في الذكاء الاصطناعي.",
+    "Choose one": "اختر واحداً",
+    "Choose all that apply": "اختر كل ما يناسبك",
+    "Discover what AI can do for you.": "اكتشف ما يمكن أن يقدّمه لك الذكاء الاصطناعي.",
+    "Choose the technologies and applications you would like to explore.": "اختر التقنيات والتطبيقات التي تودّ استكشافها.",
+    "Remove {t}": "إزالة {t}",
+    "+{n} more": "و{n} أخرى",
+    "Selected interests": "الاهتمامات المختارة"
   };
   const I18N = {
     lang: 'en',

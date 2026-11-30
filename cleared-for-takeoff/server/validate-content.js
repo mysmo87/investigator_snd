@@ -33,6 +33,24 @@ function validateContent(content, catalog) {
   });
   content.news.forEach(n => trackIds.has(n.track) || err(`News ${n.id}: unknown track ${n.track}`));
   roleIds.forEach(r => STAGES.forEach(s => (content.rules.nextSteps[r] && content.rules.nextSteps[r][s]) || err(`rules.nextSteps.${r}.${s} is missing`)));
+  // every interest belongs to a group and leads somewhere: a learning track, and tags that exist (interests or related)
+  const groupIds = ids(content.interestGroups || []);
+  content.interests.forEach(i => {
+    if (!groupIds.has(i.group)) err(`Interest ${i.id}: unknown group ${i.group}`);
+    const toTrack = content.rules.interestToTrack[i.id];
+    if (!toTrack || !Object.keys(toTrack).length) err(`rules.interestToTrack.${i.id} is missing`);
+    Object.keys(toTrack || {}).forEach(t => trackIds.has(t) || err(`rules.interestToTrack.${i.id}: unknown track ${t}`));
+  });
+  Object.entries(content.rules.interestRelated || {}).forEach(([i, tags]) => {
+    if (!interestIds.has(i)) err(`rules.interestRelated: unknown interest ${i}`);
+    tags.forEach(t => interestIds.has(t) || err(`rules.interestRelated.${i}: unknown tag ${t}`));
+  });
+  Object.entries(content.rules.roleBoost).forEach(([r, boost]) => {
+    if (!roleIds.has(r)) err(`rules.roleBoost: unknown role ${r}`);
+    Object.keys(boost).forEach(t => trackIds.has(t) || err(`rules.roleBoost.${r}: unknown track ${t}`));
+  });
+  [...content.demos.map(d => [`Demo ${d.id}`, d.tags]), ...content.sessions.map(x => [`Session ${x.id}`, x.tags])]
+    .forEach(([where, tags]) => (tags || []).forEach(t => interestIds.has(t) || err(`${where}: unknown tag ${t}`)));
   STAGES.forEach(s => ['demo', 'session'].includes(content.rules.stageExperience[s]) || err(`rules.stageExperience.${s} must be demo or session`));
 
   const courses = catalog.courses || [];

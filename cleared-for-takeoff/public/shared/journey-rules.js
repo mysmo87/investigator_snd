@@ -17,19 +17,24 @@
   const STAGES = ['discover', 'learn', 'practice', 'innovate'];
   const LEVELS = ['beginner', 'intermediate', 'advanced'];
   const LIMITS = { topic: 90, why: 240, nextStep: 240, summary: 420 };
-  const ROLE_SENTENCE = { gov: 'government employee', tech: 'technology professional', student: 'student', leader: 'business leader', other: 'curious visitor' };
+  const ROLE_SENTENCE = { gov: 'government employee', tech: 'technology professional', student: 'student', leader: 'business leader', security: 'law enforcement and security professional', dataai: 'data and AI professional', business: 'business professional', educator: 'educator or researcher', other: 'curious visitor' };
+  const ROLE_SENTENCE_AR = { gov: 'موظفاً حكومياً', tech: 'متخصصاً في التقنية', student: 'طالباً', leader: 'قائداً في الأعمال', security: 'متخصصاً في إنفاذ القانون والأمن', dataai: 'متخصصاً في البيانات والذكاء الاصطناعي', business: 'متخصصاً في الأعمال', educator: 'معلماً أو باحثاً', other: 'زائراً شغوفاً بالذكاء الاصطناعي' };
+  const withArticle = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
+  const MAX_LISTED = 4; // the summary names up to four interests, then counts the rest
   /* the sentences the rules write, per language (ctx.lang; the titles and labels come from the content passed in) */
   const TEXT = {
     en: {
       why: (level, track, list) => `Chosen for your ${level} level in ${track}${list ? ` and your interest in ${list}` : ''}.`,
-      summary: (role, exp, interests, primary, secondary) => `As a ${ROLE_SENTENCE[role]} with ${exp.toLowerCase()} AI experience, interested in ${interests}, your journey centres on ${primary} — with ${secondary} as your stretch track.`,
+      summary: (role, exp, interests, primary, secondary) => `As ${withArticle(ROLE_SENTENCE[role] || ROLE_SENTENCE.other)} with ${exp.toLowerCase()} AI experience, interested in ${interests}, your journey centres on ${primary} — with ${secondary} as your stretch track.`,
       list: arr => (arr.length > 1 ? arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1] : (arr[0] || '')),
+      more: n => `${n} more topics`,
       course: 'recommended course'
     },
     ar: {
       why: (level, track, list) => `اخترناها لتناسب مستوى «${level}» في مسار «${track}»${list ? ` واهتمامك بـ${list}` : ''}.`,
-      summary: (role, exp, interests, primary, secondary) => `بصفتك ${({ gov: 'موظفاً حكومياً', tech: 'متخصصاً في التقنية', student: 'طالباً', leader: 'قائداً في الأعمال', other: 'زائراً شغوفاً بالذكاء الاصطناعي' })[role]} بخبرة «${exp}» في الذكاء الاصطناعي، ومع اهتمامك بـ${interests}، تتمحور رحلتك حول مسار «${primary}»، مع مسار «${secondary}» لتوسيع آفاقك.`,
+      summary: (role, exp, interests, primary, secondary) => `بصفتك ${ROLE_SENTENCE_AR[role] || ROLE_SENTENCE_AR.other} بخبرة «${exp}» في الذكاء الاصطناعي، ومع اهتمامك بـ${interests}، تتمحور رحلتك حول مسار «${primary}»، مع مسار «${secondary}» لتوسيع آفاقك.`,
       list: arr => arr.join(' و'),
+      more: n => `${n} مجالات أخرى`,
       course: 'الدورة الموصى بها'
     }
   };
@@ -73,6 +78,20 @@
     return { profile };
   }
 
+  /* ---------- interest matching ----------
+     An item (course, demo or session) serves an interest directly when it is tagged with it, or partly when it is
+     tagged with one of the interest's related tags (rules.interestRelated): 2 points, or 1. Interests not yet served
+     by an earlier stage earn one more point, so several chosen interests spread across the roadmap. */
+  function interestPoints(tags, profile, content, covered) {
+    const rel = (content.rules && content.rules.interestRelated) || {};
+    let s = 0;
+    for (const i of profile.interests) {
+      if (tags.includes(i)) s += 2 + (covered && !covered.has(i) ? 1 : 0);
+      else if ((rel[i] || []).some(t => tags.includes(t))) s += 1;
+    }
+    return s;
+  }
+
   /* ---------- track scoring ---------- */
   function rankTracks(profile, content) {
     const R = content.rules, scores = {};
@@ -99,14 +118,14 @@
     return course.hours <= (TIME_LIMITS[k.time] || Infinity);
   }
 
-  function rankCourses(stage, profile, lvl, primary, secondary, catalog, used, options) {
+  function rankCourses(stage, profile, lvl, primary, secondary, catalog, used, options, content, covered) {
     const handsOn = !!(options && options.constraints && options.constraints.handsOn);
     return catalog.courses
       .map((c, i) => {
         let s = (c.stages.includes(stage) ? 4 : 0) + levelFit(c, lvl, stage);
         if (handsOn && HANDS_ON.test(c.format)) s += 3;
         s += c.tracks.includes(primary.id) ? 4 : c.tracks.includes(secondary.id) ? 1 : 0;
-        s += c.interests.filter(x => profile.interests.includes(x)).length * 2;
+        s += content ? interestPoints(c.interests, profile, content, covered) : c.interests.filter(x => profile.interests.includes(x)).length * 2;
         if (used.has(c.id)) s -= 20;
         return { c, i, s };
       })
@@ -119,12 +138,12 @@
   function rankExperiences(kind, profile, primary, ctx, used) {
     if (kind === 'demo') {
       return ctx.content.demos.filter(d => d.id !== 'radar')
-        .map((d, i) => ({ id: d.id, i, s: d.tags.filter(x => profile.interests.includes(x)).length * 2 + (d.tracks.includes(primary.id) ? 3 : 0) + (d.tracks[0] === primary.id ? 1 : 0) - (used.has(d.id) ? 20 : 0) }))
+        .map((d, i) => ({ id: d.id, i, s: interestPoints(d.tags, profile, ctx.content) + (d.tracks.includes(primary.id) ? 3 : 0) + (d.tracks[0] === primary.id ? 1 : 0) - (used.has(d.id) ? 20 : 0) }))
         .sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.id);
     }
     const status = id => ((ctx.sessions || []).find(s => s.id === id) || {}).status || 'upcoming';
     return ctx.content.sessions
-      .map((s, i) => ({ id: s.id, i, s: s.tags.filter(x => profile.interests.includes(x)).length * 2 + (s.track === primary.id ? 3 : 0) + (status(s.id) === 'done' ? -5 : 0) + (status(s.id) === 'live' ? 1 : 0) - (used.has(s.id) ? 20 : 0) }))
+      .map((s, i) => ({ id: s.id, i, s: interestPoints(s.tags, profile, ctx.content) + (s.track === primary.id ? 3 : 0) + (status(s.id) === 'done' ? -5 : 0) + (status(s.id) === 'live' ? 1 : 0) - (used.has(s.id) ? 20 : 0) }))
       // completed sessions only as a last resort
       .sort((a, b) => (status(a.id) === 'done') - (status(b.id) === 'done') || b.s - a.s || a.i - b.i).map(x => x.id);
   }
@@ -142,8 +161,9 @@
     const { content, catalog } = ctx, R = content.rules, T = textFor(ctx);
     const lvl = levelIndex(content, profile.experience);
     const ranked = rankTracks(profile, content), primary = ranked[0], secondary = ranked[1];
-    const usedC = new Set(), usedE = new Set(), usedP = {};
+    const usedC = new Set(), usedE = new Set(), usedP = {}, covered = new Set();
     const interestLabels = profile.interests.map(i => byId(content.interests, i).label);
+    const listed = interestLabels.length > MAX_LISTED ? [...interestLabels.slice(0, MAX_LISTED - 1), T.more(interestLabels.length - MAX_LISTED + 1)] : interestLabels;
     const k = options && options.constraints ? { ...options.constraints, time: TIME_LIMITS[options.constraints.time] ? options.constraints.time : 'any' } : null;
     const pinStage = {};
     STAGES.forEach(s => { pinStage[s] = []; });
@@ -152,7 +172,7 @@
       if (st) { pinStage[st].push(c); usedC.add(c.id); }
     });
     const stages = STAGES.map(stage => {
-      const rankedCourses = rankCourses(stage, profile, lvl, primary, secondary, catalog, usedC, options);
+      const rankedCourses = rankCourses(stage, profile, lvl, primary, secondary, catalog, usedC, options, content, covered);
       let pool = rankedCourses.filter(c => meetsConstraints(c, k)), relaxed = null;
       if (k && !pool.length && !pinStage[stage].length) {
         pool = rankedCourses.filter(c => meetsConstraints(c, { ...k, time: 'any' })); relaxed = 'time';
@@ -161,7 +181,7 @@
       const courses = [...pinStage[stage]];
       const fits = (c, strict) => !courses.includes(c) && (!strict || ((usedP[providerKey(c)] || 0) < MAX_PER_PROVIDER && !courses.some(x => providerKey(x) === providerKey(c))));
       for (const strict of [true, false]) for (const c of pool) { if (courses.length >= 2) break; if (fits(c, strict)) courses.push(c); } // diversity first, then fit alone
-      courses.forEach(c => { usedC.add(c.id); usedP[providerKey(c)] = (usedP[providerKey(c)] || 0) + 1; });
+      courses.forEach(c => { usedC.add(c.id); usedP[providerKey(c)] = (usedP[providerKey(c)] || 0) + 1; c.interests.forEach(i => covered.add(i)); });
       const expId = rankExperiences(R.stageExperience[stage], profile, primary, ctx, usedE)[0];
       usedE.add(expId);
       const tpl = (R.nextSteps[profile.role] || R.nextSteps.other)[stage];
@@ -182,7 +202,7 @@
     return {
       primaryTrack: primary.id,
       secondaryTrack: secondary.id,
-      summary: T.summary(profile.role, byId(content.experience, profile.experience).label, T.list(interestLabels), primary.title, secondary.title),
+      summary: T.summary(profile.role, byId(content.experience, profile.experience).label, T.list(listed), primary.title, secondary.title),
       stages
     };
   }
@@ -211,7 +231,7 @@
       courseIds = Array.from(new Set(courseIds)).slice(0, 2);
       if (!courseIds.length) {
         repairs++;
-        const alt = rankCourses(stage, profile, lvl, primary, secondary, catalog, usedC)[0];
+        const alt = rankCourses(stage, profile, lvl, primary, secondary, catalog, usedC, null, content)[0];
         if (alt) courseIds = [alt.id];
       }
       courseIds.forEach(id => usedC.add(id));
@@ -234,5 +254,5 @@
     return { plan: { primaryTrack, secondaryTrack, summary, stages }, repairs };
   }
 
-  return { STAGES, LEVELS, MAX_PER_PROVIDER, providerKey, LIMITS, TIME_LIMITS, HANDS_ON, validateProfile, rankTracks, buildRulesPlan, sanitizePlan, levelIndex, courseAllowed, meetsConstraints };
+  return { STAGES, LEVELS, MAX_PER_PROVIDER, providerKey, LIMITS, TIME_LIMITS, HANDS_ON, validateProfile, rankTracks, buildRulesPlan, sanitizePlan, levelIndex, courseAllowed, meetsConstraints, interestPoints };
 });

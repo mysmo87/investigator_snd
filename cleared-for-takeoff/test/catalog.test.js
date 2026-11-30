@@ -5,10 +5,17 @@ const content = require('../public/data/content.js');
 const catalog = require('../public/data/catalog.js');
 const rules = require('../public/shared/journey-rules.js');
 
+/* Every role and level with: each interest alone, every pair, all of them, and a fixed sample of larger sets
+   (17 interests make 131,071 combinations per role and level, too many to try them all). */
 const allProfiles = () => {
-  const ints = content.interests.map(i => i.id), out = [];
+  const ints = content.interests.map(i => i.id), sets = [];
+  ints.forEach((a, i) => { sets.push([a]); ints.slice(i + 1).forEach(b => sets.push([a, b])); });
+  sets.push(ints.slice());
+  let seed = 7; const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let n = 0; n < 120; n++) { const size = 3 + Math.floor(rand() * (ints.length - 3)); sets.push(ints.filter(() => rand() < size / ints.length)); }
+  const out = [];
   for (const role of content.roles.map(r => r.id)) for (const experience of content.experience.map(e => e.id))
-    for (let m = 1; m < 1 << ints.length; m++) out.push({ role, experience, interests: ints.filter((_, k) => m >> k & 1) });
+    sets.filter(x => x.length).forEach(interests => out.push({ role, experience, interests }));
   return out;
 };
 

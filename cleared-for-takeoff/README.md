@@ -25,6 +25,26 @@ cleared-for-takeoff/
 
 ## How the recommendations work
 
+### The three questions
+
+- **Role:** nine personas.
+  - Government Employee, Technology Professional, Student, Business Leader;
+  - Law Enforcement & Security, Data & AI Professional, Business Professional, Educator & Researcher;
+  - Other.
+- **Experience with AI:** Beginner, Intermediate or Advanced. This sets the passport or boarding-pass level: Explorer, Practitioner or Innovator.
+- **Interests:** 17, in two groups. The visitor can choose any number.
+  - **AI Technologies & Capabilities:** Agentic AI, Generative AI, Machine Learning, Data Analytics, Computer Vision, Language & Speech AI, Intelligent Automation, Data Engineering, Emerging Technologies.
+  - **Business Applications & Impact:** Government Services, Cybersecurity, Public Safety & Security, Customer Experience, Responsible AI & Governance, AI Strategy & Innovation, Decision Intelligence, Personal Productivity.
+
+How the answers shape the journey (all in `public/data/content.js`):
+- `rules.interestToTrack` maps each interest to the learning tracks.
+- `rules.roleBoost` and `rules.nextSteps` adapt the journey to each role.
+- Courses (`catalog.js`), demos and sessions are tagged with the interests they cover.
+- `rules.interestRelated` names tags that also serve an interest few items are tagged with. Computer Vision and Public Safety have no dedicated course yet, so they are served through related tags and through the border demo and identity session.
+- Interests not yet covered by an earlier stage score extra, so several interests spread across the four stages.
+
+The ids of the original roles and interests are unchanged, so journeys, QR links and logs made before still work. The server checks at start-up that every interest has a group and a track mapping, and that every role has next steps (`server/validate-content.js`).
+
 1. The kiosk sends only the three answers, as enum ids, to `POST /api/recommend`. A list of which sessions are live or finished is sent with them. **Name, email and photo never leave the kiosk.**
 2. The server calls Claude (default model `claude-opus-5-5`, effort `low`) with:
    - **A cached system prompt.** It holds the rules, all 37 courses, the tracks, demos and sessions (about 6k tokens), cached with prompt caching.

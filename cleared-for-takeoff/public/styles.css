@@ -632,6 +632,52 @@ body[data-view="home"] .content{padding:0}
 .opt span{font-size:.76rem;color:var(--text-2);line-height:1.4}
 .opt.sel{border-color:var(--cyan);background:linear-gradient(165deg,rgba(46,139,255,.38),rgba(10,30,80,.7));box-shadow:0 0 1.6rem rgba(46,139,255,.3),inset 0 0 0 1px rgba(70,210,255,.4)}
 .opt.sel::after{content:"";position:absolute;right:.8rem;top:.8rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23031029' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/70% no-repeat;box-shadow:0 0 .8rem var(--cyan)}
+/* AI Journey, About You and Interests: numbered sections of compact cards that fit one screen.
+   Same card size, type and icon size on both screens; inline-start/end so Arabic mirrors without extra rules. */
+.wq{animation:wqIn .4s var(--ease) both}
+@keyframes wqIn{from{opacity:0;transform:translateY(.6rem)}to{opacity:1;transform:none}}
+.wq-head{margin-bottom:1.3rem}
+.wq-head .q-title{font-size:2rem;margin-bottom:.35rem}
+.wq-head .q-sub{margin:0;font-size:1rem}
+.wq-sec+.wq-sec{margin-top:1.6rem}
+.wq-label{display:flex;align-items:center;gap:.75rem;margin-bottom:.8rem}
+.wq-num{flex:none;display:inline-grid;place-items:center;min-width:2.2rem;height:1.65rem;padding:0 .45rem;border-radius:.5rem;font-family:var(--f-display);font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--cyan);background:rgba(70,210,255,.1);border:1px solid rgba(70,210,255,.35)}
+.wq-title{font-family:var(--f-display);font-size:1.12rem;letter-spacing:.03em;color:var(--text)}
+.wq-rule{flex:1;min-width:1rem;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+html[dir="rtl"] .wq-rule{background:linear-gradient(270deg,var(--line-2),transparent)}
+.wq-hint{flex:none;font-size:.74rem;letter-spacing:.06em;color:var(--text-3)}
+.opt-grid.wq-grid{gap:.75rem;margin-bottom:0}
+.opt-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt-grid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opt.opt-h{flex-direction:row;align-items:center;gap:.9rem;text-align:start;min-height:6.75rem;padding:.85rem 2.1rem .85rem 1rem;padding-inline:1rem 2.1rem}
+.opt-h .opt-ic{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.8rem;background:rgba(70,210,255,.08);border:1px solid rgba(70,210,255,.22);transition:background .25s var(--ease),border-color .25s var(--ease)}
+.opt-h .opt-ic .ic{width:1.45rem;height:1.45rem;color:var(--cyan)}
+.opt-h .opt-tx{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.opt-h .opt-tx b{font-size:1.04rem;line-height:1.2;overflow-wrap:anywhere}
+.opt-h .opt-tx small{font-size:.76rem;line-height:1.35;color:var(--text-2)}
+.opt.opt-h.sel{border-color:#5cc8ff;background:linear-gradient(165deg,rgba(46,139,255,.3),rgba(10,30,80,.72))}
+.opt.opt-h.sel .opt-ic{background:rgba(70,210,255,.2);border-color:rgba(70,210,255,.65)}
+.opt.opt-h.sel::after{right:auto;inset-inline-end:.6rem;top:.6rem;width:1.3rem;height:1.3rem;animation:checkIn .3s var(--ease) both}
+@keyframes checkIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.opt.opt-h:active{transform:scale(.985)}
+/* footer: removable chips of the chosen interests, and the count beside Generate */
+.wiz-foot:has(.wq-chips){flex-wrap:nowrap}
+.wiz-foot:has(.wq-chips)>.btn,.wq-count{flex:none}
+.wq-chips{display:flex;gap:.4rem;min-width:0;overflow:hidden;flex:0 1 auto}
+.wq-chip{flex:none;display:inline-flex;align-items:center;gap:.4rem;max-width:13rem;padding:.32rem .55rem .32rem .7rem;padding-inline:.7rem .55rem;border-radius:2rem;border:1px solid rgba(70,210,255,.4);background:rgba(46,139,255,.16);color:var(--text);font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:checkIn .25s var(--ease) both}
+.wq-chip span{font-size:.95rem;line-height:1;color:var(--cyan)}
+button.wq-chip:hover{border-color:var(--cyan);background:rgba(46,139,255,.28)}
+.wq-chip.more{border-style:dashed;background:transparent;color:var(--text-2)}
+.wq-count{font-size:.8rem;color:var(--text-3);white-space:nowrap}
+.wq-count.on{color:var(--text-2)}
+.wq-count b{display:inline-grid;place-items:center;min-width:1.6rem;height:1.6rem;margin-inline-end:.2rem;padding:0 .35rem;border-radius:1rem;background:var(--cyan);color:#031029;font-weight:800}
+@media (prefers-reduced-motion:reduce){.wq,.wq-chip,.opt.opt-h.sel::after{animation:none}}
+@media (max-width:1200px){.opt-grid.g5{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* tall portrait touchscreens: let the wizard use the extra height instead of capping it at landscape size */
+@media (orientation:portrait) and (min-height:1200px){.wiz{height:min(84rem,calc(100dvh - 3rem))}}
+@media (max-width:1000px){.opt-grid.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.wq-chips{display:none}}
+@media (max-width:760px){.opt-grid.g3,.opt-grid.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.wq-hint{display:none}.opt.opt-h{min-height:5.4rem}.wiz-foot:has(.wq-chips){flex-wrap:wrap}}
+@media (max-width:420px){.opt-grid.g3,.opt-grid.g5{grid-template-columns:minmax(0,1fr)}}
 .processing{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
 .proc-radar{width:15rem;height:15rem;border-radius:50%;position:relative;border:1px solid rgba(70,210,255,.4);
   background:radial-gradient(circle,rgba(46,139,255,.25),transparent 65%),repeating-radial-gradient(circle,transparent 0 2.4rem,rgba(70,210,255,.18) 2.4rem calc(2.4rem + 1px));box-shadow:0 0 3rem rgba(46,139,255,.3)}

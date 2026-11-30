@@ -914,8 +914,10 @@ function openQRDest() {
 const norm = s => ' ' + String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9&'\s-]/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
 const kw = (t, list) => list.some(k => t.includes(' ' + k + ' '));
 const P = text => ['p', text], UL = items => ['ul', items], NOTE = text => ['note', text];
-const ROLE_WORDS = { gov: ['government employee', 'public sector', 'civil servant', 'government officer', 'work in government', 'work for the government'], tech: ['technology professional', 'developer', 'engineer', 'software', 'it professional', 'data scientist', 'architect', 'programmer'], student: ['student', 'studying', 'university', 'graduate'], leader: ['business leader', 'manager', 'executive', 'ceo', 'founder', 'director', 'leader'] };
-const ROLE_RECO = { gov: ['gov', 'agentic'], tech: ['agentic', 'cyber'], student: ['agentic', 'emerging'], leader: ['gov', 'emerging'], other: ['agentic', 'cx'] };
+const ROLE_WORDS = { gov: ['government employee', 'public sector', 'civil servant', 'government officer', 'work in government', 'work for the government'], security: ['law enforcement', 'police', 'policing', 'police officer', 'investigator', 'detective', 'security officer'], dataai: ['data scientist', 'data analyst', 'data professional', 'ai professional', 'ai engineer', 'machine learning engineer', 'data engineer'], educator: ['educator', 'teacher', 'lecturer', 'professor', 'researcher', 'academic'], business: ['business professional', 'human resources', 'work in hr', 'work in finance', 'work in marketing', 'work in operations', 'accountant'], tech: ['technology professional', 'developer', 'engineer', 'software', 'it professional', 'architect', 'programmer'], student: ['student', 'studying', 'university', 'graduate'], leader: ['business leader', 'manager', 'executive', 'ceo', 'founder', 'director', 'leader'] };
+/* how the assistant names each role in an English sentence ("As a … I’d suggest") */
+const ROLE_PHRASE = { gov: 'government employee', tech: 'technology professional', student: 'student', leader: 'business leader', security: 'law enforcement and security professional', dataai: 'data and AI professional', business: 'business professional', educator: 'teacher or researcher', other: 'visitor' };
+const ROLE_RECO = { gov: ['gov', 'agentic'], tech: ['agentic', 'cyber'], student: ['agentic', 'emerging'], leader: ['gov', 'emerging'], security: ['cyber', 'gov'], dataai: ['data', 'agentic'], business: ['cx', 'agentic'], educator: ['agentic', 'emerging'], other: ['agentic', 'cx'] };
 const TOPIC_TRACK = [[['agent', 'agents', 'agentic'], 'agentic'], [['security', 'cyber', 'cybersecurity', 'deepfake', 'deepfakes'], 'cyber'], [['customer', 'customers', 'experience', 'cx'], 'cx'], [['data', 'analytics', 'forecasting'], 'data'], [['government', 'public', 'services'], 'gov'], [['future', 'emerging', 'quantum', 'innovation'], 'emerging']];
 const detectRole = t => Object.keys(ROLE_WORDS).find(r => kw(t, ROLE_WORDS[r]));
 
@@ -965,7 +967,7 @@ const R = {
   },
   recoRole(role) {
     const [a, b] = ROLE_RECO[role].map(getTrack), label = byId(DATA.roles, role).label;
-    return { blocks: [P(tr('As a {r}, I’d suggest starting with “{a}” ({l}) and following up with “{b}”.', { r: I18N.lang === 'ar' ? label : label.toLowerCase(), a: a.title, l: tr(a.level), b: b.title })),
+    return { blocks: [P(tr('As a {r}, I’d suggest starting with “{a}” ({l}) and following up with “{b}”.', { r: I18N.lang === 'ar' ? label : ROLE_PHRASE[role] || label.toLowerCase(), a: a.title, l: tr(a.level), b: b.title })),
       UL([`${a.title}: ${a.desc}`, `${b.title}: ${b.desc}`]), P(tr('For a roadmap tailored to your experience and interests, try the AI Journey — it takes under two minutes.'))],
       actions: [{ label: a.title, action: 'open-track', id: a.id }, { label: b.title, action: 'open-track', id: b.id }, { label: tr('Start My AI Journey'), action: 'start-journey', gold: true }],
       follow: ['What sessions are happening today?', 'What is the Agentic AI Passport?'] };
@@ -1041,7 +1043,8 @@ const AR_BRIDGE = [
   [/جواز|بطاقه الصعود|بطاقه صعود/, 'passport'], [/الشاشه الكبيره/, 'big screen'],
   [/رحلتي|رحله التعلم|خارطه الطريق|تخصيص|مخصصه|يخصص/, 'my journey personalise'],
   [/دوره|دورات|شهاده|شهادات/, 'courses'], [/مبتدئ|المبتدئين|البدايه/, 'beginner'], [/متوسط/, 'intermediate'], [/متقدم|خبير/, 'advanced'],
-  [/موظف حكومي|القطاع العام|اعمل في الحكومه|موظفه حكوميه/, 'government employee'], [/مطور|مبرمج|مهندس|متخصص في التقنيه|تقنيه المعلومات/, 'developer'],
+  [/موظف حكومي|القطاع العام|اعمل في الحكومه|موظفه حكوميه/, 'government employee'], [/الشرطه|شرطي|انفاذ القانون|محقق|ضابط امن/, 'law enforcement'],
+  [/عالم بيانات|محلل بيانات|متخصص في البيانات|مهندس بيانات|مهندس ذكاء اصطناعي/, 'data scientist'], [/معلم|مدرس|محاضر|استاذ جامعي|باحث|اكاديمي/, 'educator'], [/الموارد البشريه|محاسب|اعمل في التسويق|اعمل في الماليه/, 'business professional'], [/مطور|مبرمج|مهندس|متخصص في التقنيه|تقنيه المعلومات/, 'developer'],
   [/طالب|طالبه|ادرس|جامعه/, 'student'], [/مدير|قائد|رئيس تنفيذي|مؤسس/, 'manager'],
   [/ابدا|انصح|تنصح|توصي|اقترح|ماذا اتعلم|المناسب لي|يناسبني|اي مسار/, 'which track right for me recommend start'],
   [/الخصوصيه|بياناتي|تخزين|تحفظ|تحتفظ|محفوظه/, 'privacy my data stored'],
@@ -1223,19 +1226,51 @@ function openWizard(opts = {}) {
 }
 function closeWizard() { stopCamera(); state.wizard.open = false; state.wizard.token++; $('#wizard').classList.remove('open'); updateGlobe(); if (state.view === 'journey') renderJourney(); }
 function wizGo(step) { stopCamera(); state.wizard.step = step; renderWizard(); $('#wizBody').scrollTop = 0; }
+/* About You and Interests: numbered sections of compact cards (one choice per section on About You, any number on Interests) */
+function wizSection(num, title, hint, cols, single, cards) {
+  const id = `wq-${cols}-${num}`;
+  return `<section class="wq-sec"><div class="wq-label" id="${id}"><span class="wq-num">${num}</span><span class="wq-title">${esc(title)}</span><span class="wq-rule" aria-hidden="true"></span><span class="wq-hint">${hint}</span></div>
+    <div class="opt-grid ${cols} wq-grid" role="${single ? 'radiogroup' : 'group'}" aria-labelledby="${id}">${cards.join('')}</div></section>`;
+}
+function wizCard(action, x, on, single) {
+  const pressed = single ? `role="radio" aria-checked="${on}"` : `aria-pressed="${on}"`;
+  return `<button type="button" class="opt opt-h${on ? ' sel' : ''}" data-action="${action}" data-id="${x.id}" ${pressed}><span class="opt-ic">${ic(x.icon)}</span><span class="opt-tx"><b>${esc(x.label)}</b><small>${esc(x.desc)}</small></span></button>`;
+}
+function wizFootHTML(step) {
+  const w = state.wizard;
+  if (step === 1) {
+    const ready = w.role && w.experience;
+    return `<button class="btn btn-ghost" data-action="wiz-close">${tr('Cancel')}</button><span class="spacer"></span><span class="hint">${ready ? tr('Great — next, your interests') : tr('Select one option in each group')}</span><button class="btn btn-primary" data-action="wiz-next" ${ready ? '' : 'disabled'}>${tr('Continue')} ${ic('arrow')}</button>`;
+  }
+  const n = w.interests.length, shown = w.interests.slice(0, 3);
+  const chips = shown.map(id => { const i = byId(DATA.interests, id); return i ? `<button type="button" class="wq-chip" data-action="wiz-interest" data-id="${id}" aria-label="${esc(tr('Remove {t}', { t: i.label }))}">${esc(i.label)}<span aria-hidden="true">×</span></button>` : ''; }).join('');
+  return `<button class="btn btn-ghost" data-action="wiz-back">${ic('chevL')} ${tr('Back')}</button><div class="wq-chips" role="group" aria-label="${esc(tr('Selected interests'))}">${chips}${n > shown.length ? `<span class="wq-chip more">${tr('+{n} more', { n: n - shown.length })}</span>` : ''}</div><span class="spacer"></span><span class="wq-count${n ? ' on' : ''}" aria-live="polite">${n ? tr('{n} selected', { n: `<b>${n}</b>` }) : tr('Select at least one interest')}</span><button class="btn btn-gold" data-action="wiz-generate" ${n ? '' : 'disabled'}>${ic('spark')} ${tr('Generate My Learning Journey')}</button>`;
+}
+/* a choice updates the cards in place (so the border, highlight and check animate) and redraws only the footer */
+function wizSync() {
+  const w = state.wizard, body = $('#wizBody');
+  $$('.opt-h[data-action]', body).forEach(b => {
+    const id = b.dataset.id, a = b.dataset.action;
+    const on = a === 'wiz-role' ? w.role === id : a === 'wiz-exp' ? w.experience === id : w.interests.includes(id);
+    b.classList.toggle('sel', on);
+    b.setAttribute(b.hasAttribute('aria-checked') ? 'aria-checked' : 'aria-pressed', String(on));
+  });
+  $('#wizFoot').innerHTML = wizFootHTML(w.step);
+}
 function renderWizard() {
   const w = state.wizard, cur = Math.min(w.step, 5);
   $('#wizStepper').innerHTML = WIZ_STEPS.map((l, i) => `${i ? '<span class="stp-line"></span>' : ''}<div class="stp ${i + 1 === cur ? 'on' : i + 1 < cur ? 'ok' : ''}"><i>${i + 1 < cur ? '✓' : i + 1}</i><span>${tr(l)}</span></div>`).join('');
   const body = $('#wizBody'), foot = $('#wizFoot');
   if (w.step === 1) {
-    body.innerHTML = `<div class="q-title">${tr('Tell us about yourself')}</div><p class="q-sub">${tr('Two quick questions so we can tailor your journey. Nothing is stored.')}</p>
-      <div class="stage-sec">${tr('What best describes your role?')}</div><div class="opt-grid c5">${DATA.roles.map(r => `<button class="opt${w.role === r.id ? ' sel' : ''}" data-action="wiz-role" data-id="${r.id}" aria-pressed="${w.role === r.id}">${ic(r.icon)}<b>${esc(r.label)}</b><span>${esc(r.desc)}</span></button>`).join('')}</div>
-      <div class="stage-sec">${tr('What is your experience with AI?')}</div><div class="opt-grid c3">${DATA.experience.map(e => `<button class="opt${w.experience === e.id ? ' sel' : ''}" data-action="wiz-exp" data-id="${e.id}" aria-pressed="${w.experience === e.id}">${ic(e.icon)}<b>${esc(e.label)}</b><span>${esc(e.desc)}</span></button>`).join('')}</div>`;
-    foot.innerHTML = `<button class="btn btn-ghost" data-action="wiz-close">${tr('Cancel')}</button><span class="spacer"></span><span class="hint">${w.role && w.experience ? tr('Great — next, your interests') : tr('Select one option in each group')}</span><button class="btn btn-primary" data-action="wiz-next" ${w.role && w.experience ? '' : 'disabled'}>${tr('Continue')} ${ic('arrow')}</button>`;
+    body.innerHTML = `<div class="wq"><div class="wq-head"><div class="q-title">${tr('Every AI journey is different.')}</div><p class="q-sub">${tr('Tell us about yourself so we can personalize your AI learning journey.')}</p></div>
+      ${wizSection('01', tr('What best describes your role?'), tr('Choose one'), 'g3', true, DATA.roles.map(r => wizCard('wiz-role', r, w.role === r.id, true)))}
+      ${wizSection('02', tr('What is your experience with AI?'), tr('Choose one'), 'g3', true, DATA.experience.map(e => wizCard('wiz-exp', e, w.experience === e.id, true)))}</div>`;
+    foot.innerHTML = wizFootHTML(1);
   } else if (w.step === 2) {
-    body.innerHTML = `<div class="q-title">${tr('Choose your interests')}</div><p class="q-sub">${tr('Select as many as you like — your roadmap adapts to every choice.')}</p>
-      <div class="opt-grid c4">${DATA.interests.map(i => { const on = w.interests.includes(i.id); return `<button class="opt${on ? ' sel' : ''}" data-action="wiz-interest" data-id="${i.id}" aria-pressed="${on}">${ic(i.icon)}<b>${esc(i.label)}</b><span>${esc(i.desc)}</span></button>`; }).join('')}</div>`;
-    foot.innerHTML = `<button class="btn btn-ghost" data-action="wiz-back">${ic('chevL')} ${tr('Back')}</button><span class="spacer"></span><span class="hint">${w.interests.length ? tr('{n} selected', { n: w.interests.length }) : tr('Select at least one interest')}</span><button class="btn btn-gold" data-action="wiz-generate" ${w.interests.length ? '' : 'disabled'}>${ic('spark')} ${tr('Generate My Learning Journey')}</button>`;
+    const group = g => DATA.interests.filter(i => i.group === g.id).map(i => wizCard('wiz-interest', i, w.interests.includes(i.id), false));
+    body.innerHTML = `<div class="wq"><div class="wq-head"><div class="q-title">${tr('Discover what AI can do for you.')}</div><p class="q-sub">${tr('Choose the technologies and applications you would like to explore.')}</p></div>
+      ${(DATA.interestGroups || []).map((g, n) => wizSection(String(n + 1).padStart(2, '0'), g.label, tr('Choose all that apply'), 'g5', false, group(g))).join('')}</div>`;
+    foot.innerHTML = wizFootHTML(2);
   } else if (w.step === 3) {
     const lines = [tr('Understanding your interests…'), tr('Identifying relevant AI opportunities…'), tr('Building your personalized learning journey…')];
     body.innerHTML = `<div class="processing"><div class="proc-radar" aria-hidden="true"></div><div class="proc-lines" role="status">${lines.map((l, i) => `<div class="proc-line" id="pl${i}"><span class="st"></span>${l}</div>`).join('')}</div></div>`;
@@ -2005,9 +2040,9 @@ const ACTIONS = {
   'zone-filter': d => { state.zoneFilter = state.zoneFilter === d.zone ? null : d.zone; renderSessionList(); },
   'mark-attended': d => { state.attended = state.attended === d.id ? null : d.id; if (state.attended) sendEvent('session_attended', { session: d.id }); if (state.passport && state.passport.saved) syncSavedPassport(); toast(state.attended ? tr('Session added to your Agentic AI Passport.') : tr('Session removed from your passport.')); openSession(d.id); if (state.view === 'sessions') renderSessionList(); if (state.view === 'journey') renderJourney(); },
   'wiz-close': () => closeWizard(),
-  'wiz-role': d => { state.wizard.role = d.id; renderWizard(); },
-  'wiz-exp': d => { state.wizard.experience = d.id; renderWizard(); },
-  'wiz-interest': d => { const a = state.wizard.interests, i = a.indexOf(d.id); if (i >= 0) a.splice(i, 1); else a.push(d.id); renderWizard(); },
+  'wiz-role': d => { state.wizard.role = d.id; wizSync(); },
+  'wiz-exp': d => { state.wizard.experience = d.id; wizSync(); },
+  'wiz-interest': d => { const a = state.wizard.interests, i = a.indexOf(d.id); if (i >= 0) a.splice(i, 1); else a.push(d.id); wizSync(); },
   'wiz-next': () => { if (state.wizard.role && state.wizard.experience) wizGo(2); },
   'wiz-back': () => wizGo(1),
   'wiz-generate': () => { if (state.wizard.interests.length) wizGo(3); },
