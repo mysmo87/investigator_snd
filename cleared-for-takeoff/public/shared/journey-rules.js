@@ -48,6 +48,14 @@
      and "DeepLearning.AI × crewAI" count as DeepLearning.AI. */
   const MAX_PER_PROVIDER = 2;
   const providerKey = c => String(c.provider || '').split(/ on | × | & /)[0].trim().toLowerCase();
+  /* SAS first, not SAS only: a SAS Learning course that already fits a stage (stage, level, the visitor's interests or
+     track, role and technical profile) earns SAS_BONUS, enough to win over a comparable course from another provider but
+     not over a clearly better one. A SAS course that does not fit earns nothing, and SAS is not held to the
+     per-provider cap that keeps other providers to two courses a journey. */
+  const PREFERRED_PROVIDER = 'sas learning';
+  const SAS_BONUS = 3;
+  const isPreferred = c => providerKey(c) === PREFERRED_PROVIDER;
+  const TECHNICAL_ROLES = ['tech', 'dataai'];
   const clip = (s, max) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
   function levelIndex(content, experienceId) {
@@ -115,17 +123,34 @@
   function meetsConstraints(course, k) {
     if (!k) return true;
     if (k.freeOnly && course.cost !== 'free') return false;
-    return course.hours <= (TIME_LIMITS[k.time] || Infinity);
+    const limit = TIME_LIMITS[k.time] || Infinity;
+    if (course.hours == null) return limit === Infinity; // no stated duration: only when there is no time limit
+    return course.hours <= limit;
+  }
+  /* the visitor's professional profile. The questionnaire has no industry question, so an industry course needs the
+     visitor's role to imply that industry (course.roles) and one of their interests to match; otherwise it is left out.
+     Technical courses are held back from non-technical beginners, and a little from non-technical intermediates. */
+  function profileFit(course, profile, lvl) {
+    let s = 0;
+    const forRole = (course.roles || []).includes(profile.role);
+    if (course.industry) s += forRole && course.interests.some(i => profile.interests.includes(i)) ? 2 : -30;
+    else if (forRole) s += 1;
+    if (course.audience === 'technical' && !TECHNICAL_ROLES.includes(profile.role)) s -= lvl === 0 ? 5 : lvl === 1 ? 2 : 0;
+    return s;
   }
 
   function rankCourses(stage, profile, lvl, primary, secondary, catalog, used, options, content, covered) {
     const handsOn = !!(options && options.constraints && options.constraints.handsOn);
     return catalog.courses
       .map((c, i) => {
-        let s = (c.stages.includes(stage) ? 4 : 0) + levelFit(c, lvl, stage);
+        const fitLevel = levelFit(c, lvl, stage), fitProfile = profileFit(c, profile, lvl);
+        let s = (c.stages.includes(stage) ? 4 : 0) + fitLevel + fitProfile;
         if (handsOn && HANDS_ON.test(c.format)) s += 3;
         s += c.tracks.includes(primary.id) ? 4 : c.tracks.includes(secondary.id) ? 1 : 0;
         s += content ? interestPoints(c.interests, profile, content, covered) : c.interests.filter(x => profile.interests.includes(x)).length * 2;
+        // SAS first: only when the course is genuinely relevant to this stage and this visitor
+        const relevant = c.stages.includes(stage) && fitLevel >= 2 && fitProfile >= 0 && c.interests.some(x => profile.interests.includes(x));
+        if (isPreferred(c) && relevant) s += SAS_BONUS;
         if (used.has(c.id)) s -= 20;
         return { c, i, s };
       })
@@ -179,7 +204,7 @@
         if (!pool.length) { pool = rankedCourses; relaxed = 'all'; }
       }
       const courses = [...pinStage[stage]];
-      const fits = (c, strict) => !courses.includes(c) && (!strict || ((usedP[providerKey(c)] || 0) < MAX_PER_PROVIDER && !courses.some(x => providerKey(x) === providerKey(c))));
+      const fits = (c, strict) => !courses.includes(c) && (!strict || ((isPreferred(c) || (usedP[providerKey(c)] || 0) < MAX_PER_PROVIDER) && !courses.some(x => providerKey(x) === providerKey(c))));
       for (const strict of [true, false]) for (const c of pool) { if (courses.length >= 2) break; if (fits(c, strict)) courses.push(c); } // diversity first, then fit alone
       courses.forEach(c => { usedC.add(c.id); usedP[providerKey(c)] = (usedP[providerKey(c)] || 0) + 1; c.interests.forEach(i => covered.add(i)); });
       const expId = rankExperiences(R.stageExperience[stage], profile, primary, ctx, usedE)[0];
@@ -254,5 +279,5 @@
     return { plan: { primaryTrack, secondaryTrack, summary, stages }, repairs };
   }
 
-  return { STAGES, LEVELS, MAX_PER_PROVIDER, providerKey, LIMITS, TIME_LIMITS, HANDS_ON, validateProfile, rankTracks, buildRulesPlan, sanitizePlan, levelIndex, courseAllowed, meetsConstraints, interestPoints };
+  return { STAGES, LEVELS, MAX_PER_PROVIDER, PREFERRED_PROVIDER, SAS_BONUS, isPreferred, profileFit, providerKey, LIMITS, TIME_LIMITS, HANDS_ON, validateProfile, rankTracks, buildRulesPlan, sanitizePlan, levelIndex, courseAllowed, meetsConstraints, interestPoints };
 });

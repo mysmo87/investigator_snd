@@ -858,7 +858,7 @@ function openCourse(id) {
   const tracks = c.tracks.map(getTrack).filter(Boolean);
   openModal({ colors: (tracks[0] || DATA.tracks[0]).colors, icon: 'tracks', title: c.title, labels: `<span class="pill${c.level === 'advanced' ? ' gold' : ''}">${tr(LEVEL_LABEL[c.level])}</span><span class="pill">${esc(c.provider)}</span>`, body: `
     <div><section><h4>${tr('About this course')}</h4><p>${esc(c.summary)}</p>${I18N.lang === 'ar' ? `<p class="small">${tr('The course is taught in English unless its description says otherwise.')}</p>` : ''}</section>
-      <section><h4>${tr('Details')}</h4><dl class="kv"><dt>${tr('Provider')}</dt><dd>${esc(c.provider)}</dd>${c.category ? `<dt>${tr('Category')}</dt><dd>${esc(tr(c.category))}</dd>` : ''}<dt>${tr('Level')}</dt><dd>${tr(LEVEL_LABEL[c.level])}${'providerLevel' in c && c.providerLevel !== LEVEL_LABEL[c.level] ? ` <span class="small">(${c.providerLevel ? tr('{p} lists it as {l}', { p: esc(c.provider), l: esc(tr(c.providerLevel)) }) : tr('no level stated by {p}', { p: esc(c.provider) })})</span>` : ''}</dd><dt>${tr('Format')}</dt><dd>${esc(tr(c.format))}</dd><dt>${tr('Effort')}</dt><dd>≈ ${fmtHours(c.hours)}</dd><dt>${tr('Access')}</dt><dd>${tr(COST_LABEL[c.cost] || 'See provider')}</dd>${c.verifiedOn ? `<dt>${tr('Checked')}</dt><dd>${esc(new Date(c.verifiedOn + 'T12:00:00Z').toLocaleDateString(LOCALE(), { day: 'numeric', month: 'short', year: 'numeric' }))}</dd>` : ''}</dl></section>
+      <section><h4>${tr('Details')}</h4><dl class="kv"><dt>${tr('Provider')}</dt><dd>${esc(c.provider)}</dd>${c.category ? `<dt>${tr('Category')}</dt><dd>${esc(tr(c.category))}</dd>` : ''}<dt>${tr('Level')}</dt><dd>${tr(LEVEL_LABEL[c.level])}${'providerLevel' in c && c.providerLevel !== LEVEL_LABEL[c.level] ? ` <span class="small">(${c.providerLevel ? tr('{p} lists it as {l}', { p: esc(c.provider), l: esc(tr(c.providerLevel)) }) : tr('no level stated by {p}', { p: esc(c.provider) })})</span>` : ''}</dd><dt>${tr('Format')}</dt><dd>${esc(tr(c.format))}</dd><dt>${tr('Effort')}</dt><dd>${c.hours == null ? tr('Not stated by {p}', { p: esc(c.provider) }) : `≈ ${fmtHours(c.hours)}`}</dd><dt>${tr('Access')}</dt><dd>${tr(COST_LABEL[c.cost] || 'See provider')}</dd>${c.verifiedOn ? `<dt>${tr('Checked')}</dt><dd>${esc(new Date(c.verifiedOn + 'T12:00:00Z').toLocaleDateString(LOCALE(), { day: 'numeric', month: 'short', year: 'numeric' }))}</dd>` : ''}</dl></section>
       <section><h4>${tr('Part of these tracks')}</h4><div class="chips">${relTrackChips(c.tracks)}</div></section></div>
     <div><div class="side-box course-qr"><h4>${tr('Open on your phone')}</h4><canvas id="courseQr" width="300" height="300" aria-label="${esc(tr('QR code linking to {t}', { t: c.title }))}"></canvas><p class="small" dir="ltr">${esc(c.url.replace(/^https?:\/\//, ''))}</p><a class="btn btn-ghost btn-sm" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${ic('arrow')} ${tr('Open the course page')}</a></div>
       <p class="disclaimer">${ic('info')}<span>${tr('External course by {p}. Content, pricing and certificates are set by the provider and may change; GDRFA does not operate this course.', { p: esc(c.provider) })}</span></p></div>` });
@@ -1002,7 +1002,7 @@ const R = {
     const trk = getTrack(topic ? topic[1] : 'agentic');
     const levels = lvlWord ? [lvlWord[0]] : RULES.LEVELS;
     const list = levels.map(l => [l, CATALOG.courses.filter(c => c.tracks.includes(trk.id) && c.level === l)]);
-    return { blocks: [P(lvlWord ? tr('Courses for {t} at {l} level:', { t: trk.title, l: tr(lvlWord[0]) }) : tr('Courses for {t}:', { t: trk.title })), UL(list.flatMap(([l, cs]) => cs.map(c => `${c.title} — ${c.provider} (${tr(LEVEL_LABEL[l])}, ≈${fmtHours(c.hours)})`))), P(tr('Tap a course in the Learning Tracks screen to get a QR code for your phone, or build a personalised journey.'))],
+    return { blocks: [P(lvlWord ? tr('Courses for {t} at {l} level:', { t: trk.title, l: tr(lvlWord[0]) }) : tr('Courses for {t}:', { t: trk.title })), UL(list.flatMap(([l, cs]) => cs.map(c => `${c.title} — ${c.provider} (${tr(LEVEL_LABEL[l])}${c.hours == null ? '' : `, ≈${fmtHours(c.hours)}`})`))), P(tr('Tap a course in the Learning Tracks screen to get a QR code for your phone, or build a personalised journey.'))],
       actions: [{ label: tr('Open {t}', { t: trk.title }), action: 'open-track', id: trk.id }, { label: tr('Personalise my journey'), action: 'personalize', id: trk.id, gold: true }], follow: ['Which learning track is right for me?', 'What is Agentic AI?'] };
   },
   fallback: () => ({ blocks: [P(tr('I don’t have a confident answer to that in my demo knowledge base yet. I can help with Agentic AI basics, today’s sessions, the booth demos, learning tracks or your personalised journey.'))], follow: DATA.defaultSuggestions })
@@ -1158,6 +1158,7 @@ const STAGE_LABEL = { discover: _t('Discover'), learn: _t('Learn'), practice: _t
 const firstSentence = t => String(t).split(/(?<=[.؟!])\s/)[0].replace(/\.$/, '') + '.';
 const getCourse = id => byId(CATALOG.courses, id);
 const fmtHours = h => h < 1 ? tr('{m} min', { m: Math.round(h * 60) }) : tr('{h} h', { h });
+const effort = h => (h == null ? '' : ` · ≈${fmtHours(h)}`); // nothing when the provider states no duration
 const sessionStatusList = () => sessionsWithStatus().map(s => ({ id: s.id, status: s.status }));
 const rulesCtx = () => ({ content: DATA, catalog: CATALOG, sessions: sessionStatusList(), lang: I18N.lang });
 const profileFromWizard = w => ({ role: w.role, experience: w.experience, interests: [...w.interests], ...(w.focusTrack ? { focusTrack: w.focusTrack } : {}) });
@@ -1200,7 +1201,7 @@ function journeyLink(j, saved) {
   return base.replace(/\/?$/, '/') + 'journey.html#' + q.toString();
 }
 function courseRow(c) {
-  return `<button class="course-btn" data-action="open-course" data-id="${c.id}">${ic('tracks')}<span><b>${esc(c.title)}</b><em>${esc(c.provider)} · ${tr(LEVEL_LABEL[c.level])} · ≈${fmtHours(c.hours)}</em></span>${ic('qr')}</button>`;
+  return `<button class="course-btn" data-action="open-course" data-id="${c.id}">${ic('tracks')}<span><b>${esc(c.title)}</b><em>${esc(c.provider)} · ${tr(LEVEL_LABEL[c.level])}${effort(c.hours)}</em></span>${ic('qr')}</button>`;
 }
 function roadmapHTML(j) {
   return `<div class="roadmap">${j.stages.map((s, i) => `

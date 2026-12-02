@@ -64,7 +64,10 @@ function validateContent(content, catalog) {
     try { if (new URL(c.url).protocol !== 'https:') err(`${where}: url must use https`); } catch { err(`${where}: url is not valid`); }
     if (!LEVELS.includes(c.level)) err(`${where}: level must be one of ${LEVELS.join(', ')}`);
     if (!COSTS.includes(c.cost)) err(`${where}: cost must be one of ${COSTS.join(', ')}`);
-    if (!(c.hours > 0)) err(`${where}: hours must be positive`);
+    if (c.hours !== null && !(c.hours > 0)) err(`${where}: hours must be positive, or null when the provider states none`);
+    if (c.audience != null && !['technical', 'non-technical', 'mixed'].includes(c.audience)) err(`${where}: audience must be technical, non-technical or mixed`);
+    if (c.industry != null && (typeof c.industry !== 'string' || !c.industry.trim())) err(`${where}: industry must be text or null`);
+    (c.roles || []).forEach(r => roleIds.has(r) || err(`${where}: unknown role ${r}`));
     if (c.category != null && (typeof c.category !== 'string' || !c.category.trim())) err(`${where}: category must be a non-empty string`);
     if ('providerLevel' in c && c.providerLevel !== null && typeof c.providerLevel !== 'string') err(`${where}: providerLevel must be text or null`);
     if (c.verifiedOn != null && !/^\d{4}-\d{2}-\d{2}$/.test(c.verifiedOn)) err(`${where}: verifiedOn must be a YYYY-MM-DD date`);

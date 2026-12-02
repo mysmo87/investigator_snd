@@ -582,7 +582,21 @@
     "Choose the technologies and applications you would like to explore.": "اختر التقنيات والتطبيقات التي تودّ استكشافها.",
     "Remove {t}": "إزالة {t}",
     "+{n} more": "و{n} أخرى",
-    "Selected interests": "الاهتمامات المختارة"
+    "Selected interests": "الاهتمامات المختارة",
+    "Not stated by {p}": "لم تحددها {p}",
+    "Analytics": "التحليلات",
+    "Statistics": "الإحصاء",
+    "Analytics Platform": "منصة التحليلات",
+    "Programming": "البرمجة",
+    "Data Engineering": "هندسة البيانات",
+    "Financial Crime": "الجرائم المالية",
+    "Risk Management": "إدارة المخاطر",
+    "Insurance": "التأمين",
+    "Clinical Analytics": "التحليلات السريرية",
+    "Marketing Technology": "تقنيات التسويق",
+    "Forecasting": "التنبؤ",
+    "Self-paced learning journey": "رحلة تعلّم ذاتية",
+    "Knowledge badge assessment (open-book, multiple choice)": "تقييم لشارة معرفة (أسئلة متعددة الخيارات مع إمكانية الرجوع إلى المصادر)"
   };
   const I18N = {
     lang: 'en',
