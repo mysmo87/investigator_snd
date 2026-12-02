@@ -745,8 +745,8 @@ const journeyPath = (() => {
   document.addEventListener('visibilitychange', sync);
   return { start, stop, sync };
 })();
-/* vendor-neutral industry icons for the AI Across Industries card */
-const INDUSTRY_ICONS = ['gov', 'bank', 'health', 'factory', 'cart', 'bolt', 'plane', 'tracks'];
+/* the four industries of AI Across Industries (data/industries.js), as icons on the destination card */
+const industryTiles = () => (window.IND_UI ? IND_UI.industries().map(i => IND_UI.icon(i.icon)) : []);
 function renderExperiences() {
   const nPaths = DATA.tracks.length, nCourses = CATALOG.courses.length;
   const stages = JOURNEY_STAGES.map(([t, i]) => `<li class="xj-stage"><span class="xj-node">${ic(i)}</span><b>${tr(t)}</b></li>`).join('');
@@ -787,7 +787,7 @@ function renderExperiences() {
           <h3>${tr('AI Across Industries')}</h3>
           <p>${tr('Discover how artificial intelligence is transforming industries and shaping the future.')}</p>
           <span class="xd-cta">${tr('Explore Industries')}${ic('arrow')}</span></div>
-        <div class="xd-vis"><div class="xi-mosaic">${INDUSTRY_ICONS.map(i => `<span class="xi-tile">${ic(i)}</span>`).join('')}</div></div>
+        <div class="xd-vis"><div class="xi-mosaic">${industryTiles().map(svg => `<span class="xi-tile">${svg}</span>`).join('')}</div></div>
       </button>
     </div>
     <section class="xs" aria-labelledby="xsTitle">
@@ -812,16 +812,10 @@ function renderBooth() {
 }
 
 /* =====================================================================
-   AI ACROSS INDUSTRIES: the destination is in place; its industry content comes in the next phase
+   AI ACROSS INDUSTRIES: the four industries and their pages live in industries-ui.js, their content in data/industries.js
    ===================================================================== */
 function renderIndustries() {
-  $('#industriesRoot').innerHTML = `<div class="xp xi">${expTabs()}
-    ${pageHead(tr('Explore AI Destinations'), tr('AI Across Industries'), tr('Discover how artificial intelligence is transforming industries and shaping the future.'))}
-    <section class="xi-soon"><span class="xp-ic">${ic('globe')}</span><div>
-      <h3>${tr('Industry insights are coming soon')}</h3>
-      <p>${tr('We are preparing stories on how artificial intelligence is changing industries. Meanwhile, start your AI journey or explore the learning paths.')}</p>
-      <div class="xi-soon-actions"><button class="btn btn-gold" data-action="start-journey">${ic('journey')} ${tr('Start My AI Journey')}</button><button class="btn btn-ghost" data-action="nav" data-view="tracks">${tr('Explore Learning Paths')}</button></div>
-    </div></section></div>`;
+  if (window.IND_UI) IND_UI.render($('#industriesRoot'));
 }
 
 /* =====================================================================
@@ -2120,6 +2114,7 @@ function resetExperience(silent) {
   $('#wizard').classList.remove('open');
   const keepView = state.view;
   state = freshState(); buildSchedule();
+  if (window.IND_UI) IND_UI.reset(); // the next visitor starts at the four industries
   if (I18N.lang !== START_LANG) { setLang(START_LANG, { render: false, fromFekra: true }); renderNav(); NEWS.html = ''; renderTicker(); tickClock(); } // the next visitor starts in the kiosk's own language
   $('#chatInput').value = ''; chatWelcome();
   $('#fileInput').value = '';

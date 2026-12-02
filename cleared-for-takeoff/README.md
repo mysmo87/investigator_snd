@@ -252,6 +252,38 @@ The ticker across the top shows real headlines from the publishers' own RSS feed
 
 Only headlines, links, publisher names and dates are used. No article text is stored or shown, every headline links to the publisher, and feeds are requested at most every 30 minutes, with conditional requests.
 
+## AI Across Industries
+
+Explore AI Destinations → AI Across Industries opens four industry cards (2×2 on a kiosk, one column on a phone). Each card leads to an industry page.
+
+- **Industries:** Border Security & Immigration, Government & Smart Cities, Aviation & Airports, Transportation & Logistics.
+- **Each page:** a photo hero with an introduction and two or three sourced headline statistics, drawn as counters, rings, bars or dot grids. Below it are five sections:
+  - **AI Today:** cards that open to show their value.
+  - **Emerging Trends:** an indicative horizon.
+  - **Agentic AI:** an animated orchestration diagram.
+  - **Global Success Stories:** filterable by status, with a source QR code.
+  - **Future Outlook:** a timeline.
+- **Diagrams:** each industry has its own scenario and layout:
+  - a border corridor;
+  - a radial life-event hub for government;
+  - a control-tower arc with a recovery timeline for airports;
+  - a supply-chain map where agents negotiate for logistics.
+  
+  Every diagram ends with a person approving, and visitors can tap any agent to read its role, responsibilities and value. Each is labelled *Illustrative future-state concept* and says it is not a GDRFA system.
+- **Files:**
+  - Content: `public/data/industries.js`. It covers industry metadata, English and Arabic text, use cases, trends, agentic scenarios, stories with status (operational, pilot, under development, future), statistics, sources with URL and publication date, and a last-updated date. It is meant to be edited there.
+  - Pages: `public/industries-ui.js`.
+  - Styles: the end of `public/styles.css`.
+- **AI Future Radar:** not connected yet. Each industry and trend carries a stable `radar` key so it can be linked later.
+- **Sources:** every statistic and outcome cites a source in the data file. On 2 December 2026, 18 sources were fetched and the quoted facts found on the page (`check: 'direct'`). The other 8 (ICAO, OECD, Korea PPS, USDOT ITS, Vancouver Airport, Port of Rotterdam's digital report) block automated requests or cannot be reached from the build environment, so they were confirmed through a search engine's copy of the official page (`check: 'index'`).
+  - Run `node scripts/check-industry-sources.js` before an event; it needs network access.
+  - `test/industries.test.js` checks that nothing is unsourced, every text has Arabic, no vendor is named and every diagram ends with a person.
+- **Photos:** from Wikimedia Commons, under CC BY-SA 4.0, CC BY 2.0 or CC0, credited on screen. They are resized, and the shipping line's name on the ship hull is blurred.
+  - Zurich e-passport gates: PESP / Bonus bon.
+  - Dubai Marina skyline: Khanshahab06.
+  - Barcelona airport by night: Mike McBey.
+  - Container ship at Altenwerder: Martin Damboldt.
+
 ## Learning Flight Map (prototype)
 
 `public/flight-map.html` is a 3D prototype of the learning agent at work. Open it at `/flight-map.html`.
