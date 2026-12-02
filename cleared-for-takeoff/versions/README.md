@@ -25,6 +25,7 @@ Every version below is a complete, working copy of the app: code, styles, assets
 | `SAS_FIRST_V1`: ACCESS_CARD_V1 plus 22 more SAS Learning courses (59 in all, 29 SAS) and SAS-first, not SAS-only, recommendations in the rules engine and the AI recommender | `9e091ed` | | `9e091ed` | `versions/SAS_FIRST_V1.png` (a journey led by a SAS course) |
 | `EXPLORE_V2`: SAS_FIRST_V1 (without the Microsoft and IBM courses) plus the redesigned Explore AI Destinations page: journey hero with the animated pathway, AI Learning Paths, AI Across Industries (content to follow) and the Live Stage Sessions | `98d46b3` | | `98d46b3` | `versions/EXPLORE_V2.png` (the page) |
 | `INDUSTRIES_V1`: EXPLORE_V2 plus the AI Across Industries experience: four industry cards and pages with sourced statistics, AI Today, Emerging Trends, an animated agentic diagram per industry, Global Success Stories and Future Outlook, in English and Arabic | `34d3559` | | `34d3559` | `versions/INDUSTRIES_V1.png` (the four industries) |
+| `ACCESS_CARD_FALCON_V2`: INDUSTRIES_V1 (with the Dubai figures for Border Security) plus the Falcon Blend access card: a tone-on-tone falcon watermark, depth and a thin gold accent along the bottom edge; content and layout unchanged | `PENDING` | | `PENDING` | `versions/ACCESS_CARD_FALCON_V2.png` (the card) |
 
 Never move or delete these commits or tags. New work goes on new commits.
 

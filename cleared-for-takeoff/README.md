@@ -172,6 +172,7 @@ The visitor's keepsake is the **AI Generation Access Card** (`public/access-card
   - **AI Generation Member**;
   - the **Track**: the level chosen at registration, shown as AI Explorer, AI Practitioner or AI Innovator;
   - the visitor's own QR code, with the card ID under it.
+- **Design (Falcon Blend):** a large falcon head, inspired by the falcon of the GDRFA identity, sits tone on tone in the navy behind the content (`acFalconLayer`). It faces the name and fades towards the bottom. A soft sheen and darker edges give depth, a bevelled edge frames the card, and a thin gold line runs along the bottom edge. The on-screen card, the downloaded PNG and the saved image are the same drawing.
 - **What it doesn't have:** no chip, NFC or travel elements.
 - **Language:** the card follows the kiosk language. In Arabic the text is Arabic and the layout mirrors.
 - **Download and print:** the PNG is 2568 × 1620 px, sharp enough to print at card size.
