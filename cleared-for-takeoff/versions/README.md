@@ -26,7 +26,7 @@ Every version below is a complete, working copy of the app: code, styles, assets
 | `EXPLORE_V2`: SAS_FIRST_V1 (without the Microsoft and IBM courses) plus the redesigned Explore AI Destinations page: journey hero with the animated pathway, AI Learning Paths, AI Across Industries (content to follow) and the Live Stage Sessions | `98d46b3` | | `98d46b3` | `versions/EXPLORE_V2.png` (the page) |
 | `INDUSTRIES_V1`: EXPLORE_V2 plus the AI Across Industries experience: four industry cards and pages with sourced statistics, AI Today, Emerging Trends, an animated agentic diagram per industry, Global Success Stories and Future Outlook, in English and Arabic | `34d3559` | | `34d3559` | `versions/INDUSTRIES_V1.png` (the four industries) |
 | `ACCESS_CARD_FALCON_V2`: INDUSTRIES_V1 (with the Dubai figures for Border Security) plus the Falcon Blend access card: a tone-on-tone falcon watermark, depth and a thin gold accent along the bottom edge; content and layout unchanged | `3e97c86` | | `3e97c86` | `versions/ACCESS_CARD_FALCON_V2.png` (the card) |
-| `ACCESS_CARD_BG_V3`: ACCESS_CARD_FALCON_V2 with the drawn falcon and background layers replaced by the approved Falcon Blend background artwork (`assets/access-card-bg.jpg`) | `PENDING` | | `PENDING` | `versions/ACCESS_CARD_BG_V3.png` (the card) |
+| `ACCESS_CARD_BG_V3`: ACCESS_CARD_FALCON_V2 with the drawn falcon and background layers replaced by the approved Falcon Blend background artwork (`assets/access-card-bg.jpg`) | `9dbb39a` | | `9dbb39a` | `versions/ACCESS_CARD_BG_V3.png` (the card) |
 
 Never move or delete these commits or tags. New work goes on new commits.
 
