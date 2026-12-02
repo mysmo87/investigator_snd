@@ -82,7 +82,10 @@ test('the AI recommender is told: SAS first, not SAS only, with audience, indust
 test('existing journeys and links keep working: no course id or ref changed', () => {
   const before = ['anthropic-ai-fluency:c1', 'dlai-agentic-ai:c4', 'kaggle-intro-ml:c22', 'sas-ai-literacy-genai-agentic:c31', 'sas-modern-data-science-workbench:c37'];
   before.forEach(x => { const [id, ref] = x.split(':'); assert.equal(byId(id).ref, ref, id); });
-  assert.equal(catalog.courses.length, 59);
+  assert.equal(catalog.courses.length, 57);
+  // removed on request, so competing platforms are not promoted
+  ['mslearn-copilot-studio', 'ibm-quantum-basics'].forEach(id => assert.ok(!byId(id), id));
+  assert.ok(!catalog.courses.some(c => /Microsoft|IBM/i.test(c.provider)), 'no Microsoft or IBM course');
   const old = plan({ role: 'gov', experience: 'intermediate', interests: ['agentic', 'gov'] }, ctx);
   const repaired = rules.sanitizePlan(old, { role: 'gov', experience: 'intermediate', interests: ['agentic', 'gov'] }, ctx);
   assert.equal(repaired.repairs, 0);

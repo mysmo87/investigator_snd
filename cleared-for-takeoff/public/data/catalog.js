@@ -9,6 +9,8 @@
      id         stable identifier used by the recommender — do not rename
      ref        short stable code used in passport QR links — never reuse or
                 renumber; give new courses the next free number
+                Retired refs (courses removed; never reuse): c14 (Microsoft Learn, Copilot Studio agents), c29 (IBM Quantum,
+                Basics of Quantum Information). Old QR links that still carry them simply skip them.
      level      who it suits at the booth: beginner | intermediate | advanced
      tracks     learning-track ids it belongs to (see content.js)
      interests  interest ids it serves
@@ -98,10 +100,6 @@
         level: 'intermediate', format: 'Self-paced course (7 chapters)', hours: 15, cost: 'free',
         category: 'Responsible AI', tracks: ['gov', 'cyber', 'cx'], interests: ['gov', 'cyber', 'cx', 'responsible'], stages: ['learn', 'innovate'],
         summary: 'Accountability, transparency, fairness and human rights in AI — developed with city governments for public-sector use.' },
-      { id: 'mslearn-copilot-studio', ref: 'c14', title: 'Create agents in Microsoft Copilot Studio', provider: 'Microsoft Learn', url: 'https://learn.microsoft.com/training/paths/create-extend-custom-copilots-microsoft-copilot-studio',
-        level: 'intermediate', format: 'Learning path with guided project', hours: 4, cost: 'free',
-        category: 'Intelligent Automation', tracks: ['cx', 'gov', 'agentic'], interests: ['cx', 'automation', 'agentic', 'gov', 'productivity'], stages: ['practice'],
-        summary: 'Low-code path for building and publishing service agents, with a hands-on guided project.' },
       { id: 'nist-ai-rmf', ref: 'c15', title: 'NIST AI Risk Management Framework (AI RMF)', provider: 'NIST', url: 'https://www.nist.gov/itl/ai-risk-management-framework',
         level: 'advanced', format: 'Framework & playbook', hours: 4, cost: 'free',
         category: 'AI Governance', tracks: ['gov', 'cyber'], interests: ['gov', 'cyber', 'responsible'], stages: ['innovate'],
@@ -166,10 +164,6 @@
         level: 'intermediate', format: 'Course', hours: 10, cost: 'varies',
         category: 'Emerging Technology', tracks: ['emerging', 'data'], interests: ['future', 'data', 'decision'], stages: ['learn', 'practice'],
         summary: 'How digital twins are designed and used to simulate and optimise real-world systems.' },
-      { id: 'ibm-quantum-basics', ref: 'c29', title: 'Basics of Quantum Information', provider: 'IBM Quantum Learning', url: 'https://quantum.cloud.ibm.com/learning/courses/basics-of-quantum-information',
-        level: 'advanced', format: 'Self-paced course with badge', hours: 12, cost: 'free',
-        category: 'Quantum Computing', tracks: ['emerging'], interests: ['future'], stages: ['learn', 'innovate'],
-        summary: 'John Watrous’s introduction to quantum information — the mathematics behind quantum computing.' },
       { id: 'google-intro-genai', ref: 'c30', title: 'Introduction to Generative AI', provider: 'Google Skills', url: 'https://www.skills.google/course_templates/536',
         level: 'beginner', format: 'Micro-course', hours: 1, cost: 'free',
         category: 'Generative AI', tracks: ['emerging', 'agentic', 'cx'], interests: ['genai', 'future'], stages: ['discover'],

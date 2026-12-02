@@ -18,7 +18,7 @@ function aiPlan(overrides = {}) {
     stages: [
       { stage: 'discover', topic: 'AI in public services', courseIds: ['coursera-genai-everyone'], why: 'A broad grounding.', nextStep: 'Visit a demo.', experienceId: 'knowledge' },
       { stage: 'learn', topic: 'Agent design', courseIds: ['dlai-agentic-ai', 'helsinki-ethics-of-ai'], why: 'Core skills.', nextStep: 'Join a session.', experienceId: 's-public' },
-      { stage: 'practice', topic: 'Build a service agent', courseIds: ['mslearn-copilot-studio'], why: 'Hands-on.', nextStep: 'Prototype one agent.', experienceId: 'automation' },
+      { stage: 'practice', topic: 'Build a service agent', courseIds: ['dlai-crewai'], why: 'Hands-on.', nextStep: 'Prototype one agent.', experienceId: 'automation' },
       { stage: 'innovate', topic: 'Govern AI', courseIds: ['nist-ai-rmf'], why: 'Stretch goal.', nextStep: 'Propose a pilot.', experienceId: 's-future' }
     ],
     ...overrides
@@ -87,7 +87,7 @@ test('caches identical profiles', async () => {
 test('repairs invalid AI output against the catalogue', async () => {
   const bad = aiPlan();
   bad.stages[0].courseIds = ['not-a-course'];
-  bad.stages[2].courseIds = ['ibm-quantum-basics', 'ibm-quantum-basics']; // advanced is fine for intermediate, duplicate removed
+  bad.stages[2].courseIds = ['dlai-langgraph', 'dlai-langgraph']; // advanced is fine for intermediate, duplicate removed
   bad.stages[3].experienceId = 'radar';
   bad.stages.splice(1, 1); // missing "learn"
   const client = fakeClient(() => textResponse(bad));
@@ -104,7 +104,7 @@ test('repairs invalid AI output against the catalogue', async () => {
 test('beginners never get advanced courses', () => {
   const p = { role: 'student', experience: 'beginner', interests: ['future', 'cyber'] };
   const raw = aiPlan();
-  raw.stages[0].courseIds = ['ibm-quantum-basics', 'owasp-llm-top10'];
+  raw.stages[0].courseIds = ['hf-agents-course', 'owasp-llm-top10'];
   const { plan } = rules.sanitizePlan(raw, p, { content, catalog, sessions: [] });
   plan.stages.flatMap(s => s.courseIds).forEach(id => assert.notEqual(catalog.courses.find(c => c.id === id).level, 'advanced'));
 });

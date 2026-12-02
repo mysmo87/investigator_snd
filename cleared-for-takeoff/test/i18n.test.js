@@ -90,7 +90,7 @@ test('the rules write a complete journey in Arabic for every role and level', ()
 
 test('the recommender asks for Arabic, caches each language separately and falls back in Arabic', async () => {
   const calls = [];
-  const plan = { primaryTrack: 'gov', secondaryTrack: 'agentic', summary: 'ملخص', stages: ['discover', 'learn', 'practice', 'innovate'].map((stage, i) => ({ stage, topic: 'موضوع', courseIds: [['coursera-genai-everyone'], ['dlai-agentic-ai'], ['mslearn-copilot-studio'], ['nist-ai-rmf']][i], why: 'لماذا', nextStep: 'الخطوة', experienceId: ['knowledge', 's-public', 'automation', 's-future'][i] })) };
+  const plan = { primaryTrack: 'gov', secondaryTrack: 'agentic', summary: 'ملخص', stages: ['discover', 'learn', 'practice', 'innovate'].map((stage, i) => ({ stage, topic: 'موضوع', courseIds: [['coursera-genai-everyone'], ['dlai-agentic-ai'], ['dlai-crewai'], ['nist-ai-rmf']][i], why: 'لماذا', nextStep: 'الخطوة', experienceId: ['knowledge', 's-public', 'automation', 's-future'][i] })) };
   const create = async params => { calls.push(params); return { model: 'claude-opus-5-5', stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(plan) }], usage: {} }; };
   const client = { messages: { create }, beta: { messages: { create } } };
   const rec = createRecommender({ config: loadConfig({ ANTHROPIC_API_KEY: 'test-key' }), content, catalog, contentAr: localizeContent(content, contentAr), catalogAr: localizeCatalog(catalog, contentAr), rules, logger: silentLogger, client });
