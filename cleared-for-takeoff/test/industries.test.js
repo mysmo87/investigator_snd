@@ -107,10 +107,18 @@ test('vendor-neutral: no SAS and no commercial AI or technology vendor anywhere 
     .forEach(v => assert.ok(!new RegExp(`\\b${v}\\b`).test(words), `mentions ${v}`));
 });
 
-test('GDRFA is only mentioned to say that these are not GDRFA systems', () => {
-  pairs(D).filter(({ v }) => /GDRFA|الإدارة العامة للإقامة/.test(v.en + v.ar)).forEach(({ at, v }) => {
+test('GDRFA appears only in sourced facts or to say that a concept is not a GDRFA system', () => {
+  const sourced = new Set();
+  D.industries.forEach(ind => {
+    ind.stats.forEach(st => pairs(st).forEach(p => sourced.add(p.v)));
+    ind.stories.forEach(st => pairs(st).forEach(p => sourced.add(p.v)));
+  });
+  pairs(D).filter(({ v }) => /GDRFA|الإدارة العامة للإقامة|الإدارة العامة للهوية/.test(v.en + v.ar)).forEach(({ at, v }) => {
+    if (sourced.has(v)) return; // a published GDRFA Dubai result, cited like every other fact
     assert.match(v.en, /not|do not|is not responsible/i, `${at}: ${v.en}`);
   });
+  // the illustrative parts never name GDRFA
+  D.industries.forEach(ind => assert.ok(!/GDRFA/.test(JSON.stringify([ind.agentic, ind.today, ind.trends, ind.outlook])), ind.id));
 });
 
 test('photos are free-licensed, credited, and the Radar keys are unique', () => {

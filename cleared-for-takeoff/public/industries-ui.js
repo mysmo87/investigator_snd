@@ -121,7 +121,7 @@
       vis = `<div class="sv-ring${st.tone === 'gold' ? ' gold' : ''}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="sv-ring-bg" cx="50" cy="50" r="${r}"/><circle class="sv-ring-fg" cx="50" cy="50" r="${r}" style="--c:${c.toFixed(1)};--v:${(c * (1 - st.value / 100)).toFixed(1)}"/></svg><b><span data-count="${st.value}">${num(st.value)}</span><small>${esc(L(st.unit))}</small></b></div>`;
     } else if (st.viz === 'compare') {
       const max = Math.max(st.from, st.to);
-      vis = `<div class="sv-cmp">${[['from', st.from], ['to', st.to]].map(([k, v]) => `<div class="sv-bar ${k}"><span class="sv-bar-l">${esc(L(st[k + 'Label']))}</span><span class="sv-bar-t"><i style="--w:${(v / max * 100).toFixed(1)}%"></i></span><b>${num(v)}<small>${esc(L(st.unit))}</small></b></div>`).join('')}</div>`;
+      vis = `<div class="sv-cmp">${[['from', st.from], ['to', st.to]].map(([k, v]) => `<div class="sv-bar ${k}"><span class="sv-bar-l">${esc(L(st[k + 'Label']))}</span><span class="sv-bar-t"><i style="--w:${(v / max * 100).toFixed(1)}%"></i></span><b>${num(v)}${st.unit ? `<small>${esc(L(st.unit))}</small>` : ''}</b></div>`).join('')}</div>`;
     } else if (st.viz === 'dots') {
       const lit = st.lit || 0, soon = st.soon || 0;
       vis = `<div class="sv-dots-wrap"><b class="sv-big"><span data-count="${st.value}">${num(st.value)}</span></b><div class="sv-dots" aria-hidden="true">${Array.from({ length: st.value }, (_, k) => `<i class="${k < lit ? 'on' : k < lit + soon ? 'soon' : ''}" style="--k:${k}"></i>`).join('')}</div></div>

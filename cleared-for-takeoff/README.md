@@ -275,7 +275,7 @@ Explore AI Destinations → AI Across Industries opens four industry cards (2×2
   - Pages: `public/industries-ui.js`.
   - Styles: the end of `public/styles.css`.
 - **AI Future Radar:** not connected yet. Each industry and trend carries a stable `radar` key so it can be linked later.
-- **Sources:** every statistic and outcome cites a source in the data file. On 2 December 2026, 18 sources were fetched and the quoted facts found on the page (`check: 'direct'`). The other 8 (ICAO, OECD, Korea PPS, USDOT ITS, Vancouver Airport, Port of Rotterdam's digital report) block automated requests or cannot be reached from the build environment, so they were confirmed through a search engine's copy of the official page (`check: 'index'`).
+- **Sources:** every statistic and outcome cites a source in the data file. On 2 December 2026, 20 sources were fetched and the quoted facts found on the page (`check: 'direct'`), including the Dubai Media Office release on GDRFA Dubai's Red Carpet corridor. The other 8 (ICAO, OECD, Korea PPS, USDOT ITS, Vancouver Airport, Port of Rotterdam's digital report) block automated requests or cannot be reached from the build environment, so they were confirmed through a search engine's copy of the official page (`check: 'index'`).
   - Run `node scripts/check-industry-sources.js` before an event; it needs network access.
   - `test/industries.test.js` checks that nothing is unsourced, every text has Arabic, no vendor is named and every diagram ends with a person.
 - **Photos:** from Wikimedia Commons, under CC BY-SA 4.0, CC BY 2.0 or CC0, credited on screen. They are resized, and the shipping line's name on the ship hull is blurred.

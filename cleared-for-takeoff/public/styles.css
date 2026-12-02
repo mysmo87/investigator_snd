@@ -1139,6 +1139,7 @@ html[dir="rtl"] .sv-ring svg{transform:rotate(-90deg) scaleY(-1)}
 .sv-ring-fg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:var(--c);stroke-dashoffset:var(--c);animation:svRing 1.5s var(--ease) .35s forwards}
 .sv-ring.gold .sv-ring-fg{stroke:var(--gold-2)}
 .sv-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Rajdhani","Bahnschrift",var(--f-display);font-size:1.5rem;font-weight:700;color:#fff}
+.sv-ring b,.sv-bar b,.sv-big{direction:ltr;unicode-bidi:isolate}
 .sv-ring b small{font-size:.65em;margin-inline-start:.05em;color:var(--text-2)}
 .sv-cmp{display:grid;gap:.5rem}
 .sv-bar{display:grid;grid-template-columns:minmax(4rem,auto) minmax(0,1fr) auto;align-items:center;gap:.55rem;font-size:.78rem;color:var(--text-2)}

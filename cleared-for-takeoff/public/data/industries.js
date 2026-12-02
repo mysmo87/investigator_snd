@@ -44,6 +44,18 @@
       url: 'https://www.ica.gov.sg/about-ica/news-and-publications/media-room/advancing-the-next-chapter-of-the-new-clearance-concept-(ncc)',
       date: '2026-05-08', checked: '2026-12-02', check: 'direct'
     },
+    'gdrfa-redcarpet-2026': {
+      title: 'Hamdan bin Mohammed congratulates Red-Carpet Travel Corridor project team on winning Dubai-it Award for Projects in the Field of Government',
+      publisher: { en: 'Dubai Media Office (Government of Dubai)', ar: 'المكتب الإعلامي لحكومة دبي' },
+      url: 'https://www.mediaoffice.ae/en/news/2026/october/20-10/hamdan-bin-mohammed-congratulates-red-carpet-travel-corridor-project-team-on-winning',
+      date: '2026-10-20', checked: '2026-12-02', check: 'direct'
+    },
+    'iata-gps-2026': {
+      title: 'Global Passenger Survey (GPS): 2026 results',
+      publisher: { en: 'International Air Transport Association (IATA)', ar: 'الاتحاد الدولي للنقل الجوي (إياتا)' },
+      url: 'https://www.iata.org/en/publications/manuals/global-passenger-survey/',
+      date: '2026', checked: '2026-12-02', check: 'direct'
+    },
     'ec-ees-2025': {
       title: 'The new Entry/Exit System went live on 12 October',
       publisher: { en: 'European Commission, Migration and Home Affairs', ar: 'المفوضية الأوروبية، الهجرة والشؤون الداخلية' },
@@ -300,12 +312,12 @@
         ar: 'تستخدم جهات إدارة الحدود القياسات الحيوية والذكاء الاصطناعي لإنجاز عبور معظم المسافرين في ثوانٍ، ليتفرغ الضباط للحالات التي تتطلب تقديراً بشرياً.'
       },
       stats: [
-        { id: 'sg-pll', viz: 'count', value: 127, unit: { en: 'million', ar: 'مليون' }, approx: true,
-          label: { en: 'travellers cleared Singapore immigration without a passport in 2025', ar: 'مسافر أنجزوا إجراءات الهجرة في سنغافورة دون جواز سفر في 2025' },
-          delta: { en: '+270.2% on 2024', ar: '+270.2% مقارنة بعام 2024' }, src: ['ica-ncc-2026'] },
-        { id: 'sg-time', viz: 'compare', from: 25, to: 10, unit: { en: 's', ar: 'ث' },
-          label: { en: 'average clearance time with passport-less clearance at Changi Airport (60% faster)', ar: 'متوسط زمن العبور بنظام العبور دون جواز في مطار شانغي (أسرع بنسبة 60%)' },
-          fromLabel: { en: 'Before', ar: 'قبل' }, toLabel: { en: 'After', ar: 'بعد' }, src: ['ica-pplc-2024'] },
+        { id: 'dxb-redcarpet', viz: 'compare', from: 1, to: 10,
+          label: { en: 'travellers cleared at the same time in GDRFA Dubai’s AI-powered Red Carpet corridor at Dubai International, in under five seconds and without showing documents', ar: 'مسافرين يُنجزون إجراءاتهم في وقت واحد عبر ممر السجادة الحمراء المدعوم بالذكاء الاصطناعي في مطار دبي الدولي، خلال أقل من خمس ثوانٍ ودون إبراز أي وثائق' },
+          fromLabel: { en: 'Traditional lane', ar: 'المسار التقليدي' }, toLabel: { en: 'Red Carpet', ar: 'السجادة الحمراء' }, src: ['gdrfa-redcarpet-2026'] },
+        { id: 'iata-bio', viz: 'ring', value: 58, unit: { en: '%', ar: '%' },
+          label: { en: 'of air passengers worldwide used biometrics on their airport journey in the past 12 months, up from 50% in 2025', ar: 'من المسافرين جواً حول العالم استخدموا القياسات الحيوية خلال رحلتهم في المطار في الأشهر الاثني عشر الماضية، ارتفاعاً من 50% في 2025' },
+          src: ['iata-gps-2026'] },
         { id: 'eu-ees', viz: 'dots', value: 29, lit: 29,
           label: { en: 'European countries register travellers digitally with the Entry/Exit System, fully operational since 10 April 2026', ar: 'دولة أوروبية تسجّل المسافرين رقمياً عبر نظام الدخول والخروج، العامل بالكامل منذ 10 أبريل 2026' },
           src: ['ec-ees-2026'] }
@@ -385,6 +397,16 @@
         ]
       },
       stories: [
+        { id: 'dxb-redcarpet', status: 'operational', date: '2026-10-20',
+          country: { en: 'United Arab Emirates (Dubai)', ar: 'الإمارات العربية المتحدة (دبي)' }, org: { en: 'General Directorate of Identity and Foreigners Affairs – Dubai (GDRFA Dubai)', ar: 'الإدارة العامة للهوية وشؤون الأجانب – دبي' },
+          title: { en: 'Red Carpet: an AI-powered travel corridor', ar: 'السجادة الحمراء: ممر سفر مدعوم بالذكاء الاصطناعي' },
+          challenge: { en: 'Traditional passport lanes clear one passenger at a time, which builds waiting time at one of the world’s busiest airports.', ar: 'تُنجز مسارات الجوازات التقليدية إجراءات مسافر واحد في كل مرة، ما يزيد وقت الانتظار في أحد أكثر مطارات العالم ازدحاماً.' },
+          application: { en: 'A smart corridor at Dubai International Airport uses AI and biometric recognition to verify passengers’ identities and complete clearance automatically, so they walk through without presenting documents or stopping. Up to 10 passengers can pass at the same time.', ar: 'ممر ذكي في مطار دبي الدولي يستخدم الذكاء الاصطناعي وتقنيات التعرف الحيوي للتحقق من هوية المسافرين وإنجاز إجراءاتهم آلياً، فيعبرون دون إبراز وثائق أو توقف، ويمكن لما يصل إلى 10 مسافرين العبور في وقت واحد.' },
+          outcomes: [
+            { en: 'Travel clearance in under five seconds, described as the world’s fastest; capacity increased tenfold; passenger satisfaction above 99%.', ar: 'إنجاز إجراءات السفر في أقل من خمس ثوانٍ، وهو الأسرع عالمياً بحسب المصدر، ومضاعفة الطاقة الاستيعابية عشر مرات، ونسبة رضا للمسافرين تتجاوز 99%.', src: 'gdrfa-redcarpet-2026' },
+            { en: 'Won the Dubai-it Award for Projects in the Field of Government in October 2026.', ar: 'فاز بجائزة «Dubai-it» للمشاريع في المجال الحكومي في أكتوبر 2026.', src: 'gdrfa-redcarpet-2026' }
+          ],
+          src: ['gdrfa-redcarpet-2026'] },
         { id: 'sg-passportless', status: 'operational', date: '2026-05-08',
           country: { en: 'Singapore', ar: 'سنغافورة' }, org: { en: 'Immigration & Checkpoints Authority (ICA)', ar: 'هيئة الهجرة ونقاط التفتيش (ICA)' },
           title: { en: 'Passport-less immigration clearance', ar: 'إنجاز إجراءات الهجرة دون جواز سفر' },
@@ -395,15 +417,6 @@
             { en: 'Close to 127 million travellers cleared without producing a passport in 2025, a 270.2% increase on 2024.', ar: 'أنجز نحو 127 مليون مسافر إجراءات الهجرة دون إبراز جواز السفر في 2025، بزيادة 270.2% عن 2024.', src: 'ica-ncc-2026' }
           ],
           src: ['ica-pplc-2024', 'ica-ncc-2026'] },
-        { id: 'sg-apcs', status: 'development', date: '2026-05-08',
-          country: { en: 'Singapore', ar: 'سنغافورة' }, org: { en: 'Immigration & Checkpoints Authority (ICA)', ar: 'هيئة الهجرة ونقاط التفتيش (ICA)' },
-          title: { en: 'Automated in-vehicle clearance at land checkpoints', ar: 'العبور الآلي من داخل المركبات في المنافذ البرية' },
-          challenge: { en: 'The land checkpoints handle the highest share of travellers, close to 245 million in 2025.', ar: 'تستقبل المنافذ البرية الحصة الأكبر من المسافرين، إذ بلغ عددهم نحو 245 مليون مسافر في 2025.' },
-          application: { en: 'The Automated Passenger Clearance System will let drivers and passengers of cars, motorcycles and cargo vehicles clear immigration without leaving their vehicle, using multi-modal biometric verification and counter-forgery checks.', ar: 'سيتيح نظام العبور الآلي للمسافرين لسائقي السيارات والدراجات النارية ومركبات الشحن وركابها إنجاز إجراءات الهجرة دون مغادرة المركبة، باستخدام التحقق الحيوي متعدد الأنماط وفحوص مكافحة التزوير.' },
-          outcomes: [
-            { en: 'To be introduced progressively; ICA describes it as likely the world’s first automated in-vehicle immigration clearance for multiple travellers.', ar: 'سيُطبَّق تدريجياً، وتصفه الهيئة بأنه على الأرجح أول نظام في العالم للعبور الآلي لعدة مسافرين من داخل المركبة.', src: 'ica-ncc-2026' }
-          ],
-          src: ['ica-ncc-2026'] },
         { id: 'eu-ees', status: 'operational', date: '2026-04-10',
           country: { en: 'European Union and Schengen states', ar: 'الاتحاد الأوروبي ودول شنغن' }, org: { en: 'European Commission and 29 European countries', ar: 'المفوضية الأوروبية و29 دولة أوروبية' },
           title: { en: 'Entry/Exit System replaces passport stamps', ar: 'نظام الدخول والخروج يحل محل أختام الجوازات' },
