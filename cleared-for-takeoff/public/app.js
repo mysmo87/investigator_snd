@@ -1942,7 +1942,7 @@ function applyPassStyle() {
   if (window.PASS_WORDING) { window.PASS_WORDING.patchContent(DATA_EN, 'en', variant); window.PASS_WORDING.patchContent(CONTENT_AR, 'ar', variant); }
 }
 function fontsReady() {
-  const logo = ORG_LOGO, l = Promise.all([logo, window.AC_LOGO].map(im => (im && im.decode ? im.decode().catch(() => {}) : null)));
+  const logo = ORG_LOGO, l = Promise.all([logo, window.AC_LOGO, window.AC_BG].map(im => (im && im.decode ? im.decode().catch(() => {}) : null)));
   // canvas text only uses fonts that are already loaded, so ask for the passport's fonts explicitly
   const f = document.fonts ? Promise.all([document.fonts.ready, document.fonts.load(`600 32px ${FA}`, 'جواز'), document.fonts.load(`700 20px ${FB}`, 'A')]).catch(() => {}) : null;
   return Promise.race([Promise.all([f, l]), wait(1500)]);
