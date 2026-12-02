@@ -21,6 +21,7 @@ Every version below is a complete, working copy of the app: code, styles, assets
 | `ARABIC_V1`: English/Arabic switch for the whole kiosk (right-to-left Arabic, Arabic booth content, assistant, journeys, Fekra and phone page) | `3ff7930` | | `3ff7930` | `versions/ARABIC_V1.png` (home in Arabic) |
 | `BOARDING_PASS_V1`: ARABIC_V1 and later fixes plus the boarding pass as the visitor's keepsake (route DXB to the learning track, flight details, itinerary, tear-off stub with the QR code), with "boarding pass" wording in English and Arabic. `PASS_STYLE=passport` brings back the passport (commit `08bca08`) | `498b012` | | `498b012` | `versions/BOARDING_PASS_V1.png` (the boarding pass step) |
 | `AI_JOURNEY_V2`: BOARDING_PASS_V1 plus the redesigned About You and Interests screens: nine personas, three experience levels, 17 interests in two groups, all connected to the journey rules and the AI recommender, in English and Arabic | `01f5565` | | `01f5565` | `versions/AI_JOURNEY_V2.png` (the Interests screen) |
+| `ACCESS_CARD_V1`: AI_JOURNEY_V2 plus the AI Generation Access Card as the visitor's keepsake (dark navy card with photo or avatar, name, AI Generation Member, track and QR code), with "AI Access Card" wording in English and Arabic and no travel elements. `PASS_STYLE=boarding` or `passport` brings back the earlier designs | `af4a683` | | `af4a683` | `versions/ACCESS_CARD_V1.png` (the downloaded card) |
 
 Never move or delete these commits or tags. New work goes on new commits.
 
