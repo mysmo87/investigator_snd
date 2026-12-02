@@ -23,6 +23,7 @@ Every version below is a complete, working copy of the app: code, styles, assets
 | `AI_JOURNEY_V2`: BOARDING_PASS_V1 plus the redesigned About You and Interests screens: nine personas, three experience levels, 17 interests in two groups, all connected to the journey rules and the AI recommender, in English and Arabic | `01f5565` | | `01f5565` | `versions/AI_JOURNEY_V2.png` (the Interests screen) |
 | `ACCESS_CARD_V1`: AI_JOURNEY_V2 plus the AI Generation Access Card as the visitor's keepsake (dark navy card with photo or avatar, name, AI Generation Member, track and QR code), with "AI Access Card" wording in English and Arabic and no travel elements. `PASS_STYLE=boarding` or `passport` brings back the earlier designs | `af4a683` | | `af4a683` | `versions/ACCESS_CARD_V1.png` (the downloaded card) |
 | `SAS_FIRST_V1`: ACCESS_CARD_V1 plus 22 more SAS Learning courses (59 in all, 29 SAS) and SAS-first, not SAS-only, recommendations in the rules engine and the AI recommender | `9e091ed` | | `9e091ed` | `versions/SAS_FIRST_V1.png` (a journey led by a SAS course) |
+| `EXPLORE_V2`: SAS_FIRST_V1 (without the Microsoft and IBM courses) plus the redesigned Explore AI Destinations page: journey hero with the animated pathway, AI Learning Paths, AI Across Industries (content to follow) and the Live Stage Sessions | `98d46b3` | | `98d46b3` | `versions/EXPLORE_V2.png` (the page) |
 
 Never move or delete these commits or tags. New work goes on new commits.
 
