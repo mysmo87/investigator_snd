@@ -73,6 +73,7 @@
     'Saving your passport…': 'نحفظ بطاقة صعودك…',
     'What is the Agentic AI Passport?': `ما هي ${NAME}؟`,
     'Your passport to the future of AI': 'بطاقة صعودك إلى مستقبل الذكاء الاصطناعي',
+    'Your own Agentic AI Passport': `${NAME} الخاصة بك`,
     // strings that refer to the pass without naming it (the Arabic agrees with «بطاقة»)
     'You can download it as an image and see yourself welcomed on the big screen.': 'يمكنك تنزيلها كصورة ومشاهدة ترحيب خاص بك على الشاشة الكبيرة.',
     'saved until {d}': 'محفوظة حتى {d}',
