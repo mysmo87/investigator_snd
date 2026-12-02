@@ -1,9 +1,12 @@
 'use strict';
-/* Wording for the optional boarding-pass design (PASS_STYLE=boarding, or ?pass=boarding to preview it).
-   Wherever the kiosk and the phone page talk about the visitor's keepsake as a "passport", the boarding-pass design
-   says "boarding pass" instead. Real passports (the border demo) are not touched: only these strings change.
-   English follows a rule. Arabic has its own table, because «بطاقة الصعود» is feminine and the words around it change
-   (تُحفظ، المحفوظة، جاهزة، حذفها …). Keys are the English source strings, as in i18n.js. */
+/* Wording for the keepsake's designs other than the passport. Keys are the English source strings, as in i18n.js.
+   - access (PASS_STYLE=access, the default): the AI Generation Access Card. "Passport" and "boarding pass" become
+     "AI Access Card" / «بطاقة دخول الذكاء الاصطناعي», and the travel words of this experience go too
+     ("3D traveler" becomes "3D avatar", the smart gate and the "Agentic Trip" line on the big screen).
+   - boarding (PASS_STYLE=boarding): the boarding pass, "boarding pass" for "passport".
+   Real passports (the border demo) are not touched: only these strings change. English follows a rule. Arabic has its
+   own table, because «بطاقة» is feminine and the words around it change (تُحفظ، المحفوظة، جاهزة، حذفها …); the
+   access table is the boarding table with «دخول» for «صعود», plus the travel lines. */
 (function () {
   function en(s) {
     return String(s)
@@ -106,31 +109,77 @@
     'جواز تأخذه معك برمز QR يقودك إلى دوراتك': 'بطاقة صعود تأخذها معك برمز QR يقودك إلى دوراتك',
     'احصل على جواز الذكاء الاصطناعي الوكيل قبل مغادرتك': `احصل على ${NAME} قبل مغادرتك`
   };
-  /* rewrite those content strings in place (exact matches only, so the border demo's real passports stay as they are) */
-  function patchContent(obj, lang) {
-    const map = lang === 'ar' ? CONTENT_AR : Object.fromEntries(CONTENT_EN.map(s => [s, en(s)]));
+  /* ---------- access card ---------- */
+  const NAME_ACCESS = 'بطاقة دخول الذكاء الاصطناعي';
+  const ACCESS_EXACT = { // English lines rewritten whole, not by rule
+    'Opening the smart gate…': 'Activating your access card…',
+    'Proudly Signed for My Agentic Trip with GDRFA': 'Proudly an AI Generation Member with GDRFA'
+  };
+  function enAccess(s) {
+    const k = String(s);
+    if (Object.prototype.hasOwnProperty.call(ACCESS_EXACT, k)) return ACCESS_EXACT[k];
+    return k
+      .replace(/Agentic AI Passport/g, 'AI Access Card').replace(/PASSPORTS/g, 'ACCESS CARDS').replace(/PASSPORT/g, 'ACCESS CARD')
+      .replace(/\b([Aa]) (passport|Passport)\b/g, '$1n $2')
+      .replace(/\bPassport(?= [a-z])/g, 'Access card').replace(/\bPassports\b/g, 'Access Cards').replace(/\bPassport\b/g, 'Access Card')
+      .replace(/\bpassports\b/g, 'access cards').replace(/\bpassport\b/g, 'access card')
+      .replace(/AI 3D Traveler avatar/g, 'AI 3D avatar').replace(/3D traveler of the future/g, '3D avatar')
+      .replace(/3D Traveler/g, '3D Avatar').replace(/3D traveler/g, '3D avatar');
+  }
+  const toAccessAr = v => String(v).split(NAME).join(NAME_ACCESS).split('بطاقة صعود').join('بطاقة دخول').split('بطاقة الصعود').join('بطاقة الدخول');
+  const AVATAR_AR = 'الشخصية الرمزية ثلاثية الأبعاد';
+  const AR_ACCESS = {
+    ...Object.fromEntries(Object.entries(AR).map(([k, v]) => [k, toAccessAr(v)])),
+    // the AI avatar and the big screen, without the traveller, the smart gate and the trip
+    'AI 3D Traveler': AVATAR_AR,
+    'Your 3D traveler': 'شخصيتك ثلاثية الأبعاد',
+    'Rendering your 3D traveler…': 'نُنشئ شخصيتك ثلاثية الأبعاد…',
+    'Create my 3D traveler': 'أنشئ شخصيتي ثلاثية الأبعاد',
+    'Opening the smart gate…': 'نفعّل بطاقة دخولك…',
+    'Take a selfie and AI turns you into a 3D traveler of the future. Tap “Start camera”; your browser will ask for permission.': 'التقط صورة ذاتية ليحوّلك الذكاء الاصطناعي إلى شخصية رمزية ثلاثية الأبعاد. اضغط «شغّل الكاميرا»، وسيطلب منك المتصفح الإذن.',
+    'If you choose the AI 3D Traveler avatar and tap “Create my 3D traveler”, your photo is sent to an external AI service to create it. Neither the service nor this kiosk keeps the photo': `إذا اخترت ${AVATAR_AR} وضغطت «أنشئ شخصيتي ثلاثية الأبعاد»، تُرسل صورتك إلى خدمة ذكاء اصطناعي خارجية لإنشائها، ولا تحتفظ الخدمة ولا هذا الجهاز بالصورة`,
+    'If you choose the AI 3D Traveler, your photo is sent to an external AI service only when you tap “Create my 3D traveler”, and is not kept there.': `إذا اخترت ${AVATAR_AR}، لا تُرسل صورتك إلى خدمة الذكاء الاصطناعي الخارجية إلا عندما تضغط «أنشئ شخصيتي ثلاثية الأبعاد»، ولا تُحفظ هناك.`,
+    'When you tap “Create my 3D traveler”, your photo is used only to create your 3D avatar. It is not kept by that service, and this kiosk clears it for the next visitor.': 'عندما تضغط «أنشئ شخصيتي ثلاثية الأبعاد»، تُستخدم صورتك فقط لإنشاء شخصيتك ثلاثية الأبعاد. لا تحتفظ بها تلك الخدمة، ويمسحها هذا الجهاز للزائر التالي.',
+    'Your 3D traveler could not be created. Please try again.': 'تعذّر إنشاء شخصيتك ثلاثية الأبعاد. يُرجى المحاولة مرة أخرى.',
+    'Your 3D traveler is ready.': 'شخصيتك ثلاثية الأبعاد جاهزة.',
+    'Your 3D traveler is ready — open the AI 3D Traveler tab to use it.': `شخصيتك ثلاثية الأبعاد جاهزة، افتح تبويب «${AVATAR_AR}» لاستخدامها.`,
+    'Proudly Signed for My Agentic Trip with GDRFA': 'بكل فخر، عضو في جيل الذكاء الاصطناعي مع إقامة دبي'
+  };
+  const CONTENT_AR_ACCESS = Object.fromEntries(Object.entries(CONTENT_AR).map(([k, v]) => [k, toAccessAr(v)]));
+
+  const VARIANTS = {
+    boarding: { en, AR, CONTENT_AR },
+    access: { en: enAccess, AR: AR_ACCESS, CONTENT_AR: CONTENT_AR_ACCESS }
+  };
+  /* rewrite the keepsake's content strings in place (exact matches only, so the border demo's real passports stay as they are) */
+  function patchContent(obj, lang, variant = 'boarding') {
+    const v = VARIANTS[variant]; if (!v) return obj;
+    const map = lang === 'ar' ? v.CONTENT_AR : Object.fromEntries(CONTENT_EN.map(x => [x, v.en(x)]));
     const walk = o => {
-      if (Array.isArray(o)) o.forEach((v, i) => { if (typeof v === 'string') { if (map[v]) o[i] = map[v]; } else if (v && typeof v === 'object') walk(v); });
-      else if (o && typeof o === 'object') Object.keys(o).forEach(k => { const v = o[k]; if (typeof v === 'string') { if (map[v]) o[k] = map[v]; } else if (v && typeof v === 'object') walk(v); });
+      if (Array.isArray(o)) o.forEach((val, i) => { if (typeof val === 'string') { if (map[val]) o[i] = map[val]; } else if (val && typeof val === 'object') walk(val); });
+      else if (o && typeof o === 'object') Object.keys(o).forEach(k => { const val = o[k]; if (typeof val === 'string') { if (map[val]) o[k] = map[val]; } else if (val && typeof val === 'object') walk(val); });
     };
     walk(obj); return obj;
   }
-  /* the text for an English key in the boarding-pass design: Arabic from the table (falling back to `translated`), English by rule */
-  function boarding(key, lang, translated) {
-    if (lang === 'ar') return Object.prototype.hasOwnProperty.call(AR, key) ? AR[key] : translated;
-    return en(key);
+  /* the text for an English key in a design: Arabic from its table (falling back to `translated`), English by its rule */
+  function word(variant, key, lang, translated) {
+    const v = VARIANTS[variant];
+    if (!v) return translated;
+    if (lang === 'ar') return Object.prototype.hasOwnProperty.call(v.AR, key) ? v.AR[key] : translated;
+    return v.en(key);
   }
-  const PASS_WORDING = { en, AR, CONTENT_EN, CONTENT_AR, patchContent, boarding, NAME };
+  const boarding = (key, lang, translated) => word('boarding', key, lang, translated);
+  const PASS_WORDING = { en, enAccess, AR, AR_ACCESS, CONTENT_EN, CONTENT_AR, CONTENT_AR_ACCESS, VARIANTS, patchContent, word, boarding, NAME, NAME_ACCESS };
   if (typeof module === 'object' && module.exports) module.exports = PASS_WORDING;
   else {
     window.PASS_WORDING = PASS_WORDING;
-    /* the kiosk: I18N.tr follows I18N.variant ('boarding' switches the wording); app.js picks up I18N.tr after this file */
+    /* the kiosk: I18N.tr follows I18N.variant ('access' or 'boarding' switch the wording); app.js picks up I18N.tr after this file */
     const I18N = window.I18N;
     if (I18N && !I18N.variantReady) {
       I18N.variant = null; I18N.variantReady = true;
       I18N.tr = function (s, vars) {
         const key = String(s == null ? '' : s), ar = I18N.lang === 'ar' && Object.prototype.hasOwnProperty.call(I18N.AR, key) ? I18N.AR[key] : key;
-        let out = I18N.variant === 'boarding' ? boarding(key, I18N.lang, ar) : ar;
+        let out = I18N.variant && VARIANTS[I18N.variant] ? word(I18N.variant, key, I18N.lang, ar) : ar;
         if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined && vars[k] !== null ? String(vars[k]) : m));
         return out;
       };

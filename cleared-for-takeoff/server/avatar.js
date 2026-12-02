@@ -1,5 +1,6 @@
 'use strict';
-/* AI 3D Traveler avatar (fal.ai, FLUX Kontext).
+/* AI 3D avatar (fal.ai, FLUX Kontext). Styles: 'ai-generation' for the AI Generation Access Card (the default
+   design), 'digital-traveler' for the passport and boarding-pass designs.
 
    - The visitor's photo is sent to fal only after they tick the AI consent box on the kiosk.
    - One synchronous call per request to https://fal.run/<model> with sync_mode, so fal returns the
@@ -17,6 +18,11 @@ const KEEP_IDENTITY =
   'Keep this exact person recognizable: same face shape, eyes, nose, mouth, skin tone, same hairstyle or baldness, ' +
   'same facial hair, same age. Do not add hair, glasses or accessories that are not in the photo.';
 const STYLES = {
+  'ai-generation':
+    'Transform this person into a stylized 3D animated character, Pixar-like cinematic render. ' + KEEP_IDENTITY + ' ' +
+    'Show them from the chest up as a confident, smiling professional in smart, modern navy business attire, facing the camera ' +
+    'like a portrait for an identity card, against a calm dark navy background with soft blue studio lighting and a gentle ' +
+    'blue rim light. Clean, realistic and premium. No props, no text, no logos.',
   'digital-traveler':
     'Transform this person into a stylized 3D animated character, Pixar-like cinematic render. ' + KEEP_IDENTITY + ' ' +
     'Show them from the chest up as a confident, smiling digital traveler wearing a sleek modern navy travel jacket with subtle ' +

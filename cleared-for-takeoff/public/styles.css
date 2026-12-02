@@ -913,6 +913,8 @@ html[dir="rtl"] .tk-item:not([dir]){direction:rtl;unicode-bidi:isolate}
 /* boarding-pass design (PASS_STYLE=boarding): a wider card, so the pass takes the full width and the QR panel and the
    actions sit side by side under it (the preview wrapper steps aside so all three share one grid) */
 .passport-canvas.bp{aspect-ratio:1800/720}
+/* AI Generation Access Card (PASS_STYLE=access): the ID-1 card proportion, in the passport's layout */
+.passport-canvas.ac{aspect-ratio:1712/1080;filter:drop-shadow(0 .6rem 1.4rem rgba(0,0,0,.45))}
 html[data-pass="boarding"] .passport-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:.8rem 1rem}
 html[data-pass="boarding"] .passport-wrap .pp-preview{display:contents}
 html[data-pass="boarding"] .passport-wrap .passport-canvas{grid-column:1 / -1;justify-self:center;width:min(100%,calc(49vh * 2.5))}

@@ -162,9 +162,34 @@ When a visitor creates their passport, the form offers **"Save my passport so I 
 - **Saving mode:** by default (`PASSPORT_SAVE=always`) every passport is saved, with no checkbox; the form shows a notice explaining what is kept and for how long, as approved by GDRFA. `optional` brings back the "Save my passport" checkbox, `required` makes ticking it a condition of creating a passport, and `off` never saves.
 - **Persistence:** saved passports are files on the server. **On Railway, attach a volume and set `DATA_DIR`**, or they are lost on every deploy. The staff page shows a warning while storage is temporary.
 
-### Boarding pass design (the default)
+### AI Generation Access Card (the default)
 
-The keepsake is drawn as an **Agentic AI Boarding Pass**. Set `PASS_STYLE=passport` to go back to the passport design. To preview the passport without changing anything, open the kiosk with `?pass=passport` (for example `/?pass=passport&lang=ar`); `?pass=boarding` does the reverse.
+The visitor's keepsake is the **AI Generation Access Card** (`public/access-card.js`).
+- **The card:** a dark navy card in the ID-1 card proportion. It carries:
+  - the official GDRFA logo (`assets/gdrfa-logo-light.png`);
+  - **AI GENERATION / ACCESS CARD**;
+  - the visitor's photo or AI avatar and full name;
+  - **AI Generation Member**;
+  - the **Track**: the level chosen at registration, shown as AI Explorer, AI Practitioner or AI Innovator;
+  - the visitor's own QR code, with the card ID under it.
+- **What it doesn't have:** no chip, NFC or travel elements.
+- **Language:** the card follows the kiosk language. In Arabic the text is Arabic and the layout mirrors.
+- **Download and print:** the PNG is 2568 × 1620 px, sharp enough to print at card size.
+- **Wording:**
+  - The kiosk and the phone page say "AI Access Card" / «بطاقة دخول الذكاء الاصطناعي» instead of passport or boarding pass.
+  - The AI avatar is a "3D avatar", not a "3D traveler", and is generated without a passport or an airport (avatar style `ai-generation`).
+  - The big screen says "Proudly an AI Generation Member with GDRFA".
+- **Phone link:** the QR link carries `ps=a`, so the phone page keeps this wording.
+
+The two earlier designs are still available:
+- `PASS_STYLE=boarding` for the boarding pass;
+- `PASS_STYLE=passport` for the passport.
+
+To preview one without changing anything, open the kiosk with `?pass=boarding` or `?pass=passport`; `?pass=access` previews the card.
+
+### Boarding pass design
+
+The keepsake drawn as an **Agentic AI Boarding Pass** (`PASS_STYLE=boarding`).
 
 - **The card** uses the same details as the passport, laid out like an airline boarding pass:
   - a navy header with the GDRFA logo, a plane on a dashed contrail and the event (GITEX 2026 · Dubai, in English and Arabic);
@@ -282,7 +307,7 @@ Setting **Root Directory** to `cleared-for-takeoff` also works; the app folder h
 | `RATE_LIMIT_PER_MINUTE` | No | `30` | Per client IP. All kiosks behind one venue IP share this limit. |
 | `IDLE_WARN_SECONDS` / `IDLE_RESET_SECONDS` | No | `75` / `90` | Kiosk inactivity warning and auto-reset. |
 | `KIOSK_DEFAULT_LANG` | No | `en` | The kiosk's starting language, `en` or `ar`. Visitors can switch at any time; a reset returns to this. |
-| `PASS_STYLE` | No | `boarding` | The visitor's keepsake: `boarding` for the boarding pass, or `passport`. `?pass=passport` or `?pass=boarding` previews the other design without changing the setting. |
+| `PASS_STYLE` | No | `access` | The visitor's keepsake: `access` for the AI Generation Access Card, `boarding` for the boarding pass, or `passport`. `?pass=…` previews another design without changing the setting. |
 | `LOG_LEVEL` | No | `info` | `debug`, `info`, `warn` or `error` (JSON lines). |
 | `TRUST_PROXY` | No | `true` on Railway | Use `X-Forwarded-*` headers for client IP and HTTPS. |
 | `FEKRA_ENABLED` | No | `true` | Turns the Fekra assistant on or off (it also needs `ANTHROPIC_API_KEY`). |

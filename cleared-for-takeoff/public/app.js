@@ -26,7 +26,7 @@ const CONFIG = {
   fekra: null, // Fekra innovation assistant availability (set from /api/config; see fekra.js)
   passport: null, // saving passports: { save: off|optional|required|always, storage, retentionDays } (set from /api/config)
   avatarAi: null, // AI 3D Traveler avatar: { enabled } (set from /api/config)
-  passStyle: 'boarding' // the keepsake's design: boarding (default) | passport (PASS_STYLE on the server; ?pass=passport previews it)
+  passStyle: 'access' // the keepsake's design: access (the AI Generation Access Card, default) | boarding | passport (PASS_STYLE on the server; ?pass=… previews another)
 };
 
 /* =====================================================================
@@ -87,6 +87,7 @@ const ICONS = {
   rocket: '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 5-9 13-9 0 8-5 12-9 13z"/><circle cx="15" cy="9" r="1.6"/>',
   automation: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
   passport: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
+  idcard: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.5 1.7-2.3 3-2.3s2.4.8 3 2.3M14 10h4.5M14 13.5h3"/>',
   ticket: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5V9a3 3 0 0 0 0 6v1.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><path d="M15.5 5.5v2M15.5 11v2M15.5 16.5v2"/><path d="M6.5 12h5"/>',
   bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
   analytics: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1"/>',
@@ -1040,7 +1041,7 @@ const arNorm = s => String(s).replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا
 const AR_BRIDGE = [
   [/شكر/, 'thanks'], [/الفرق|يختلف|مقارنه|مقابل/, 'difference'], [/التوليدي/, 'generative'],
   [/(ما|ماذا) (هو |هي |المقصود ب|يعني )?(الذكاء الاصطناعي الوكيل|بالذكاء الاصطناعي الوكيل|الوكيل|الوكلاء|وكلاء الذكاء الاصطناعي)|(عرف|اشرح|عرّف) الذكاء الاصطناعي الوكيل/, 'what is agentic ai'],
-  [/جواز|بطاقه الصعود|بطاقه صعود/, 'passport'], [/الشاشه الكبيره/, 'big screen'],
+  [/جواز|بطاقه الصعود|بطاقه صعود|بطاقه الدخول|بطاقه دخول/, 'passport'], [/الشاشه الكبيره/, 'big screen'],
   [/رحلتي|رحله التعلم|خارطه الطريق|تخصيص|مخصصه|يخصص/, 'my journey personalise'],
   [/دوره|دورات|شهاده|شهادات/, 'courses'], [/مبتدئ|المبتدئين|البدايه/, 'beginner'], [/متوسط/, 'intermediate'], [/متقدم|خبير/, 'advanced'],
   [/موظف حكومي|القطاع العام|اعمل في الحكومه|موظفه حكوميه/, 'government employee'], [/الشرطه|شرطي|انفاذ القانون|محقق|ضابط امن/, 'law enforcement'],
@@ -1073,7 +1074,7 @@ function answer(q) {
   if (kw(t, ['thank', 'thanks', 'thank you', 'shukran'])) return R.thanks();
   if (kw(t, ['difference', 'different', 'vs', 'versus', 'compared', 'compare']) && kw(t, ['generative', 'genai', 'gen ai', 'llm', 'chatgpt', 'chatbot', 'chatbots'])) return R.genVsAgentic();
   if (kw(t, ['what is agentic', 'what is agentic ai', 'what is an ai agent', 'what are ai agents', 'define agentic', 'explain agentic', 'meaning of agentic', 'what does agentic', 'agentic ai mean'])) return R.agentic();
-  if (kw(t, ['passport', 'boarding'])) return R.passport();
+  if (kw(t, ['passport', 'boarding', 'access card', 'access cards'])) return R.passport();
   if (kw(t, ['big screen', 'show my name', 'on screen'])) return R.bigscreen();
   if (kw(t, ['personalise', 'personalize', 'personalised', 'personalized', 'personalises', 'personalizes', 'my journey', 'ai journey', 'roadmap', 'learning journey'])) return R.journey();
   if (kw(t, ['course', 'courses', 'class', 'classes', 'certificate', 'certification'])) return R.courses(t);
@@ -1195,7 +1196,7 @@ function hydratePlan(plan, profile, source) {
 function journeyLink(j, saved) {
   const base = CONFIG.publicBaseUrl || (CONFIG.served ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://example.com/cleared-for-takeoff/');
   // p = the saved passport (reference ~ private key); the rest still opens the course list if the saved copy is gone
-  const q = new URLSearchParams({ ...(saved ? { p: `${saved.ref}~${saved.key.replace(/-/g, '')}` } : { j: j.code }), v: '1', t: j.primary.id, l: String(j.level), c: j.stages.map(s => s.courses.map(c => c.ref).join('.')).join('-'), ...(I18N.lang === 'ar' ? { lg: 'ar' } : {}), ...(isBoarding() ? { ps: 'b' } : {}) });
+  const q = new URLSearchParams({ ...(saved ? { p: `${saved.ref}~${saved.key.replace(/-/g, '')}` } : { j: j.code }), v: '1', t: j.primary.id, l: String(j.level), c: j.stages.map(s => s.courses.map(c => c.ref).join('.')).join('-'), ...(I18N.lang === 'ar' ? { lg: 'ar' } : {}), ...(isAccess() ? { ps: 'a' } : isBoarding() ? { ps: 'b' } : {}) });
   return base.replace(/\/?$/, '/') + 'journey.html#' + q.toString();
 }
 function courseRow(c) {
@@ -1439,7 +1440,7 @@ async function aiCreate() {
   const ctrl = aiCtrl, timer = setTimeout(() => ctrl.abort(), 90000);
   let image = null, error = '';
   try {
-    const res = await fetch('api/avatar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: a.source, consent: true, style: 'digital-traveler' }), signal: ctrl.signal });
+    const res = await fetch('api/avatar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: a.source, consent: true, style: isAccess() ? 'ai-generation' : 'digital-traveler' }), signal: ctrl.signal });
     const body = await res.json().catch(() => ({}));
     if (!res.ok || !body.image) throw new Error(I18N.lang === 'ar' || !body.error ? tr('Your 3D traveler could not be created. Please try again.') : body.error);
     image = body.image;
@@ -1502,7 +1503,7 @@ function passportPayload(p) {
 }
 async function passportImage(p) {
   await fontsReady(); let cv = document.createElement('canvas'); drawPass(cv, p);
-  if (isBoarding()) { const o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height; const ox = o.getContext('2d'); ox.fillStyle = '#041030'; ox.fillRect(0, 0, o.width, o.height); ox.drawImage(cv, 0, 0); cv = o; } // JPEG has no transparency: the stub's notches take the phone page's colour
+  if (isBoarding() || isAccess()) { const o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height; const ox = o.getContext('2d'); ox.fillStyle = '#041030'; ox.fillRect(0, 0, o.width, o.height); ox.drawImage(cv, 0, 0); cv = o; } // JPEG has no transparency: the stub's notches take the phone page's colour
   let url = ''; for (const q of [.88, .78, .66]) { url = cv.toDataURL('image/jpeg', q); if (url.length * .75 < 1400 * 1024) break; } // the server accepts up to 1.5 MB
   return url;
 }
@@ -1804,22 +1805,27 @@ function drawPassport(cv, p) {
   // page edge
   x.strokeStyle = 'rgba(67,143,203,.35)'; x.lineWidth = 1.5; rrect(x, .75, .75, W - 1.5, H - 1.5, 26); x.stroke();
 }
-/* the keepsake has two designs: the passport (default) and the boarding pass (boarding-pass.js) */
+/* the keepsake has three designs: the AI Generation Access Card (default, access-card.js), the boarding pass
+   (boarding-pass.js) and the passport (below) */
+const PASS_STYLES = ['access', 'boarding', 'passport'];
+function isAccess() { return CONFIG.passStyle === 'access' && typeof window.drawAccessCard === 'function'; }
 function isBoarding() { return CONFIG.passStyle === 'boarding' && typeof window.drawBoardingPass === 'function'; }
-function PASS_IC() { return isBoarding() ? 'ticket' : 'passport'; }
-function drawPass(cv, p) { if (isBoarding()) window.drawBoardingPass(cv, p); else drawPassport(cv, p); }
-/* the boarding-pass design changes the wording too ("boarding pass" for "passport"); see shared/pass-wording.js */
+function PASS_IC() { return isAccess() ? 'idcard' : isBoarding() ? 'ticket' : 'passport'; }
+function drawPass(cv, p) { if (isAccess()) window.drawAccessCard(cv, p); else if (isBoarding()) window.drawBoardingPass(cv, p); else drawPassport(cv, p); }
+/* the access card and the boarding pass change the wording too ("AI Access Card" or "boarding pass" for "passport");
+   see shared/pass-wording.js */
 function applyPassStyle() {
   const asked = new URLSearchParams(location.search).get('pass');
-  if (asked === 'boarding' || asked === 'passport') CONFIG.passStyle = asked;
-  if (CONFIG.passStyle !== 'boarding') CONFIG.passStyle = 'passport';
+  if (PASS_STYLES.includes(asked)) CONFIG.passStyle = asked;
+  if (!PASS_STYLES.includes(CONFIG.passStyle)) CONFIG.passStyle = 'access';
   document.documentElement.dataset.pass = CONFIG.passStyle;
-  if (!isBoarding()) return;
-  I18N.variant = 'boarding';
-  if (window.PASS_WORDING) { window.PASS_WORDING.patchContent(DATA_EN, 'en'); window.PASS_WORDING.patchContent(CONTENT_AR, 'ar'); }
+  const variant = isAccess() ? 'access' : isBoarding() ? 'boarding' : null;
+  if (!variant) return;
+  I18N.variant = variant;
+  if (window.PASS_WORDING) { window.PASS_WORDING.patchContent(DATA_EN, 'en', variant); window.PASS_WORDING.patchContent(CONTENT_AR, 'ar', variant); }
 }
 function fontsReady() {
-  const logo = ORG_LOGO, l = logo && logo.decode ? logo.decode().catch(() => {}) : Promise.resolve();
+  const logo = ORG_LOGO, l = Promise.all([logo, window.AC_LOGO].map(im => (im && im.decode ? im.decode().catch(() => {}) : null)));
   // canvas text only uses fonts that are already loaded, so ask for the passport's fonts explicitly
   const f = document.fonts ? Promise.all([document.fonts.ready, document.fonts.load(`600 32px ${FA}`, 'جواز'), document.fonts.load(`700 20px ${FB}`, 'A')]).catch(() => {}) : null;
   return Promise.race([Promise.all([f, l]), wait(1500)]);
@@ -1832,7 +1838,7 @@ function paintPassport(cv) {
 }
 /* the passport page, with its QR code beside it rather than printed on the page */
 function passportPreviewHTML(id) {
-  return `<div class="pp-preview"><canvas class="passport-canvas${isBoarding() ? ' bp' : ''}" id="${id}" aria-label="${esc(tr('Your Agentic AI Passport: {n}, {t}, {l} level', { n: state.passport.name, t: state.journey.primary.title, l: state.journey.levelName }))}"></canvas>
+  return `<div class="pp-preview"><canvas class="passport-canvas${isAccess() ? ' ac' : isBoarding() ? ' bp' : ''}" id="${id}" aria-label="${esc(tr('Your Agentic AI Passport: {n}, {t}, {l} level', { n: state.passport.name, t: state.journey.primary.title, l: state.journey.levelName }))}"></canvas>
     ${ppQrHTML(state.passport)}</div>`;
 }
 function ppQrHTML(p) {
@@ -1860,7 +1866,7 @@ function downloadPassport() {
       cv.toBlob(b => {
         if (!b) { fail(); return; }
         const url = URL.createObjectURL(b), a = document.createElement('a');
-        a.href = url; a.download = `Agentic-AI-${isBoarding() ? 'Boarding-Pass' : 'Passport'}-${state.passport.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'Visitor'}.png`;
+        a.href = url; a.download = `${isAccess() ? 'AI-Generation-Access-Card' : isBoarding() ? 'Agentic-AI-Boarding-Pass' : 'Agentic-AI-Passport'}-${state.passport.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'Visitor'}.png`;
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
         toast(tr('Passport saved as a PNG image.'));
       }, 'image/png');
