@@ -253,6 +253,30 @@ The ticker across the top shows real headlines from the publishers' own RSS feed
 
 Only headlines, links, publisher names and dates are used. No article text is stored or shown, every headline links to the publisher, and feeds are requested at most every 30 minutes, with conditional requests.
 
+## AI Learning Paths by role
+
+Explore AI Destinations → AI Learning Paths follows the SAS page "Explore SAS training tailored to your role" (https://www.sas.com/en_us/training/overview.html):
+- **Roles:** six of them:
+  - Programmer / Clinical Trials Programmer;
+  - Data Scientist;
+  - Machine Learning Engineer;
+  - Administrator;
+  - Business Analyst;
+  - Data Engineer.
+- **Role panel:** choosing a role shows its description and three figures: average salary, projected job growth and jobs in 2022. The figures are Lightcast's, for 2023, as published by SAS, and represent the US only; the page says so.
+- **"Is this you? Let's get started.":** the learning paths, courses or tutorial SAS recommends for that role. Each opens a QR code for the visitor's phone.
+- **Further links:** each role also links to SAS's "More for …" page where SAS has one. The kiosk's own curated tracks, which mix SAS and other providers, stay one tap away at the bottom, next to "Start My AI Journey".
+- **Files:**
+  - Content: `public/data/role-paths.js`, in English and Arabic, with SAS's own wording.
+  - Page: `public/role-paths-ui.js`.
+  - Styles: the end of `public/styles.css`.
+  - Tests: `test/role-paths.test.js`.
+- **Checked on 3 December 2026:** every learn.sas.com link opened.
+  - The 13 learning paths are SAS learning subscriptions with a free trial.
+  - *SAS 9 Administration: Getting Started* is part of the SAS Administration subscription.
+  - The *SAS Viya Administration* course page showed only a notice, so its access is shown as "see the course page".
+  - Re-check before an event, because SAS changes its catalogue.
+
 ## AI Across Industries
 
 Explore AI Destinations → AI Across Industries opens four industry cards (2×2 on a kiosk, one column on a phone). Each card leads to an industry page.

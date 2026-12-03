@@ -594,6 +594,7 @@
     "AI Learning Paths": "مسارات تعلّم الذكاء الاصطناعي",
     "From AI fundamentals to building intelligent agents, discover curated learning paths that match your ambitions.": "من أساسيات الذكاء الاصطناعي إلى بناء الوكلاء الأذكياء، اكتشف مسارات تعلّم مختارة تناسب طموحاتك.",
     "learning paths": "مسارات تعلّم",
+    "roles": "أدوار",
     "courses": "دورة",
     "Explore Learning Paths": "استكشف مسارات التعلّم",
     "AI Across Industries": "الذكاء الاصطناعي عبر القطاعات",
