@@ -56,7 +56,8 @@ test('every persona, level and interest is accepted and gives a full journey in 
       assert.ok(!/undefined/.test(plan.summary), plan.summary);
     }
   }
-  assert.match(rules.buildRulesPlan({ role: 'educator', experience: 'beginner', interests: ['ml'] }, ctx).summary, /^As an educator or researcher/);
+  // the Education & Research card (role id 'educator') also covers students
+  assert.match(rules.buildRulesPlan({ role: 'educator', experience: 'beginner', interests: ['ml'] }, ctx).summary, /^As a student, educator or researcher/);
   assert.match(rules.buildRulesPlan({ role: 'security', experience: 'beginner', interests: ['ml'] }, ctxAr).summary, /^بصفتك متخصصاً في إنفاذ القانون والأمن/);
 });
 
@@ -95,9 +96,11 @@ test('several interests spread across the roadmap', () => {
     const n = p.interests.filter(i => served(plan, i)).length;
     assert.ok(n >= p.interests.length - 1, `${JSON.stringify(p)}: only ${n} of ${p.interests.length} interests served`);
   }
-  // the summary names up to four interests, then counts the rest
+  // the summary names up to four interests, then counts the rest; a merged card (e.g. Agentic AI & Automation) is named
+  // once, so all 17 categories read as 13 topics: three named and ten more
   const many = rules.buildRulesPlan({ role: 'student', experience: 'beginner', interests: [...TECH, ...BUSINESS] }, ctx).summary;
-  assert.match(many, /and 14 more topics/);
+  assert.match(many, /and 10 more topics/);
+  assert.ok(!/Intelligent Automation/.test(many), 'a merged category is not named twice');
 });
 
 test('the persona and the level change the journey', () => {

@@ -1266,7 +1266,8 @@ const fmtHours = h => h < 1 ? tr('{m} min', { m: Math.round(h * 60) }) : tr('{h}
 const effort = h => (h == null ? '' : ` · ≈${fmtHours(h)}`); // nothing when the provider states no duration
 const sessionStatusList = () => sessionsWithStatus().map(s => ({ id: s.id, status: s.status }));
 const rulesCtx = () => ({ content: DATA, catalog: CATALOG, sessions: sessionStatusList(), lang: I18N.lang });
-const profileFromWizard = w => ({ role: w.role, experience: w.experience, interests: [...w.interests], ...(w.focusTrack ? { focusTrack: w.focusTrack } : {}) });
+/* the wizard keeps the cards the visitor chose; a merged card stands for all its categories (data/content.js interestMerges) */
+const profileFromWizard = w => ({ role: w.role, experience: w.experience, interests: RULES.expandInterests(w.interests, DATA), ...(w.focusTrack ? { focusTrack: w.focusTrack } : {}) });
 
 async function requestPlan(profile) {
   const offline = () => ({ plan: RULES.buildRulesPlan(profile, rulesCtx()), source: 'rules' });
@@ -1327,7 +1328,7 @@ function journeySummaryHTML(j) {
 const WIZ_STEPS = [_t('About You'), _t('Interests'), _t('Generate'), _t('Your Journey'), _t('Passport')];
 function openWizard(opts = {}) {
   const w = state.wizard;
-  if (opts.trackId) { const trk = getTrack(opts.trackId); w.interests = Array.from(new Set([...w.interests, ...trk.interests])); w.focusTrack = trk.id; }
+  if (opts.trackId) { const trk = getTrack(opts.trackId); w.interests = Array.from(new Set([...w.interests, ...trk.interests.map(i => RULES.interestCard(i, DATA)).filter(Boolean)])); w.focusTrack = trk.id; }
   w.step = opts.step || 1; w.open = true;
   hideOverlay('modal'); $('#wizard').classList.add('open'); renderWizard(); updateGlobe();
 }
@@ -1339,10 +1340,13 @@ function wizSection(num, title, hint, cols, single, cards) {
   return `<section class="wq-sec"><div class="wq-label" id="${id}"><span class="wq-num">${num}</span><span class="wq-title">${esc(title)}</span><span class="wq-rule" aria-hidden="true"></span><span class="wq-hint">${hint}</span></div>
     <div class="opt-grid ${cols} wq-grid" role="${single ? 'radiogroup' : 'group'}" aria-labelledby="${id}">${cards.join('')}</div></section>`;
 }
-function wizCard(action, x, on, single) {
+function wizCard(action, x, on, single, rec) {
   const pressed = single ? `role="radio" aria-checked="${on}"` : `aria-pressed="${on}"`;
-  return `<button type="button" class="opt opt-h${on ? ' sel' : ''}" data-action="${action}" data-id="${x.id}" ${pressed}><span class="opt-ic">${ic(x.icon)}</span><span class="opt-tx"><b>${esc(x.label)}</b><small>${esc(x.desc)}</small></span></button>`;
+  return `<button type="button" class="opt opt-h${on ? ' sel' : ''}" data-action="${action}" data-id="${x.id}" ${pressed}><span class="opt-ic">${ic(x.icon)}</span><span class="opt-tx"><b>${esc(x.label)}</b><small>${esc(x.desc)}</small>${rec ? `<span class="opt-rec">${ic('spark')}${tr('Recommended')}</span>` : ''}</span></button>`;
 }
+/* the cards on screen: six roles, and six interests per group (data/content.js roleCards, interestCards) */
+const wizRoles = () => (DATA.roleCards || DATA.roles.map(r => r.id)).map(id => byId(DATA.roles, id)).filter(Boolean);
+const wizInterests = g => (DATA.interestCards && DATA.interestCards[g.id] ? DATA.interestCards[g.id].map(id => byId(DATA.interests, id)) : DATA.interests.filter(i => i.group === g.id)).filter(Boolean);
 function wizFootHTML(step) {
   const w = state.wizard;
   if (step === 1) {
@@ -1370,13 +1374,14 @@ function renderWizard() {
   const body = $('#wizBody'), foot = $('#wizFoot');
   if (w.step === 1) {
     body.innerHTML = `<div class="wq"><div class="wq-head"><div class="q-title">${tr('Every AI journey is different.')}</div><p class="q-sub">${tr('Tell us about yourself so we can personalize your AI learning journey.')}</p></div>
-      ${wizSection('01', tr('What best describes your role?'), tr('Choose one'), 'g3', true, DATA.roles.map(r => wizCard('wiz-role', r, w.role === r.id, true)))}
+      ${wizSection('01', tr('What best describes your role?'), tr('Choose one'), 'g3', true, wizRoles().map(r => wizCard('wiz-role', r, w.role === r.id, true)))}
       ${wizSection('02', tr('What is your experience with AI?'), tr('Choose one'), 'g3', true, DATA.experience.map(e => wizCard('wiz-exp', e, w.experience === e.id, true)))}</div>`;
     foot.innerHTML = wizFootHTML(1);
   } else if (w.step === 2) {
-    const group = g => DATA.interests.filter(i => i.group === g.id).map(i => wizCard('wiz-interest', i, w.interests.includes(i.id), false));
+    const rec = RULES.recommendedInterests(w.role, w.experience, DATA); // suggested from step 1, never selected for the visitor
+    const group = g => wizInterests(g).map(i => wizCard('wiz-interest', i, w.interests.includes(i.id), false, rec.includes(i.id)));
     body.innerHTML = `<div class="wq"><div class="wq-head"><div class="q-title">${tr('Discover what AI can do for you.')}</div><p class="q-sub">${tr('Choose the technologies and applications you would like to explore.')}</p></div>
-      ${(DATA.interestGroups || []).map((g, n) => wizSection(String(n + 1).padStart(2, '0'), g.label, tr('Choose all that apply'), 'g5', false, group(g))).join('')}</div>`;
+      ${(DATA.interestGroups || []).map((g, n) => wizSection(String(n + 1).padStart(2, '0'), g.label, tr('Choose all that apply'), 'g3', false, group(g))).join('')}</div>`;
     foot.innerHTML = wizFootHTML(2);
   } else if (w.step === 3) {
     const lines = [tr('Understanding your interests…'), tr('Identifying relevant AI opportunities…'), tr('Building your personalized learning journey…')];

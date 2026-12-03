@@ -27,14 +27,22 @@ cleared-for-takeoff/
 
 ### The three questions
 
-- **Role:** nine personas.
-  - Government Employee, Technology Professional, Student, Business Leader;
-  - Law Enforcement & Security, Data & AI Professional, Business Professional, Educator & Researcher;
-  - Other.
-- **Experience with AI:** Beginner, Intermediate or Advanced. This sets the passport or boarding-pass level: Explorer, Practitioner or Innovator.
-- **Interests:** 17, in two groups. The visitor can choose any number.
-  - **AI Technologies & Capabilities:** Agentic AI, Generative AI, Machine Learning, Data Analytics, Computer Vision, Language & Speech AI, Intelligent Automation, Data Engineering, Emerging Technologies.
-  - **Business Applications & Impact:** Government Services, Cybersecurity, Public Safety & Security, Customer Experience, Responsible AI & Governance, AI Strategy & Innovation, Decision Intelligence, Personal Productivity.
+Step 1 and step 2 show 21 cards: 6 roles, 3 levels and 6 interests in each of the 2 interest groups (`roleCards` and `interestCards` in `public/data/content.js`). They are a simpler view of the same categories: all 9 roles and 17 interests stay, with their ids, so courses, demos, sessions, the rules, the AI recommender, saved journeys and passports work unchanged.
+- **Role (one choice):**
+  - Government Professional (`gov`);
+  - Technology, Data & AI (`dataai`, also covers `tech`);
+  - Business & Leadership (`business`, also covers `leader`);
+  - Law Enforcement & Security (`security`);
+  - Education & Research (`educator`, also covers `student`);
+  - Other (`other`).
+- **Experience with AI:** Beginner, Intermediate or Advanced. This sets the access card level: Explorer, Practitioner or Innovator.
+- **Interests (any number):**
+  - **AI Technologies & Capabilities:** Agentic AI & Automation (`agentic` + `automation`), Generative AI (`genai` + `language`), Machine Learning, Data Analytics, Computer Vision, Data Engineering.
+  - **Business Applications & Impact:** Government & Public Services, Public Safety & Security, Cybersecurity, Customer Experience, AI Strategy & Governance (`strategy` + `responsible`), Business Decision-Making (`decision` + `productivity`).
+- **Merged cards:** a card that covers two categories selects both (`interestMerges`), so the journey is built exactly as if the visitor had picked each one. The journey text names the card once.
+- **Emerging Technologies** (`future`) is no longer a card. Its courses are still reached through related tags (Computer Vision, AI Strategy) and the Emerging Technology track.
+- **Recommended:** step 2 marks up to three interests as "Recommended". They are based on the role and level chosen in step 1 (`recommendedInterests`); nothing is selected for the visitor.
+- `test/wizard-cards.test.js` checks the cards, the mappings, the recommendations and that old roles and interests still work.
 
 How the answers shape the journey (all in `public/data/content.js`):
 - `rules.interestToTrack` maps each interest to the learning tracks.
