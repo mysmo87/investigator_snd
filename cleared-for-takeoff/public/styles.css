@@ -1455,16 +1455,6 @@ html[dir="rtl"] :is(.tr-h,.st-sec h5,.ol-col h4,.tr-col h4,.id-kicker){font-size
 .rp-panel h3{font-size:2.3rem;font-weight:700;letter-spacing:-.015em;line-height:1.1;color:#fff}
 .rp-lead{max-width:58rem;font-size:1.15rem;line-height:1.55;font-weight:550;color:#e3ecf9}
 .rp-text{max-width:58rem;font-size:1.05rem;line-height:1.6;color:#b9c7de}
-.rp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;width:100%;max-width:62rem;margin-top:1rem}
-.rp-stat{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.6rem;animation:idUp .55s var(--ease) calc(.1s + var(--i) * .1s) both}
-.rp-stat-ic{color:color-mix(in srgb,var(--acc) 75%,#fff)}
-.rp-stat-ic .ic{width:2.7rem;height:2.7rem;stroke-width:1.4}
-.rp-stat b{font-family:"Rajdhani","Bahnschrift",var(--f-display);font-size:2.6rem;font-weight:700;line-height:1;color:#fff;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
-.rp-stat small{font-size:.95rem;color:var(--text-2)}
-.rp-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .6rem;margin:.6rem 0 0;font-size:.8rem;font-style:italic;color:var(--text-3);text-align:center}
-.rp-note .ic{width:.9rem;height:.9rem}
-.rp-src{display:inline-flex;align-items:center;gap:.3rem;font-style:normal;color:var(--text-2);text-decoration:underline dotted;text-underline-offset:.2em}
-.rp-src .ic{width:.85rem;height:.85rem}
 .rp-start{margin:1.9rem 0 1.1rem;text-align:center;font-size:1.7rem;font-weight:500;color:#fff}
 .rp-cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:1.1rem;max-width:var(--maxw,none);margin-inline:auto}
 .rp-cards[style*="--n:3"]{--maxw:76rem}
@@ -1515,10 +1505,8 @@ html[dir="rtl"] .rp-open .ic,html[dir="rtl"] .rp-more .ic{transform:scaleX(-1)}
   .rp-panel h3{font-size:1.7rem}
   .rp-lead{font-size:1.02rem}
   .rp-text{font-size:.96rem}
-  .rp-stats{grid-template-columns:1fr;gap:.2rem}
-  .rp-stat b{font-size:2.2rem}
   .rp-start{font-size:1.35rem}
   .rp-cards{grid-template-columns:1fr}
   .rp-curated{flex-direction:column;align-items:stretch}
 }
-@media (prefers-reduced-motion:reduce){ .rp-role-view>*,.rp-stat,.rp-card{animation:none} .rp-face,.rp-card{transition:none} }
+@media (prefers-reduced-motion:reduce){ .rp-role-view>*,.rp-card{animation:none} .rp-face,.rp-card{transition:none} }

@@ -29,31 +29,34 @@ test('every text is in English and Arabic', () => {
   all.forEach(({ at, v }) => {
     assert.ok(v.en.trim(), `${at}: English missing`);
     assert.ok(typeof v.ar === 'string' && v.ar.trim(), `${at}: Arabic missing`);
-    if (/[A-Za-z]{3}/.test(v.en) && !/^SAS Learning$/.test(v.en)) assert.match(v.ar, AR, `${at}: no Arabic letters`);
+    if (/[A-Za-z]{3}/.test(v.en)) assert.match(v.ar, AR, `${at}: no Arabic letters`);
   });
 });
 
-test('each role has its figures, description and three or four learning resources with working-looking links', () => {
+test('each role has its description and three or four learning resources with working-looking links', () => {
   D.roles.forEach(r => {
     ['lead', 'text'].forEach(k => assert.ok(r[k].en && r[k].ar, `${r.id}.${k}`));
-    assert.ok(Number.isInteger(r.stats.salary) && r.stats.salary > 10000, `${r.id} salary`);
-    assert.ok(r.stats.growth > 0 && r.stats.growth < 100, `${r.id} growth`);
-    assert.ok(Number.isInteger(r.stats.jobs) && r.stats.jobs > 0, `${r.id} jobs`);
+    assert.ok(!('stats' in r), `${r.id}: no salary or job figures on this page`);
     assert.ok(r.items.length >= 3 && r.items.length <= 4, `${r.id} items`);
     r.items.forEach(it => {
       assert.ok(['path', 'course', 'video'].includes(it.type), `${r.id}: type ${it.type}`);
       assert.ok(D.ui.costs[it.cost], `${r.id}: cost ${it.cost}`);
       assert.match(it.url, /^https:\/\/(learn\.sas\.com|www\.youtube\.com)\//, `${r.id}: ${it.url}`);
-      assert.ok(it.title && it.text.en && it.text.ar, `${r.id}: ${it.title}`);
-      if (it.type === 'path') assert.equal(it.cost, 'subscription', `${it.title}: learning paths are SAS learning subscriptions`);
+      assert.ok(it.title.en && it.title.ar && it.text.en && it.text.ar, `${r.id}: ${it.title.en}`);
+      if (it.type === 'path') assert.equal(it.cost, 'subscription', `${it.title.en}: learning paths are learning subscriptions`);
     });
     if (r.more) assert.match(r.more.url, /^https:\/\/learn\.sas\.com\//, `${r.id} more`);
   });
-  // the figures are SAS's own (Lightcast, 2023, US): spot-check two roles against the source page
-  assert.deepEqual(D.roles[1].stats, { salary: 127900, growth: 78.8, jobs: 76523 });
-  assert.deepEqual(D.roles[4].stats, { salary: 92600, growth: 27.6, jobs: 242051 });
-  assert.match(D.ui.statsNote.en, /Lightcast, 2023/);
-  assert.match(D.source.url, /^https:\/\/www\.sas\.com\/en_us\/training\/overview\.html$/);
+  assert.ok(!('statsNote' in D.ui) && !('source' in D.ui), 'no figures note or source line');
+});
+
+test('provider-neutral on screen: no SAS, no product names, even though the links open the original pages', () => {
+  const words = pairs(D).map(p => p.v.en + '\n' + p.v.ar).join('\n');
+  ['SAS', 'Viya', 'Enterprise Guide', 'Office Analytics', 'Model Manager', 'Microsoft', 'Teams', 'Lightcast', 'salary', 'راتب']
+    .forEach(w => assert.ok(!words.includes(w), `mentions ${w}`));
+  assert.ok(!/®/.test(words), 'no trademark signs');
+  const ui = fs.readFileSync(path.join(PUB, 'role-paths-ui.js'), 'utf8');
+  assert.ok(!/url\.replace\(/.test(ui), 'the pop-up does not print the address under the QR code');
 });
 
 test('the page is loaded before app.js and replaces the old tracks grid; the curated tracks stay reachable', () => {

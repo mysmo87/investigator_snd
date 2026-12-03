@@ -1,9 +1,10 @@
 /* =====================================================================
    CLEARED FOR TAKEOFF — AI LEARNING PATHS BY ROLE (page)
 
-   A role picker (six roles), the chosen role's description and labour-market figures, then
-   "Is this you? Let's get started." with the learning paths recommended for it, each opening
-   a QR code for the visitor's phone. The kiosk's own curated tracks stay one tap away below.
+   A role picker (six roles), the chosen role's description, then "Is this you? Let's get
+   started." with the learning paths recommended for it, each opening a QR code for the
+   visitor's phone. The kiosk's own curated tracks stay one tap away below. Provider-neutral
+   on screen: no provider is named, though the links open the original pages.
    Content: data/role-paths.js (CFT_ROLE_PATHS).
 
    Loaded before app.js; it uses app.js helpers ($, esc, ic, I18N, REDUCED, QR, openModal,
@@ -19,9 +20,7 @@
   const ar = () => I18N.lang === 'ar';
   const L = o => (o == null ? '' : typeof o === 'string' ? o : (ar() ? (o.ar || o.en) : o.en));
   const U = k => L(D.ui[k]);
-  const reduced = () => (typeof REDUCED !== 'undefined' && REDUCED);
   const role = () => D.roles.find(r => r.id === S.role) || D.roles[0];
-  const fmt = n => n.toLocaleString('en-US');
 
   /* 24×24 stroked icons, drawn like the kiosk's own */
   const IC = {
@@ -31,27 +30,18 @@
     server: '<rect x="4" y="3.5" width="16" height="7" rx="1.6"/><rect x="4" y="13.5" width="16" height="7" rx="1.6"/><path d="M8 7h.01M8 17h.01M12 7h4M12 17h4"/>',
     dashboard: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 20V9"/><path d="M11 16l2.5-3 2 1.6L19 11"/>',
     pipeline: '<ellipse cx="6" cy="6" rx="3" ry="1.6"/><path d="M3 6v4c0 .9 1.3 1.6 3 1.6s3-.7 3-1.6V6"/><path d="M9 8.5h4a3 3 0 0 1 3 3v1"/><rect x="13" y="13" width="8" height="7" rx="1.6"/><path d="M15.5 16.5h3"/>',
-    money: '<rect x="3" y="7" width="18" height="11" rx="1.8"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 10v.01M18 15v.01M7 4.5l9-1.5 1 3"/>',
-    growth: '<path d="M3 20V4M3 20h18"/><path d="M6 15l4-5 3 3 4-6"/><circle cx="17" cy="16" r="3.4"/><path d="M17 14.4V16l1.1.8"/>',
-    briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M11 12.5v2h2v-2"/>',
     path: '<rect x="9" y="2.5" width="5" height="4" rx="1"/><rect x="2.5" y="10" width="5" height="4" rx="1"/><rect x="9" y="10" width="5" height="4" rx="1"/><rect x="15.5" y="10" width="5" height="4" rx="1"/><rect x="15.5" y="17.5" width="5" height="4" rx="1"/><path d="M11.5 6.5V10M7.5 12H9M14 12h1.5M18 14v3.5"/>',
     video: '<rect x="2.5" y="4" width="19" height="14" rx="2.2"/><path d="M10 8.2v5.6l4.6-2.8z"/><path d="M6 21h12M9 18.5v2.5M15 18.5v2.5"/>',
-    course: '<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5"/>',
-    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+    course: '<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5"/>'
   };
   const icon = (name, cls = '') => (IC[name] ? `<svg class="ic ic-${name} ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[name]}</svg>` : ic(name, cls));
 
-  function statsHTML(r) {
-    const rows = [['money', 'salary', '$', r.stats.salary, ''], ['growth', 'growth', '', r.stats.growth, '%'], ['briefcase', 'jobs', '', r.stats.jobs, '']];
-    return rows.map(([ico, key, pre, v, suf], i) => `<div class="rp-stat" style="--i:${i}"><span class="rp-stat-ic">${icon(ico)}</span>
-      <b dir="ltr">${pre}<span data-count="${v}">${Number.isInteger(v) ? fmt(v) : v}</span>${suf}</b><small>${esc(U(key))}</small></div>`).join('');
-  }
   function cardsHTML(r) {
     return r.items.map((it, i) => `<button class="rp-card" data-rp-item="${i}" style="--i:${i}">
         <span class="rp-card-art" aria-hidden="true">${icon(it.type)}</span>
         <span class="rp-card-body">
           <small class="rp-type">${esc(L(D.ui.types[it.type]))}</small>
-          <span class="rp-card-title" dir="ltr">${esc(it.title)}</span>
+          <span class="rp-card-title">${esc(L(it.title))}</span>
           <span class="rp-card-text">${esc(L(it.text))}</span>
           <span class="rp-card-foot"><span class="rp-cost ${it.cost}">${esc(L(D.ui.costs[it.cost]))}</span><span class="rp-open">${esc(U('open'))} ${ic('arrow')}</span></span>
         </span>
@@ -63,9 +53,7 @@
         <h3>${esc(L(r.title))}</h3>
         <p class="rp-lead">${esc(L(r.lead))}</p>
         <p class="rp-text">${esc(L(r.text))}</p>
-        <div class="rp-stats">${statsHTML(r)}</div>
       </section>
-      <p class="rp-note">${ic('info')} <span>${esc(U('statsNote'))}</span> <button class="rp-src" data-rp-src>${icon('link')}${esc(U('source'))}</button></p>
       <h3 class="rp-start">${esc(U('getStarted'))}</h3>
       <div class="rp-cards" style="--n:${r.items.length}">${cardsHTML(r)}</div>
       ${r.more ? `<div class="rp-more-row"><button class="rp-more" data-rp-more>${esc(L(r.more.label))} ${ic('arrow')}</button></div>` : ''}`;
@@ -87,19 +75,11 @@
     </div>`;
   }
 
-  function countUp(root) {
-    if (reduced()) return;
-    root.querySelectorAll('[data-count]').forEach(el => {
-      const end = parseFloat(el.dataset.count), dec = (String(end).split('.')[1] || '').length, t0 = performance.now(), dur = 1100;
-      const f = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = end * e; el.textContent = dec ? v.toFixed(dec) : fmt(Math.round(v)); if (p < 1 && el.isConnected) requestAnimationFrame(f); };
-      requestAnimationFrame(f);
-    });
-  }
   function openLink(url, title, labels, body) {
     const r = role();
     openModal({ colors: [r.accent, '#1d6dff'], icon: 'tracks', title, labels, body: `
       <div>${body}</div>
-      <div><div class="side-box course-qr"><h4>${esc(U('scan'))}</h4><canvas id="rpQr" width="300" height="300" aria-label="${esc(url)}"></canvas><p class="small" dir="ltr">${esc(url.replace(/^https?:\/\//, ''))}</p><a class="btn btn-ghost btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${ic('arrow')} ${esc(U('openPage'))}</a></div>
+      <div><div class="side-box course-qr"><h4>${esc(U('scan'))}</h4><canvas id="rpQr" width="300" height="300" aria-label="${esc(U('scan'))}"></canvas><a class="btn btn-ghost btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${ic('arrow')} ${esc(U('openPage'))}</a></div>
         <p class="disclaimer">${ic('info')}<span>${esc(U('external'))}</span></p></div>` });
     const cv = document.getElementById('rpQr');
     try { const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 300, 300); QR.draw(x, QR.encode(url), 0, 0, 300); }
@@ -107,8 +87,8 @@
   }
   function openItem(i) {
     const r = role(), it = r.items[i]; if (!it) return;
-    openLink(it.url, it.title, `<span class="pill">${esc(L(D.ui.types[it.type]))}</span><span class="pill">${esc(U('provider'))}</span>`,
-      `<section><h4>${esc(L(r.title))}</h4><p>${esc(L(it.text))}</p></section><section><dl class="kv"><dt>${esc(ar() ? 'المزوّد' : 'Provider')}</dt><dd>${esc(U('provider'))}</dd><dt>${esc(ar() ? 'الوصول' : 'Access')}</dt><dd>${esc(L(D.ui.costs[it.cost]))}</dd></dl></section>`);
+    openLink(it.url, L(it.title), `<span class="pill">${esc(L(D.ui.types[it.type]))}</span>`,
+      `<section><h4>${esc(L(r.title))}</h4><p>${esc(L(it.text))}</p></section><section><dl class="kv"><dt>${esc(U('access'))}</dt><dd>${esc(L(D.ui.costs[it.cost]))}</dd></dl></section>`);
   }
 
   function setRole(id) {
@@ -116,16 +96,15 @@
     S.role = id;
     const root = bound, r = role(); if (!root) return;
     root.querySelectorAll('.rp-role').forEach(b => { const on = b.dataset.rpRole === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-    const v = root.querySelector('#rpView'); v.innerHTML = roleHTML(r); countUp(v);
+    root.querySelector('#rpView').innerHTML = roleHTML(r);
   }
   function onClick(e) {
-    const t = e.target.closest('[data-rp-role],[data-rp-item],[data-rp-more],[data-rp-src]');
+    const t = e.target.closest('[data-rp-role],[data-rp-item],[data-rp-more]');
     if (!t || !bound.contains(t)) return;
     const d = t.dataset, r = role();
     if ('rpRole' in d) return setRole(d.rpRole);
     if ('rpItem' in d) return openItem(+d.rpItem);
-    if ('rpMore' in d && r.more) return openLink(r.more.url, L(r.more.label), `<span class="pill">${esc(U('provider'))}</span>`, `<section><h4>${esc(L(r.title))}</h4><p>${esc(L(r.lead))}</p></section>`);
-    if ('rpSrc' in d) return openLink(D.source.url, D.source.title, `<span class="pill">${esc(U('provider'))}</span>`, `<section><p>${esc(U('statsNote'))}</p></section>`);
+    if ('rpMore' in d && r.more) return openLink(r.more.url, L(r.more.label), `<span class="pill">${esc(L(r.title))}</span>`, `<section><h4>${esc(L(r.title))}</h4><p>${esc(L(r.lead))}</p></section>`);
   }
   /* the role tabs also answer the arrow keys */
   function onKey(e) {
@@ -138,7 +117,6 @@
     if (!D) { root.innerHTML = ''; return; }
     if (bound !== root) { root.addEventListener('click', onClick); root.addEventListener('keydown', onKey); bound = root; }
     root.innerHTML = pageHTML();
-    countUp(root);
   }
   const paths = () => [...new Set(D.roles.flatMap(r => r.items.filter(i => i.type === 'path').map(i => i.url)))];
   window.ROLE_UI = { render, reset: () => { S.role = null; }, roleCount: () => D.roles.length, pathCount: () => paths().length };
