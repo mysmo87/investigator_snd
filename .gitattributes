@@ -1,0 +1,4 @@
+# Windows launchers need CRLF line endings; the Mac launcher needs LF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.command text eol=lf
