@@ -18,9 +18,11 @@ function pairs(o, at = 'data', out = []) {
   return out;
 }
 
-test('the six roles of the SAS role page, in its order', () => {
-  assert.deepEqual(D.roles.map(r => r.title.en), ['Programmer / Clinical Trials Programmer', 'Data Scientist', 'Machine Learning Engineer', 'Administrator', 'Business Analyst', 'Data Engineer']);
-  assert.equal(new Set(D.roles.map(r => r.id)).size, 6);
+test('five roles, in the order of the role page; the programmer / clinical trials role is gone', () => {
+  assert.deepEqual(D.roles.map(r => r.title.en), ['Data Scientist', 'Machine Learning Engineer', 'Administrator', 'Business Analyst', 'Data Engineer']);
+  assert.equal(new Set(D.roles.map(r => r.id)).size, 5);
+  const words = JSON.stringify(D);
+  assert.ok(!/Programmer \/ Clinical|Clinical Trials|التجارب السريرية/.test(words), 'no clinical trials role or path left');
 });
 
 test('every text is in English and Arabic', () => {

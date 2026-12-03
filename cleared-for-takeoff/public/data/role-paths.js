@@ -2,8 +2,8 @@
    CLEARED FOR TAKEOFF — AI LEARNING PATHS BY ROLE (content layer)
 
    The AI Learning Paths page is modelled on SAS's role-based training page
-   (https://www.sas.com/en_us/training/overview.html, checked on `reviewedOn`): six roles, each
-   with a short description and the learning paths, courses or tutorial recommended for it.
+   (https://www.sas.com/en_us/training/overview.html, checked on `reviewedOn`): five roles (the
+   Programmer / Clinical Trials Programmer role was removed on request), each with a short description and the learning paths, courses or tutorial recommended for it.
 
    On screen the content is provider-neutral, as requested: names, descriptions and labels do
    not mention SAS or its products, and no salary or labour-market figures are shown. Each link
@@ -50,23 +50,6 @@
   };
 
   const ROLES = [
-    {
-      id: 'programmer', icon: 'code', accent: '#46d2ff',
-      title: { en: 'Programmer / Clinical Trials Programmer', ar: 'مبرمج / مبرمج التجارب السريرية' },
-      lead: { en: 'If you’re a tech-savvy problem solver, a career in programming is for you.', ar: 'إذا كنت بارعاً في التقنية وتحب حل المشكلات، فإن مسيرة البرمجة تناسبك.' },
-      text: { en: 'Write code to access, explore, prepare and analyze data. Take the first step toward learning programming for clinical trials, data science, machine learning and artificial intelligence.', ar: 'اكتب الشيفرات للوصول إلى البيانات واستكشافها وتجهيزها وتحليلها، واتخذ خطوتك الأولى نحو تعلّم البرمجة للتجارب السريرية وعلوم البيانات وتعلّم الآلة والذكاء الاصطناعي.' },
-      items: [
-        { type: 'path', cost: SUB, url: L + '28', title: { en: 'Programming Foundations', ar: 'أساسيات البرمجة' },
-          text: { en: 'For programmers, statistical programmers and data analysts who want to build a strong programming foundation to manipulate data, perform complex queries and simple analyses, and create reports.', ar: 'للمبرمجين والمبرمجين الإحصائيين ومحللي البيانات الراغبين في بناء أساس متين في البرمجة لمعالجة البيانات وتنفيذ الاستعلامات المعقدة والتحليلات البسيطة وإعداد التقارير.' } },
-        { type: 'path', cost: SUB, url: L + '19', title: { en: 'Advanced Programming', ar: 'البرمجة المتقدمة' },
-          text: { en: 'For programmers, statistical programmers and data analysts who want to learn advanced programming techniques, how to process data using Structured Query Language (SQL) and how to work with macros.', ar: 'للمبرمجين والمبرمجين الإحصائيين ومحللي البيانات الراغبين في تعلّم تقنيات البرمجة المتقدمة، ومعالجة البيانات بلغة الاستعلام البنيوية (SQL)، والعمل مع وحدات الماكرو.' } },
-        { type: 'path', cost: SUB, url: L + '67', title: { en: 'Visual Programming Studio', ar: 'استوديو البرمجة المرئية' },
-          text: { en: 'For programmers, statistical programmers and novice users who want to use a programming studio to develop code, build visual flows to process data or perform basic statistical analysis.', ar: 'للمبرمجين والمبرمجين الإحصائيين والمستخدمين الجدد الراغبين في استخدام استوديو برمجة لكتابة الشيفرات أو بناء مسارات مرئية لمعالجة البيانات أو إجراء تحليلات إحصائية أساسية.' } },
-        { type: 'path', cost: SUB, url: L + '201', title: { en: 'Clinical Trials Data Analysis', ar: 'تحليل بيانات التجارب السريرية' },
-          text: { en: 'Designed for professionals in clinical trials, data management, or biostatistics, this path uses synthetic data, demos, and exercises to teach how to manage and analyze trial data effectively.', ar: 'مصمم للعاملين في التجارب السريرية أو إدارة البيانات أو الإحصاء الحيوي، ويستخدم بيانات اصطناعية وعروضاً وتمارين لتعليم إدارة بيانات التجارب وتحليلها بفعالية.' } }
-      ],
-      more: { url: 'https://learn.sas.com/programming', label: { en: 'More for programmers', ar: 'المزيد للمبرمجين' } }
-    },
     {
       id: 'data-scientist', icon: 'insight', accent: '#7fb2ff',
       title: { en: 'Data Scientist', ar: 'عالم بيانات' },
@@ -144,5 +127,5 @@
     }
   ];
 
-  return { version: 'ROLE_PATHS_V2', reviewedOn: '2026-12-03', ui: UI, roles: ROLES };
+  return { version: 'ROLE_PATHS_V3', reviewedOn: '2026-12-03', ui: UI, roles: ROLES };
 });

@@ -29,6 +29,7 @@ Every version below is a complete, working copy of the app: code, styles, assets
 | `ACCESS_CARD_BG_V3`: ACCESS_CARD_FALCON_V2 with the drawn falcon and background layers replaced by the approved Falcon Blend background artwork (`assets/access-card-bg.jpg`) | `9dbb39a` | | `9dbb39a` | `versions/ACCESS_CARD_BG_V3.png` (the card) |
 | `LEARNING_PATHS_ROLES_V1`: ACCESS_CARD_BG_V3 plus AI Learning Paths by role, modelled on SAS's role page: six roles with description, US figures (Lightcast 2023, via SAS) and recommended SAS learning paths with QR codes, in English and Arabic | `2de38e1` | | `2de38e1` | `versions/LEARNING_PATHS_ROLES_V1.png` (the page) |
 | `LEARNING_PATHS_ROLES_V2`: LEARNING_PATHS_ROLES_V1 without the salary and job figures or their note, and with provider-neutral course names and descriptions (no SAS or product names on screen; links unchanged) | `b810054` | | `b810054` | `versions/LEARNING_PATHS_ROLES_V2.png` (the page) |
+| `LEARNING_PATHS_ROLES_V3`: LEARNING_PATHS_ROLES_V2 without the Programmer / Clinical Trials Programmer role (five roles, 10 learning paths) | `PENDING` | | `PENDING` | `versions/LEARNING_PATHS_ROLES_V3.png` (the page) |
 
 Never move or delete these commits or tags. New work goes on new commits.
 

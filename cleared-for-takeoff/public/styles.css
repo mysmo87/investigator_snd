@@ -1435,7 +1435,7 @@ html[dir="rtl"] :is(.tr-h,.st-sec h5,.ol-col h4,.tr-col h4,.id-kicker){font-size
 .rp .xp-head{margin-bottom:1.2rem}
 .rp .xp-head h2{margin-top:.45rem;font-size:2.6rem}
 .rp .xp-head p{margin-top:.4rem;font-size:1.15rem}
-.rp-roles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem;margin-bottom:1.2rem}
+.rp-roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem;margin-bottom:1.2rem}
 .rp-role{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:.9rem .5rem 1rem;border-radius:1.1rem;text-align:center;border:1px solid transparent;transition:border-color .25s,background .25s}
 .rp-role:hover{background:rgba(46,139,255,.06)}
 .rp-role.on{border-color:color-mix(in srgb,var(--acc) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 12%,transparent),rgba(4,16,48,.2))}

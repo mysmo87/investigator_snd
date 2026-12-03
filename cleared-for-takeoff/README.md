@@ -256,8 +256,7 @@ Only headlines, links, publisher names and dates are used. No article text is st
 ## AI Learning Paths by role
 
 Explore AI Destinations → AI Learning Paths is modelled on a role-based training page (SAS's "Explore SAS training tailored to your role", https://www.sas.com/en_us/training/overview.html).
-- **Roles:** six of them:
-  - Programmer / Clinical Trials Programmer;
+- **Roles:** five of them (the Programmer / Clinical Trials Programmer role was removed on request):
   - Data Scientist;
   - Machine Learning Engineer;
   - Administrator;
@@ -276,7 +275,7 @@ Explore AI Destinations → AI Learning Paths is modelled on a role-based traini
   - Page: `public/role-paths-ui.js`.
   - Styles: the end of `public/styles.css`.
 - **Checked on 3 December 2026:** every link opened.
-  - The 13 learning paths are learning subscriptions with a free trial.
+  - The 10 learning paths are learning subscriptions with a free trial.
   - One course is part of the administration subscription.
   - One course page showed only a notice, so its access is shown as "see the course page".
   - Re-check before an event.

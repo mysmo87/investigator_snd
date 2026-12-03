@@ -1,7 +1,7 @@
 /* =====================================================================
    CLEARED FOR TAKEOFF — AI LEARNING PATHS BY ROLE (page)
 
-   A role picker (six roles), the chosen role's description, then "Is this you? Let's get
+   A role picker (five roles), the chosen role's description, then "Is this you? Let's get
    started." with the learning paths recommended for it, each opening a QR code for the
    visitor's phone. The kiosk's own curated tracks stay one tap away below. Provider-neutral
    on screen: no provider is named, though the links open the original pages.
