@@ -210,8 +210,8 @@
 
   /* Photographs: Wikimedia Commons, free licences, resized for the kiosk and credited on screen. */
   const IMAGES = {
-    border: { src: 'assets/industries/border.jpg', alt: { en: 'Automated e-passport gates at an airport', ar: 'بوابات جوازات إلكترونية ذكية في أحد المطارات' },
-      credit: { author: 'PESP / Bonus bon', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Zurich_International_Airport_e-Passport_control_gates.jpg' } },
+    border: { src: 'assets/industries/border.jpg', alt: { en: 'Terminal 3 at Dubai International Airport', ar: 'المبنى 3 في مطار دبي الدولي' },
+      credit: { author: 'Kgbo', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Dubai_International_Airport_interior_of_Terminal_3,_2019,_09.jpg' } },
     government: { src: 'assets/industries/government.jpg', alt: { en: 'Dubai Marina skyline at night', ar: 'أفق مرسى دبي ليلاً' },
       credit: { author: 'Khanshahab06', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline_93.jpg' } },
     aviation: { src: 'assets/industries/aviation.jpg', alt: { en: 'An airport seen from the air at night', ar: 'مطار كما يبدو من الجو ليلاً' },

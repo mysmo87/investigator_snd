@@ -307,7 +307,7 @@ Explore AI Destinations → AI Across Industries opens four industry cards (2×2
   - Run `node scripts/check-industry-sources.js` before an event; it needs network access.
   - `test/industries.test.js` checks that nothing is unsourced, every text has Arabic, no vendor is named and every diagram ends with a person.
 - **Photos:** from Wikimedia Commons, under CC BY-SA 4.0, CC BY 2.0 or CC0, credited on screen. They are resized, and the shipping line's name on the ship hull is blurred.
-  - Zurich e-passport gates: PESP / Bonus bon.
+  - Dubai International Airport, Terminal 3: Kgbo. An advertising screen in this photo is blurred.
   - Dubai Marina skyline: Khanshahab06.
   - Barcelona airport by night: Mike McBey.
   - Container ship at Altenwerder: Martin Damboldt.
