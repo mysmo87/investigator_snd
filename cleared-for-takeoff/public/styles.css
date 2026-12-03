@@ -1513,3 +1513,6 @@ html[dir="rtl"] .rp-open .ic,html[dir="rtl"] .rp-more .ic{transform:scaleX(-1)}
   .rp-curated{flex-direction:column;align-items:stretch}
 }
 @media (prefers-reduced-motion:reduce){ .rp-role-view>*,.rp-card{animation:none} .rp-face,.rp-card{transition:none} }
+
+/* the booth's offline backup copy (OFFLINE_MODE): Fekra needs the internet, so its entry points are hidden */
+body.offline [data-view="fekra"]{display:none!important}
