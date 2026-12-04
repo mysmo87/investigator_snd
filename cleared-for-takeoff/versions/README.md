@@ -31,6 +31,7 @@ Every version below is a complete, working copy of the app: code, styles, assets
 | `LEARNING_PATHS_ROLES_V2`: LEARNING_PATHS_ROLES_V1 without the salary and job figures or their note, and with provider-neutral course names and descriptions (no SAS or product names on screen; links unchanged) | `b810054` | | `b810054` | `versions/LEARNING_PATHS_ROLES_V2.png` (the page) |
 | `LEARNING_PATHS_ROLES_V3`: LEARNING_PATHS_ROLES_V2 without the Programmer / Clinical Trials Programmer role (five roles, 10 learning paths) | `d9570bc` | | `d9570bc` | `versions/LEARNING_PATHS_ROLES_V3.png` (the page) |
 | `JOURNEY_CARDS_V3`: LEARNING_PATHS_ROLES_V3 (with the Dubai border photo) plus simpler Start Your AI Journey cards: 6 roles, 3 levels and 6 + 6 interests (21 instead of 29) over the same categories, with up to three Recommended interests | `6bf51f3` | | `6bf51f3` | `versions/JOURNEY_CARDS_V3.png` (step 2) |
+| `AI_GENERATION_NAME_V1`: JOURNEY_CARDS_V3 plus the offline booth backup (self-hosted fonts and launchers) and the new name: "Agentic AI: Cleared for Takeoff" becomes "AI Generation" («جيل الذكاء الاصطناعي») everywhere visitors see it, card IDs start with AIG-, and the route-map prototype loses its flight wording | `5853811` | | `5853811` | `versions/AI_GENERATION_NAME_V1.png` (home) |
 
 Never move or delete these commits or tags. New work goes on new commits.
 
