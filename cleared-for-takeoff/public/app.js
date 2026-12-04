@@ -26,6 +26,7 @@ const CONFIG = {
   fekra: null, // Fekra innovation assistant availability (set from /api/config; see fekra.js)
   passport: null, // saving passports: { save: off|optional|required|always, storage, retentionDays } (set from /api/config)
   avatarAi: null, // AI 3D Traveler avatar: { enabled } (set from /api/config)
+  offline: false, // the booth's offline backup copy (OFFLINE_MODE on the server): Fekra is hidden
   passStyle: 'access' // the keepsake's design: access (the AI Generation Access Card, default) | boarding | passport (PASS_STYLE on the server; ?pass=… previews another)
 };
 
@@ -658,7 +659,7 @@ function renderNav() {
 }
 const RENDER = { home: () => {}, experiences: renderExperiences, industries: renderIndustries, news: renderNews, demos: renderDemos, tracks: renderTracks, sessions: renderSessions, ask: renderAskSide, journey: renderJourney, about: renderAbout };
 function navigate(view) {
-  if (!VIEWS.includes(view)) view = 'home';
+  if (!VIEWS.includes(view) || (view === 'fekra' && CONFIG.offline)) view = 'home'; // Fekra needs the internet
   state.view = view; document.body.dataset.view = view;
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
   const navId = NAV_OF[view] || view;
@@ -2277,7 +2278,8 @@ async function loadRuntimeConfig() {
     const res = await fetch('api/config', { cache: 'no-store', signal: ctrl.signal });
     if (!res.ok) return;
     const c = await res.json();
-    ['aiEnabled', 'aiTimeoutMs', 'publicBaseUrl', 'scheduleMode', 'eventTimezone', 'idleWarnSeconds', 'idleResetSeconds', 'fekra', 'passport', 'avatarAi', 'defaultLang', 'passStyle'].forEach(k => { if (c[k] !== undefined) CONFIG[k] = c[k]; });
+    ['aiEnabled', 'aiTimeoutMs', 'publicBaseUrl', 'scheduleMode', 'eventTimezone', 'idleWarnSeconds', 'idleResetSeconds', 'fekra', 'passport', 'avatarAi', 'defaultLang', 'passStyle', 'offline'].forEach(k => { if (c[k] !== undefined) CONFIG[k] = c[k]; });
+    document.body.classList.toggle('offline', !!CONFIG.offline);
   } catch (e) { /* offline: keep defaults */ } finally { clearTimeout(timer); }
 }
 async function init() {
