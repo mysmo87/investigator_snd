@@ -542,6 +542,7 @@
     "AI {g}": "{g} الذكاء الاصطناعي",
     "Generation": "جيل",
     "Your journey into the future of AI starts here with GDRFA.": "رحلتك إلى مستقبل الذكاء الاصطناعي تبدأ هنا مع إقامة دبي.",
+    "Start Your Own Journey": "ابدأ رحلتك الخاصة",
     "Meet Your AI Copilot": "تعرّف على مساعدك الذكي",
     "Explore AI Destinations": "استكشف وجهات الذكاء الاصطناعي",
     "Fekra": "فكرة",

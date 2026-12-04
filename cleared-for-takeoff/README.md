@@ -25,6 +25,13 @@ cleared-for-takeoff/
   railway.json            Railway build/deploy settings
 ```
 
+## Home: the four main actions
+
+The hero card has four buttons of the same size in a 2×2 grid. On a phone they stack in the same order, and in Arabic the grid mirrors.
+- **Top row, gold (the primary experiences):** **Start Your Own Journey** («ابدأ رحلتك الخاصة») and **Fekra | Submit a Proposal**.
+- **Bottom row, outlined glass (exploration and assistance):** **Meet Your AI Copilot** and **Explore AI Destinations**.
+- **Start Your Own Journey** opens the same Start Your AI Journey wizard as the button on Explore AI Destinations (`data-action="start-journey"`), over the home page and in the current language. Closing it (Cancel, ✕ or Escape) leaves the visitor on Home.
+
 ## How the recommendations work
 
 ### The three questions
