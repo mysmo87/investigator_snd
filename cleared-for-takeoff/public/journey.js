@@ -1,6 +1,6 @@
 'use strict';
 /* Phone page opened from the passport QR code.
-   URL fragment (never sent to the server):  #p=CFT-XXXXX~KEY&v=1&t=TRACK&l=LEVEL&c=c1.c2-c3-c4.c5-c6&lg=ar  (j=CODE instead of p when not saved)
+   URL fragment (never sent to the server):  #p=AIG-XXXXX~KEY&v=1&t=TRACK&l=LEVEL&c=c1.c2-c3-c4.c5-c6&lg=ar  (j=CODE instead of p when not saved)
      p = a passport the visitor chose to save at the kiosk: reference ~ private key. When present, the page opens the
          saved passport (image, journey, delete option) from the server.
      the rest = the course list itself, so the link still works if the saved passport has expired or was deleted.
@@ -37,7 +37,7 @@
     'This page is built from the code in your QR link — it contains no personal information.': 'تُبنى هذه الصفحة من الرمز الموجود في رابط QR الخاص بك، ولا تحتوي على أي معلومات شخصية.',
     'Only someone with your QR code or this link can open your saved passport — keep it to yourself.': 'لا يستطيع فتح جوازك المحفوظ إلا من لديه رمز QR أو هذا الرابط، فاحتفظ به لنفسك.',
     'Courses are run by their providers; content, pricing and certificates may change. GDRFA does not operate these courses.': 'تقدم الجهات المزودة هذه الدورات، وقد يتغير محتواها وأسعارها وشهاداتها. لا تدير إقامة دبي هذه الدورات.',
-    '{n}’s Agentic AI Passport': 'جواز الذكاء الاصطناعي الوكيل — {n}', 'AGENTIC AI: ': 'الذكاء الاصطناعي الوكيل: ', 'CLEARED FOR TAKEOFF': 'جاهزون للإقلاع'
+    '{n}’s Agentic AI Passport': 'جواز الذكاء الاصطناعي الوكيل — {n}'
   };
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
   let lang = params.get('lg') === 'ar' ? 'ar' : 'en', DATA, CATALOG, byRef;
@@ -180,7 +180,7 @@
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     btn.textContent = lang === 'ar' ? 'English' : 'العربية'; btn.lang = lang === 'ar' ? 'en' : 'ar';
     document.getElementById('jFoot').textContent = tr('Courses are run by their providers; content, pricing and certificates may change. GDRFA does not operate these courses.');
-    document.getElementById('jBrand').replaceChildren(document.createTextNode(tr('AGENTIC AI: ')), el('span', null, tr('CLEARED FOR TAKEOFF')));
+    document.getElementById('jBrand').replaceChildren(...(lang === 'ar' ? [el('span', null, 'جيل'), document.createTextNode(' الذكاء الاصطناعي')] : [document.createTextNode('AI '), el('span', null, 'GENERATION')])); // the name: AI Generation
   }
   btn.addEventListener('click', () => {
     lang = lang === 'ar' ? 'en' : 'ar';
@@ -189,7 +189,7 @@
     applyLang(); render();
   });
 
-  saved = /^(CFT-[0-9A-Z]{5})~([A-Z0-9]{12})$/.exec(String(params.get('p') || ''));
+  saved = /^(AIG-[0-9A-Z]{5})~([A-Z0-9]{12})$/.exec(String(params.get('p') || ''));
   let render = () => (saved ? renderSaved(saved[1], saved[2]) : renderLink());
   applyLang(); render();
 })();

@@ -1,5 +1,5 @@
 /* =====================================================================
-   CLEARED FOR TAKEOFF — AI LEARNING PATHS BY ROLE (content layer)
+   AI GENERATION — AI LEARNING PATHS BY ROLE (content layer)
 
    The AI Learning Paths page is modelled on SAS's role-based training page
    (https://www.sas.com/en_us/training/overview.html, checked on `reviewedOn`): five roles (the

@@ -1,4 +1,4 @@
-# Design versions: Agentic AI: Cleared for Takeoff
+# Design versions: AI Generation (formerly Agentic AI: Cleared for Takeoff)
 
 Every version below is a complete, working copy of the app: code, styles, assets, data, server, configuration and lockfiles. Each one is a commit on the branch `claude/gdrfa-future-radar-prototype-l65veo` of `mysmo87/investigator_snd`. The tags exist in the clone that made them; this session can't push tags, so publish them once from your own clone with the commands at the end.
 

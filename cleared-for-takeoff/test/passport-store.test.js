@@ -15,7 +15,7 @@ const catalog = require('../public/data/catalog.js');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'passport-store-'));
 const JPEG = 'data:image/jpeg;base64,' + Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]).toString('base64');
 const body = (extra = {}) => ({
-  ref: 'CFT-AB12C', consent: true, consentText: 'Save my passport with GDRFA.',
+  ref: 'AIG-AB12C', consent: true, consentText: 'Save my passport with GDRFA.',
   visitor: { name: 'Aisha Al Mansoori', email: 'aisha@example.com', org: 'Example Org' },
   journey: { track: 'agentic', secondary: 'gov', level: 1, summary: 'A practical start.', source: 'ai',
     stages: [{ key: 'discover', topic: 'Foundations', next: 'Try one agent', courses: ['c1', 'c2', 'nope'] }, { key: 'learn', topic: 'Build', next: 'Ship', courses: ['c4'] }] },
@@ -40,27 +40,27 @@ test('a saved passport opens only with its key, can be updated and deleted, and 
   let clock = new Date('2026-11-23T10:00:00Z');
   const dir = tmp(), store = createPassportStore({ dir, retentionDays: 30, now: () => clock });
   try {
-    const data = { ref: 'CFT-AB12C', ...cleanPassport(body(), content, catalog) };
+    const data = { ref: 'AIG-AB12C', ...cleanPassport(body(), content, catalog) };
     const r = await store.create(data, decodeImage(JPEG), 'Save my passport with GDRFA.');
-    assert.equal(r.ref, 'CFT-AB12C'); assert.match(r.key, /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+    assert.equal(r.ref, 'AIG-AB12C'); assert.match(r.key, /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
     assert.equal(r.expiresAt, '2026-12-23T10:00:00.000Z');
     await assert.rejects(store.create(data, null, ''), e => e.status === 409); // a passport number is used once
-    const rec = await store.get('CFT-AB12C', r.key.toLowerCase());
+    const rec = await store.get('AIG-AB12C', r.key.toLowerCase());
     assert.equal(rec.visitor.email, 'aisha@example.com'); assert.equal(rec.consent.text, 'Save my passport with GDRFA.'); assert.ok(!('keyHash' in rec));
-    assert.equal((await store.getImage('CFT-AB12C', r.key))[0], 0xff);
-    await assert.rejects(store.get('CFT-AB12C', 'AAAA-AAAA-AAAA'), e => e.status === 403);
-    await assert.rejects(store.get('CFT-AB12C', ''), e => e.status === 403);
+    assert.equal((await store.getImage('AIG-AB12C', r.key))[0], 0xff);
+    await assert.rejects(store.get('AIG-AB12C', 'AAAA-AAAA-AAAA'), e => e.status === 403);
+    await assert.rejects(store.get('AIG-AB12C', ''), e => e.status === 403);
     await assert.rejects(store.get('../../etc/passwd', r.key), e => e.status === 404);
-    await store.update('CFT-AB12C', r.key, { ...data, visitor: { ...data.visitor, name: 'Aisha M.' } }, null);
-    assert.equal((await store.get('CFT-AB12C', r.key)).visitor.name, 'Aisha M.');
-    assert.deepEqual((await store.list()).map(x => x.ref), ['CFT-AB12C']);
+    await store.update('AIG-AB12C', r.key, { ...data, visitor: { ...data.visitor, name: 'Aisha M.' } }, null);
+    assert.equal((await store.get('AIG-AB12C', r.key)).visitor.name, 'Aisha M.');
+    assert.deepEqual((await store.list()).map(x => x.ref), ['AIG-AB12C']);
     clock = new Date('2026-12-24T10:00:00Z'); // past the retention period
     assert.equal(store.purgeExpired(), 1);
     assert.deepEqual(fs.readdirSync(dir), []); // record and image are both gone
     clock = new Date('2026-11-23T10:00:00Z');
-    const r2 = await store.create({ ...data, ref: 'CFT-ZZ999' }, decodeImage(JPEG), '');
-    await store.delete('CFT-ZZ999', r2.key);
-    await assert.rejects(store.get('CFT-ZZ999', r2.key), e => e.status === 404);
+    const r2 = await store.create({ ...data, ref: 'AIG-ZZ999' }, decodeImage(JPEG), '');
+    await store.delete('AIG-ZZ999', r2.key);
+    await assert.rejects(store.get('AIG-ZZ999', r2.key), e => e.status === 404);
     assert.deepEqual(fs.readdirSync(dir), []);
   } finally { store.stop(); }
 });
@@ -81,12 +81,12 @@ test('HTTP: consent is required, the visitor opens and deletes their passport, s
     const c = await req('POST', '/api/passports', body());
     assert.equal(c.status, 201);
     const k = { 'X-Passport-Key': c.body.key };
-    const g = await req('GET', '/api/passports/CFT-AB12C', null, k);
+    const g = await req('GET', '/api/passports/AIG-AB12C', null, k);
     assert.equal(g.status, 200); assert.equal(g.body.visitor.name, 'Aisha Al Mansoori'); assert.equal(g.body.journey.track, 'agentic');
-    assert.equal((await req('GET', '/api/passports/CFT-AB12C', null, { 'X-Passport-Key': 'WRONG' })).status, 403);
-    const img = await fetch(base + '/api/passports/CFT-AB12C/image', { headers: k });
+    assert.equal((await req('GET', '/api/passports/AIG-AB12C', null, { 'X-Passport-Key': 'WRONG' })).status, 403);
+    const img = await fetch(base + '/api/passports/AIG-AB12C/image', { headers: k });
     assert.equal(img.status, 200); assert.equal(img.headers.get('content-type'), 'image/jpeg');
-    assert.equal((await req('PUT', '/api/passports/CFT-AB12C', body({ visitor: { name: 'Aisha M.', email: 'aisha@example.com', org: '' } }), k)).status, 200);
+    assert.equal((await req('PUT', '/api/passports/AIG-AB12C', body({ visitor: { name: 'Aisha M.', email: 'aisha@example.com', org: '' } }), k)).status, 200);
     // staff export
     assert.equal((await req('GET', '/api/passports/export')).status, 401);
     assert.equal((await req('GET', '/api/passports/export', null, { Authorization: 'Bearer wrong-token-0123456789' })).status, 401);
@@ -98,8 +98,8 @@ test('HTTP: consent is required, the visitor opens and deletes their passport, s
     const csv = await req('GET', '/api/passports/export?format=csv', null, { Authorization: `Bearer ${token}` });
     assert.match(csv.type, /text\/csv/); assert.match(csv.text, /^\ufeff?passport,created,name,email/); assert.match(csv.text, /aisha@example\.com/); // (fetch drops the byte-order mark that Excel needs)
     // the visitor deletes it
-    assert.equal((await req('DELETE', '/api/passports/CFT-AB12C', null, k)).status, 200);
-    assert.equal((await req('GET', '/api/passports/CFT-AB12C', null, k)).status, 404);
+    assert.equal((await req('DELETE', '/api/passports/AIG-AB12C', null, k)).status, 200);
+    assert.equal((await req('GET', '/api/passports/AIG-AB12C', null, k)).status, 404);
     const cfg = await req('GET', '/api/config');
     assert.deepEqual(cfg.body.passport, { save: 'always', storage: { available: true, persistent: true, retentionDays: 180 }, retentionDays: 180 });
   } finally { server.close(); passports.stop(); }

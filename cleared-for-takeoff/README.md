@@ -1,4 +1,6 @@
-# Agentic AI: Cleared for Takeoff
+# AI Generation
+
+GDRFA's AI kiosk, formerly *Agentic AI: Cleared for Takeoff*. It was renamed so it no longer suggests aviation or airlines. The folder keeps its old name, `cleared-for-takeoff`, because the deploy uses it.
 
 Interactive touchscreen kiosk for the GDRFA booth at GITEX 2026. Visitors answer three questions (role, AI experience, interests). Claude, Anthropic's model, then picks real courses for their level from a curated catalogue and lays them out as a Discover → Learn → Practice → Innovate journey. Visitors leave with an Agentic AI Passport whose QR code opens their course list on their phone. If they agree, the passport is also saved with GDRFA, so the same QR code opens the saved passport later.
 
@@ -157,7 +159,7 @@ When a visitor creates their passport, the form offers **"Save my passport so I 
 
 - **What happens when they tick it:**
   - The kiosk saves the passport on the server: name, email, organization, the learning journey, the session they attended, the time and wording of their consent, and the passport image itself (JPEG, with their photo or avatar).
-  - The passport number (`CFT-XXXXX`) becomes the saved reference, and the server returns a private 12-character key.
+  - The passport number (`AIG-XXXXX`, `CFT-XXXXX` before the rename) becomes the saved reference, and the server returns a private 12-character key.
   - The QR code then carries both, so scanning it opens the saved passport on the visitor's phone: the passport image with **Save passport image** (and **Share** where the phone supports it), the whole journey with course links, and **Delete my saved passport**.
   - Visitors keep it by bookmarking the page or adding it to their home screen. Editing the passport at the kiosk updates the saved copy. Unticking the box deletes it.
 - **If they don't tick it:** nothing changes from before. Details stay in the kiosk's memory and are cleared on reset, and the QR code opens the course list only.
@@ -320,14 +322,14 @@ Explore AI Destinations → AI Across Industries opens four industry cards (2×2
   - Barcelona airport by night: Mike McBey.
   - Container ship at Altenwerder: Martin Damboldt.
 
-## Learning Flight Map (prototype)
+## Learning Route Map (prototype)
 
 `public/flight-map.html` is a 3D prototype of the learning agent at work. Open it at `/flight-map.html`.
-- **The map:** the 30 catalogue courses appear as stars. They are grouped into one constellation per learning track and raised by level (FL100 Beginner, FL200 Intermediate, FL300 Advanced).
-- **Planning:** the visitor answers the same three questions. The agent then visibly scans, filters, weighs and plots a four-waypoint route.
-- **Steering:** time per course, free only, prefer hands-on, and adding a course. Each change makes the agent re-plan, and the waypoints that changed are highlighted.
+- **The map:** the 30 catalogue courses appear as stars. They are grouped into one constellation per learning track and raised by level (Beginner, Intermediate, Advanced).
+- **Planning:** the visitor answers the same three questions. The agent then visibly scans, filters, weighs and plots a route with four stops.
+- **Steering:** time per course, free only, prefer hands-on, and adding a course. Each change makes the agent re-plan, and the stops that changed are highlighted.
 - **Explanations:** tapping any star shows the agent's reason for picking it or filtering it out.
-- **Takeoff:** *Cleared for takeoff* flies the route with a chase camera. After 60 s without input the page demonstrates itself.
+- **Playback:** *Start my route* follows the route with a chase camera. After 60 s without input the page demonstrates itself.
 - **Planner:** the prototype plans on the device with the shared rules (`buildRulesPlan` with steering options). Connecting it to Claude means passing the same options to `/api/recommend`.
 - **three.js:** loaded from `public/vendor/three.min.js`, a tree-shaken bundle of three.js r187 (MIT), so it works offline under the CSP. See `scripts/build-three.md`.
 
@@ -361,7 +363,7 @@ Setting **Root Directory** to `cleared-for-takeoff` also works; the app folder h
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
 | `ANTHROPIC_API_KEY` | **Yes, for AI** | — | Claude API key (mark it as a secret). Without it the kiosk runs on the offline rules. |
-| `PUBLIC_BASE_URL` | Recommended | page URL | Base URL put in passport QR codes, e.g. `https://takeoff.example.ae`. Set it if you use a custom domain. |
+| `PUBLIC_BASE_URL` | Recommended | page URL | Base URL put in passport QR codes, e.g. `https://ai.example.ae`. Set it if you use a custom domain. |
 | `SCHEDULE_MODE` | Recommended on event day | `relative` | `relative` builds a demo schedule around "now"; `fixed` uses each session's `time` in `content.js`. |
 | `EVENT_TIMEZONE` | No | `Asia/Dubai` | Time zone for fixed session times and the on-screen clock. |
 | `ANTHROPIC_MODEL` | No | `claude-opus-5-5` | Model used by the recommender. |

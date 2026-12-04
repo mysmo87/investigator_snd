@@ -1,5 +1,5 @@
 /* =====================================================================
-   CLEARED FOR TAKEOFF — AI LEARNING PATHS BY ROLE (page)
+   AI GENERATION — AI LEARNING PATHS BY ROLE (page)
 
    A role picker (five roles), the chosen role's description, then "Is this you? Let's get
    started." with the learning paths recommended for it, each opening a QR code for the

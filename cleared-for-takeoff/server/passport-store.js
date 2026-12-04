@@ -7,7 +7,7 @@
        they attended, when and to what they consented, and the passport image itself (JPEG, which includes their
        photo or avatar).
    Access
-     - The passport number (CFT-XXXXX) is the reference. Each saved passport also gets a private 12-character key that
+     - The passport number (AIG-XXXXX) is the reference. Each saved passport also gets a private 12-character key that
        only travels inside the QR code's link fragment (never sent to the server in a URL, so never in access logs).
        Only a SHA-256 hash of the key is stored; reading, changing or deleting a passport needs the key.
      - GDRFA staff can list and export everything with PASSPORT_ADMIN_TOKEN (see app.js).
@@ -22,7 +22,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I
-const REF_RE = /^CFT-[0-9A-Z]{5}$/;
+const REF_RE = /^AIG-[0-9A-Z]{5}$/;
 const MAX_IMAGE = 1500 * 1024;
 const CONSENT_VERSION = 1;
 

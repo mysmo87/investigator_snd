@@ -15,8 +15,8 @@
      POST /api/events                          { type, ...fields } anonymous kiosk event (see server/interactions.js)
      GET  /api/interactions[?format=csv]       interaction totals / every event, for GDRFA staff (Authorization: Bearer PASSPORT_ADMIN_TOKEN)
      POST /api/passports                       save a visitor's passport (with their consent) -> { ref, key }
-     GET|PUT|DELETE /api/passports/CFT-…       open / update / delete a saved passport (X-Passport-Key header)
-     GET  /api/passports/CFT-…/image           the saved passport image (X-Passport-Key header)
+     GET|PUT|DELETE /api/passports/AIG-…       open / update / delete a saved passport (X-Passport-Key header)
+     GET  /api/passports/AIG-…/image           the saved passport image (X-Passport-Key header)
      GET  /api/passports/export[?format=csv]   every saved passport, for GDRFA staff (Authorization: Bearer PASSPORT_ADMIN_TOKEN)
      GET  /api/news       live headlines for the ticker (see server/news.js)
      GET  /api/news/sources  which news sources are working, cached or need configuration
@@ -458,7 +458,7 @@ function createApp({ config, recommender, fekra, store, passports, avatar = null
         if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'POST' });
         return await handleAvatar(req, res);
       }
-      const ppm = /^\/api\/passports(?:\/(export|CFT-[0-9A-Z]{5}))?(?:\/(image))?$/.exec(pathname);
+      const ppm = /^\/api\/passports(?:\/(export|AIG-[0-9A-Z]{5}))?(?:\/(image))?$/.exec(pathname);
       if (ppm && !(ppm[1] === 'export' && ppm[2])) return await handlePassports(req, res, ppm[1] || null, ppm[2] || null);
       const fx = /^\/api\/fekra\/export(?:\/(FK-[0-9A-Z-]{6,20})\/pdf)?$/.exec(pathname);
       if (fx) return await handleFekraExport(req, res, fx[1] || null);

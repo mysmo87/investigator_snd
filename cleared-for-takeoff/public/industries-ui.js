@@ -1,5 +1,5 @@
 /* =====================================================================
-   CLEARED FOR TAKEOFF — AI ACROSS INDUSTRIES (pages)
+   AI GENERATION — AI ACROSS INDUSTRIES (pages)
 
    The hub (four industry cards) and each industry page: hero with verified headline
    statistics, then five sections (AI Today, Emerging Trends, Agentic AI, Global Success

@@ -12,7 +12,6 @@ import * as THREE from './vendor/three.min.js';
 const DATA = window.CFT_CONTENT, CATALOG = window.CFT_CATALOG, RULES = window.CFT_RULES;
 const COURSES = CATALOG.courses, LEVELS = RULES.LEVELS, STAGES = RULES.STAGES;
 const LEVEL_LABEL = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
-const FLIGHT_LEVEL = ['FL100', 'FL200', 'FL300'];
 const LEVEL_Y = [0, 4.4, 8.8];
 const TRACK_COLORS = { agentic: '#46d2ff', gov: '#3be3a1', cyber: '#a98bff', cx: '#ff7ab6', data: '#ff9f43', emerging: '#e8f36b' };
 const GOLD = new THREE.Color('#f4d88f');
@@ -201,7 +200,7 @@ DATA.tracks.forEach((t, k) => {
 });
 LEVEL_Y.forEach((y, li) => {
   const a = SECTOR * 1.5;
-  addLabel(`${FLIGHT_LEVEL[li]} · ${LEVEL_LABEL[LEVELS[li]]}`, 'lbl-level', new THREE.Vector3(Math.cos(a) * 13.8, y, Math.sin(a) * 13.8));
+  addLabel(`${LEVEL_LABEL[LEVELS[li]]}`, 'lbl-level', new THREE.Vector3(Math.cos(a) * 13.8, y, Math.sin(a) * 13.8));
 });
 addLabel('YOU', 'lbl-you', ORIGIN);
 $('#legend').innerHTML = DATA.tracks.map(t => `<span><i style="background:${TRACK_COLORS[t.id]}"></i>${esc(t.title)}</span>`).join('');
@@ -493,8 +492,8 @@ async function planRoute(mode = 'initial') {
   setSteps(4);
   const ids = plan.stages.flatMap(s => s.courseIds), hours = ids.reduce((h, id) => h + (byId(COURSES, id).hours || 0), 0);
   const swaps = prev && quick ? [...changed].length : 0;
-  say(`Flight plan ready: <b>${ids.length} courses</b>, about <b>${Math.round(hours)} hours</b>.` +
-    (quick ? (swaps ? ` ${swaps} waypoint${swaps > 1 ? 's' : ''} changed to fit ${esc(steerText())}.` : ' Your route already fits — nothing had to change.') : ' Tap any star to ask the agent why, or steer it on the right.'));
+  say(`Learning plan ready: <b>${ids.length} courses</b>, about <b>${Math.round(hours)} hours</b>.` +
+    (quick ? (swaps ? ` ${swaps} stop${swaps > 1 ? 's' : ''} changed to fit ${esc(steerText())}.` : ' Your route already fits — nothing had to change.') : ' Tap any star to ask the agent why, or steer it on the right.'));
   renderPlanList(quick ? changed : new Set());
   renderPlanButton();
   setBusy(false);
@@ -506,7 +505,7 @@ async function takeoff() {
   const token = ++planToken, alive = () => token === planToken;
   cancelTweens('route');
   closeCard(); closeEnd(); setBusy(true); state.flying = true; resetTrail();
-  say('<b>Cleared for takeoff.</b> Flying your route…');
+  say('<b>Here we go.</b> Following your route…');
   chase = { pos: camera.position.clone(), look: orbit.target.clone(), lookGoal: orbit.target.clone() };
   let next = 0;
   const total = dur(10000);
@@ -518,7 +517,7 @@ async function takeoff() {
     chase.lookGoal.copy(p).add(dir.multiplyScalar(5));
     if (next < 4 && f >= route.wayFrac[next]) {
       const s = state.plan.stages[next], c = byId(COURSES, s.courseIds[0]);
-      say(`<b>Waypoint ${next + 1} · ${cap(s.stage)}</b> — ${esc(c.title)} · ${esc(c.provider)}`);
+      say(`<b>Stop ${next + 1} · ${cap(s.stage)}</b> — ${esc(c.title)} · ${esc(c.provider)}`);
       const ring = route.rings[next]; if (ring) tween(600, k => ring.scale.setScalar(1 + Math.sin(k * Math.PI) * .9));
       next++;
     }
@@ -552,7 +551,7 @@ function renderSteer() {
 }
 function renderPlanList(changed = new Set()) {
   const plan = state.plan;
-  if (!plan) { $('#planList').innerHTML = '<p class="fm-empty">Plan a route to see your four waypoints here.</p>'; return; }
+  if (!plan) { $('#planList').innerHTML = '<p class="fm-empty">Plan a route to see your four stops here.</p>'; return; }
   const ids = plan.stages.flatMap(s => s.courseIds), hours = ids.reduce((h, id) => h + (byId(COURSES, id).hours || 0), 0);
   $('#planList').innerHTML = plan.stages.map((s, i) => `
     <div class="fm-stage${changed.has(i) ? ' changed' : ''}">
@@ -600,10 +599,10 @@ function showEnd() {
   const plan = state.plan, ids = plan.stages.flatMap(s => s.courseIds);
   const hours = ids.reduce((h, id) => h + (byId(COURSES, id).hours || 0), 0), providers = new Set(ids.map(id => byId(COURSES, id).provider.split(/ on | × | & /)[0]));
   const el = $('#endCard');
-  el.innerHTML = `<p class="fm-eyebrow" style="justify-content:center">Flight plan filed ✓</p><h2>Ready for takeoff</h2>
+  el.innerHTML = `<p class="fm-eyebrow" style="justify-content:center">Route planned ✓</p><h2>Ready to start</h2>
     <p><b>${ids.length} courses</b> from <b>${providers.size} providers</b>, about <b>${Math.round(hours)} hours</b>, centred on <b>${esc(byId(DATA.tracks, plan.primaryTrack).title)}</b>.</p>
     <p style="font-size:.85rem">In the kiosk this hands over to your Agentic AI Passport, with a QR code that opens every course on your phone.</p>
-    <div class="row"><button class="fm-btn gold" data-action="takeoff">Fly again</button><button class="fm-btn ghost" data-action="close-end">Adjust my route</button></div>`;
+    <div class="row"><button class="fm-btn gold" data-action="takeoff">Replay my route</button><button class="fm-btn ghost" data-action="close-end">Adjust my route</button></div>`;
   el.hidden = false;
 }
 function closeEnd() { $('#endCard').hidden = true; }

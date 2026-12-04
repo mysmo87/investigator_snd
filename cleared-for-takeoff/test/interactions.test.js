@@ -17,7 +17,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'interactions-'));
 const JPEG = 'data:image/jpeg;base64,' + Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]).toString('base64');
 const TOKEN = 'staff-key-for-tests-123456';
 const passportBody = (extra = {}) => ({
-  ref: 'CFT-AB12C', consent: true, consentText: 'Saved.', avatarSource: 'ai',
+  ref: 'AIG-AB12C', consent: true, consentText: 'Saved.', avatarSource: 'ai',
   visitor: { name: 'Aisha Al Mansoori', email: 'aisha@example.com', org: 'Example Org' },
   journey: { track: 'agentic', secondary: 'gov', level: 1, summary: 'A start.', source: 'ai', stages: [{ key: 'discover', topic: 'T', next: 'N', courses: [] }] },
   attended: null, avatar: 'photo', image: JPEG, ...extra

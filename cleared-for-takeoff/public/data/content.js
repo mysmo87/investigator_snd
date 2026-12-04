@@ -1,5 +1,5 @@
 /* =====================================================================
-   CLEARED FOR TAKEOFF — CONTENT
+   AI GENERATION — CONTENT
    Booth content shared by the kiosk (browser) and the API server (Node).
    Edit this file to change tracks, demos, sessions, news and journey rules.
    Collections whose `meta.*IsSample` flag is true are labelled as sample
@@ -13,7 +13,7 @@
   'use strict';
   return {
   meta: {
-    product: 'Agentic AI: Cleared for Takeoff',
+    product: 'AI Generation',
     event: 'GITEX 2026',
     newsIsSample: true,
     sessionsAreSample: true,
@@ -184,14 +184,14 @@
       benefits: ['Fewer incomplete applications', 'Faster processing times', 'Clear, proactive status updates', 'More staff time for complex cases'],
       tracks: ['agentic', 'gov', 'cx'], tags: ['automation', 'agentic', 'gov', 'cx'],
       questions: ['How do AI agents help with service automation?', 'What is the AI for Government Services track?', 'What sessions are happening today?'] },
-    { id: 'radar', title: 'Agentic AI: Cleared for Takeoff', icon: 'radar', zone: 'c', status: 'Live — you are using it', live: true, colors: ['#b8862b', '#2e8bff'],
-      keywords: ['cleared for takeoff', 'takeoff', 'future radar', 'this app', 'this experience', 'this kiosk', 'this screen'],
+    { id: 'radar', title: 'AI Generation', icon: 'radar', zone: 'c', status: 'Live — you are using it', live: true, colors: ['#b8862b', '#2e8bff'],
+      keywords: ['ai generation', 'future radar', 'this app', 'this experience', 'this kiosk', 'this screen'],
       overview: 'This experience: a personal guide that curates AI news, demos and learning journeys around your role, experience and interests.',
       challenge: 'Visitors face an overwhelming amount of AI information and few clear starting points.',
       how: ['You share your role, experience and interests — nothing else', 'AI picks real courses for your level from a curated catalogue', 'Every pick is checked against the catalogue; offline rules take over if the AI is unavailable', 'Your passport is saved securely with GDRFA so its QR code keeps working, and the kiosk clears itself for the next visitor'],
       benefits: ['A personal starting point in under two minutes', 'Real courses matched to your level', 'A take-home passport with a QR code to your courses', 'Privacy by design'],
       tracks: ['agentic', 'emerging', 'cx'], tags: ['agentic', 'genai', 'future', 'cx'],
-      questions: ['How does Cleared for Takeoff personalise my journey?', 'What is the Agentic AI Passport?', 'Is my data stored?'] },
+      questions: ['How does AI Generation personalise my journey?', 'What is the Agentic AI Passport?', 'Is my data stored?'] },
     { id: 'studio', title: 'AI Innovation Studio', icon: 'bulb', zone: 'd', status: 'Hands-on workshop', colors: ['#c2417a', '#f4a35b'],
       keywords: ['innovation studio', 'studio', 'co-creation', 'ideas', 'idea', 'prototype'],
       overview: 'A co-creation space where visitors sketch AI-enabled service ideas and test them with simulated agents.',
@@ -279,7 +279,7 @@
       summary: 'As agents gain access to tools and data, hidden instructions inside documents or web pages become a significant security concern.',
       points: ['Treat retrieved content as untrusted input', 'Limit agent permissions to the task at hand', 'Log and review tool use'] },
     { id: 'n11', cat: 'events', title: 'Visitor guide: exploring Agentic AI at GITEX 2026', days: 0, mins: 3, track: 'agentic',
-      summary: 'A short Cleared for Takeoff guide to getting the most from the GDRFA booth: start with a demo, join a session, then build your personal journey.',
+      summary: 'A short AI Generation guide to getting the most from the GDRFA booth: start with a demo, join a session, then build your personal journey.',
       points: ['Begin at the Experience Wall (Zone C)', 'Join a hands-on workshop in Zone D', 'Collect your Agentic AI Passport before you leave'] },
     { id: 'n12', cat: 'events', title: 'Booth programme: hands-on agent-building workshops', days: 0, mins: 2, track: 'agentic',
       summary: 'Short, no-code workshops run throughout the day at the Innovation Studio. Seats are limited — check the Live Sessions screen for times.',
@@ -335,7 +335,7 @@
     { title: 'Agentic AI basics', icon: 'agent', qs: ['What is Agentic AI?', 'How is Agentic AI different from Generative AI?', 'What are the latest AI developments in government?'] },
     { title: 'At the booth', icon: 'pin', qs: ['What demos are available at the GDRFA booth?', 'What sessions are happening today?', 'Where is the Innovation Studio?'] },
     { title: 'Learning', icon: 'tracks', qs: ['Which learning track is right for me?', 'I am a government employee — where should I start?', 'Tell me about the Cybersecurity in the AI Era track'] },
-    { title: 'Your journey', icon: 'journey', qs: ['What is the Agentic AI Passport?', 'How does Cleared for Takeoff personalise my journey?', 'Is my data stored?'] }
+    { title: 'Your journey', icon: 'journey', qs: ['What is the Agentic AI Passport?', 'How does AI Generation personalise my journey?', 'Is my data stored?'] }
   ],
   defaultSuggestions: ['What are the latest AI developments in government?', 'What demos are available at the GDRFA booth?', 'What is Agentic AI?', 'Which learning track is right for me?', 'What sessions are happening today?']
   };

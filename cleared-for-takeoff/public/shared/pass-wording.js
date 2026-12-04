@@ -64,7 +64,7 @@
     'Your Agentic AI Passport for {t} at {l} level. Download it, preview the QR destination or see yourself on the big screen.': `${NAME} الخاصة بك لمسار {t} بمستوى {l}. نزّلها، أو عاين وجهة رمز QR، أو شاهد نفسك على الشاشة الكبيرة.`,
     'Download Passport': 'نزّل بطاقة الصعود',
     'Passport saved as a PNG image.': 'حُفظت بطاقة الصعود كصورة PNG.',
-    'Answer three quick questions about your role, experience and interests. Cleared for Takeoff will build a personalised roadmap — then create your Agentic AI Passport and see yourself on the big screen.': `أجب عن ثلاثة أسئلة سريعة عن دورك وخبرتك واهتماماتك. سيبني لك «جاهزون للإقلاع» خارطة طريق شخصية، ثم أنشئ ${NAME} وشاهد نفسك على الشاشة الكبيرة.`,
+    'Answer three quick questions about your role, experience and interests. AI Generation will build a personalised roadmap — then create your Agentic AI Passport and see yourself on the big screen.': `أجب عن ثلاثة أسئلة سريعة عن دورك وخبرتك واهتماماتك. سيبني لك «جيل الذكاء الاصطناعي» خارطة طريق شخصية، ثم أنشئ ${NAME} وشاهد نفسك على الشاشة الكبيرة.`,
     'Add your name and a photo or avatar to get a downloadable passport with a personalised QR code.': 'أضف اسمك وصورة أو شخصية رمزية للحصول على بطاقة صعود قابلة للتنزيل برمز QR شخصي.',
     'Create Passport': 'أنشئ بطاقة الصعود',
     'Session added to your Agentic AI Passport.': `أضيفت الجلسة إلى ${NAME}.`,

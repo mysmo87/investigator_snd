@@ -1,5 +1,5 @@
 /* =====================================================================
-   CLEARED FOR TAKEOFF — AI ACROSS INDUSTRIES (content layer)
+   AI GENERATION — AI ACROSS INDUSTRIES (content layer)
 
    Everything the AI Across Industries pages show lives here, in English and Arabic:
    industry metadata, introductions, headline statistics, AI-today use cases, emerging
